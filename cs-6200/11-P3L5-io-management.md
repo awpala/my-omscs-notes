@@ -59,7 +59,7 @@ For each of the following devices, indicate whether it is typically used for inp
 
 As the figure shown above suggests, the devices space is extremely diverse, with variability in shape, size, hardware architecture, functionality provided (e.g., interfaces that applications use to interact with them), etc. Therefore, in order to simplify the discussion in this lecture, focus will be placed on key **features** of a device that enable the integration of the device into a system.
 
-### **Basic I/O Device Features**
+### Basic I/O Device Features
 
 <center>
 <img src="./assets/P03L05-004.png" width="400">

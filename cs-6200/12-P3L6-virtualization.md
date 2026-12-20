@@ -107,7 +107,7 @@ If **virtualization** was not widely adopted in the past, then what changed? Why
 
 ## 8-9. Virtualization Models
 
-### **8. Introduction**
+### 8. Introduction
 
 <center>
 <img src="./assets/P03L06-004.png" width="650">
@@ -117,7 +117,7 @@ Before considering the technical requirements for virtualization, it is useful t
   * **Bare-metal** (or **hypervisor-based**) virtualization, also referred to as *type 1* virtualization
   * **Hosted** virtualization, also referred to as *type 2* virtualization
 
-### **8. Bare Metal**
+### 8. Bare Metal
 
 <center>
 <img src="./assets/P03L06-005.png" width="650">
@@ -145,7 +145,7 @@ In the case of VMware ESX, the device drivers reside in the **hypervisor**. Why 
 
 VMware also exports APIs for third-party developers and for users to specify the policies to be enforced by the hypervisor. Earlier versions of ESX incorporated a Linux-based control environment for management purposes. In the version discussed in the lecture, configuration tasks are performed via remote APIs.
 
-### **9. Hosted**
+### 9. Hosted
 
 <center>
 <img src="./assets/P03L06-007.png" width="650">
@@ -250,7 +250,7 @@ Observe that in order to accomplish the last step, the hypervisor may actually h
 
 ## 14. x86 Virtualization in the Past
 
-### **Problems with Trap-and-Emulate**
+### Problems with Trap-and-Emulate
 
 <center>
 <img src="./assets/P03L06-013.png" width="650">
@@ -328,7 +328,7 @@ Which of the following will cause a **trap** and consequent **exit** from the vi
 
 ## 19-20. Memory Virtualization
 
-### **19
+###  19. Introduction
 
 <center>
 <img src="./assets/P03L06-017.png" width="650">
@@ -355,7 +355,7 @@ The difficulty now is that the hypervisor must keep the shadow page table consis
 
 Observe that this entire process is transparent to the guest operating system, which continues to maintain what it believes to be the page table used to access physical memory.
 
-### **20. Paravirtualized**
+### 20. Paravirtualized
 
 <center>
 <img src="./assets/P03L06-018.png" width="650">
@@ -373,7 +373,7 @@ Other optimizations are possible by modifying the manner in which the guest mana
 
 ## 21-24. Device Virtualization
 
-### **21. Introduction**
+### 21. Introduction
 
 <center>
 <img src="./assets/P03L06-019.png" width="650">
@@ -385,7 +385,7 @@ Consider now the diversity of **devices** relative to the number of different pr
 
 In dealing with this diversity, virtualization solutions have adopted three principal models for device virtualization, discussed in the following sections. These models were developed prior to the introduction of virtualization-related extensions to processors and chipsets, which have since simplified certain aspects of device virtualization.
 
-### **22. Passthrough Model**
+### 22. Passthrough Model
 
 <center>
 <img src="./assets/P03L06-020.png" width="650">
@@ -403,7 +403,7 @@ Consider, however, the following implications of granting the guest such access.
 
 **Migration** - Recall that a benefit of virtualization was the decoupling of a VM from the physical hardware on which it executes. Passthrough reintroduces a direct dependence on that hardware. In migrating the VM, it may now be necessary to capture device-specific state, including state resident on the device itself, transfer this state, and correctly configure the corresponding device at the destination. Consequently, the migration mechanism must incorporate knowledge of the particular devices involved.
 
-### **23. Hypervisor-Direct Model**
+### 23. Hypervisor-Direct Model
 
 <center>
 <img src="./assets/P03L06-021.png" width="650">
@@ -420,7 +420,7 @@ However, the emulation step introduces additional latency on the path of each de
 
 This is the model originally adopted by **VMware ESX**. Recall from the earlier discussion of the bare-metal model why, given VMware's position in the server market, maintaining the requisite set of drivers was feasible.
 
-### **24. Split-Device-Driver Model**
+### 24. Split-Device-Driver Model
 
 <center>
 <img src="./assets/P03L06-022.png" width="650">

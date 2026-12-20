@@ -125,7 +125,7 @@ According to the paper *Distributed Shared Memory: Concepts and Systems*" by Pro
 
 ## 8-10. DSM Design
 
-### **8. Sharing Granularity**
+### 8. Sharing Granularity
 
 <center>
 <img src="./assets/P04L03-007.png" width="650">
@@ -163,7 +163,7 @@ Observe that neither process benefits from the overhead of performing these oper
 
 To avoid such situations, the programmer must take care in allocating and laying out data on pages, or in grouping data into higher-level objects. Alternatively, a sufficiently sophisticated compiler may be able to distinguish what is actually shared state, to be allocated together within a page or object, from data whose placement together would give rise to false sharing.
 
-### **9. Access Algorithm**
+### 9. Access Algorithm
 
 <center>
 <img src="./assets/P04L03-009.png" width="650">
@@ -181,7 +181,7 @@ This is necessary in order to present a consistent view of the distributed state
 
 Since the multiple-reader/single-writer case is a simpler, special case of the multiple-reader/multiple-writer problem, the discussion in this lecture will focus on DSM support for multiple readers and multiple writers.
 
-### **10. Migration vs. Replication**
+### 10. Migration vs. Replication
 
 <center>
 <img src="./assets/P04L03-010.png" width="650">
@@ -391,7 +391,7 @@ For an object-based DSM implemented at the level of a programming language run-t
 
 ## 17-21. Consistency Models
 
-### **17. What Is a Consistency Model?**
+### 17. What Is a Consistency Model?
 
 <center>
 <img src="./assets/P04L03-027.png" width="650">
@@ -423,7 +423,7 @@ The notation is as follows:
 
 ***N.B.*** At the start of each of these timelines, all memory is assumed to be initialized to `0`.
 
-### **18. Strict Consistency**
+### 18. Strict Consistency
 
 <center>
 <img src="./assets/P04L03-029.png" width="650">
@@ -437,7 +437,7 @@ Furthermore, every node in the system must observe all of the writes performed i
 
 In practice, even in a single shared memory multiprocessor, there are no guarantees regarding the ordering of memory accesses from different cores without the use of additional locking and synchronization primitives. In a distributed system, the additional latency and the possibility of messages being lost or reordered can make such guarantees impossible to provide. Consequently, strict consistency remains a theoretical model, and other consistency models are used in practice.
 
-### **19. Sequential Consistency**
+### 19. Sequential Consistency
 
 <center>
 <img src="./assets/P04L03-030.png" width="650">
@@ -481,7 +481,7 @@ For instance, suppose `P1` subsequently writes $z$ to memory location $m_3$. It 
 
 Consider specifically the last two reads by `P4` in the figure above. With respect to the ordering of the two updates by `P1`, these reads are in the correct order. By the time `P4` observes that $m_3$ contains $z$, it already knows that $m_1$ has been updated to $x$.
 
-### **20. Causal Consistency**
+### 20. Causal Consistency
 
 <center>
 <img src="./assets/P04L03-034.png" width="650">
@@ -511,7 +511,7 @@ For writes that are *not* causally related (referred to as **concurrent writes**
 
 As before, causal consistency also ensures that writes performed by the **same processor** are visible in that same order on the other processors. For instance, in the second example above, `P5` observes the writes by `P1` to $m_1$ and $m_3$ in the order in which they were issued. Again, it would be very difficult to reason about a system in which updates from a single processor could be arbitrarily reordered.
 
-### **21. Weak Consistency**
+### 21. Weak Consistency
 
 <center>
 <img src="./assets/P04L03-037.png" width="650">

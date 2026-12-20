@@ -214,7 +214,7 @@ Once the interface definition language (IDL) is compiled and all of the code is 
 
 ## 11. Binding and Registry
 
-### **Binding**
+### Binding
 
 <center>
 <img src="./assets/P04L01-014.png" width="400">
@@ -230,7 +230,7 @@ Furthermore, binding is used by the client to determine ***how*** to establish a
   * The network protocol
   * etc.
 
-### **Registry**
+### Registry
 
 <center>
 <img src="./assets/P04L01-015.png" width="550">

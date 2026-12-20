@@ -50,7 +50,7 @@ There are numerous open-source and proprietary solutions providing technologies 
 
 ## 4-6. Internet Service Architectures
 
-### **4. Introduction**
+### 4. Introduction
 
 <center>
 <img src="./assets/P04L04-003.png" width="650">
@@ -72,7 +72,7 @@ Recall that, in the boss-worker pattern, the workers may be general-purpose (i.e
   * **Functionally homogeneous**, when all of the workers are capable of performing any of the processing steps
   * **Functionally heterogeneous**, when particular nodes are specialized to perform particular functions
 
-### **5. Homogeneous Architectures**
+### 5. Homogeneous Architectures
 
 <center>
 <img src="./assets/P04L04-005.png" width="650">
@@ -86,7 +86,7 @@ The benefit of this approach is that the **front end** can be kept relatively si
 
 One drawback of this approach is that there is little opportunity to take advantage of **caching**. For instance, suppose that a particular node has already serviced a request involving some state. Consequently, it is likely that this state is still present in the node's cache, obviating the need for a remote access to obtain the information. A simple front end that merely passes requests to the nodes in round-robin order cannot exploit this opportunity.
 
-### **6. Heterogeneous Architectures**
+### 6. Heterogeneous Architectures
 
 <center>
 <img src="./assets/P04L04-006.png" width="650">
