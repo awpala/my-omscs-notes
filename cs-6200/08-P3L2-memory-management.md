@@ -46,7 +46,7 @@ Recall that one of the **roles** of the operating system is to manage the physic
 In order to avoid the imposition of a ***limit*** on the size and on the layout of an address space (i.e., based on the amount of physical memory that is actually available, and/or based on how it is shared among processes) there is a ***decoupling*** of the notions of **physical memory** (available on the hardware itself) vs. **virtual memory** (used by the address space).
 
 As a matter of fact, most processes use **virtual addresses**, which in turn are ***translated*** into the actual **physical addresses** where the particular process state is stored.
-  * The **range** of the virtual addresses (i.e., from `V`<sub>`0`</sub> to `V`<sub>`max`</sub>) establishes the amount of virtual memory that is visible in the system, which can in fact ***exceed*** the amount of available physical memory.
+  * The **range** of the virtual addresses (i.e., from $V_{0}$ to $V_{\max}$) establishes the amount of virtual memory that is visible in the system, which can in fact ***exceed*** the amount of available physical memory.
 
 Therefore, in order to manage the **physical memory** itself, the operating system must be able to **allocate** physical memory and to **arbitrate** how the physical memory is accessed.
   * **Allocation** requires that the operating system incorporates certain **mechanisms** (e.g., algorithms and data structures) to track how physical memory is being used, as well as to determine what regions of physical memory are free at any given time.
@@ -135,7 +135,7 @@ Consider an example, as shown in the figure above. Here, there is an attempt to 
 
 The memory for `array_addr` has already been allocated in the virtual address space for the process, however, it has not yet been accessed prior to this point in the process. Consequently, the operating system has not yet allocated memory for `array_addr`.
 
-Therefore, on first access of this memory location in the virtual address space, the operating system determines that there is no physical memory corresponding to the range of virtual memory addresses corresponding to `array_addr`, therefore, the operating system will allocate a page frame `P2` from physical memory via corresponding mapping in the page table to virtual address `V_k` (with corresponding offset).
+Therefore, on first access of this memory location in the virtual address space, the operating system determines that there is no physical memory corresponding to the range of virtual memory addresses corresponding to `array_addr`, therefore, the operating system will allocate a page frame `P2` from physical memory via corresponding mapping in the page table to virtual address $V_{k}$ (with corresponding offset).
 
 Note that the physical memory for `array_addr` is only physically allocated when the process ***first*** attempts to access it (i.e., during initialization in this particular case); this is referred to as ***allocation on first touch***. This ensures that physical memory is *only* allocated when it is actually needed (e.g., to avoid allocating physical memory for data structures that programmers create but never use in the program/process).
 
@@ -230,16 +230,16 @@ To calculate the **size** of a page table, note that a page table contains the *
 For example, on a **32-bit architecture** (as in the figure shown above), a sensible sizing would be as follows:
   * Each **page table entry (PTE)** consists of `4 bytes`, which includes the page frame number (PFN) and corresponding flags.
   * Therefore, the **total number** of page table entries (PTEs) depends on the total number of **virtual page numbers (VPNs)**, which in turn is dictated by both the size of the virtual addresses and by the size of the page itself.
-  * In the case of a 32-bit architecture (for *both* the physical memory as well as the virtual address space), this amounts to a total number of page table entries (PTEs) of `2`<sup>`32`</sup>`/page size`.
+  * In the case of a 32-bit architecture (for *both* the physical memory as well as the virtual address space), this amounts to a total number of page table entries (PTEs) of $\frac{2^{32}}{\text{page size}}$.
 
-Different hardware platforms support different page sizes. For the sake of argument, taking a page size of `4 KB` (a commonly used page size), on a 32-bit architecture, this results in `[(2`<sup>`32`</sup>` total addressable bits) / (4 * 2`<sup>`10`</sup>` bits/page)] * (4 KB / 1 PTE) = 4 MB/page` for *each* process. With many active processes in a modern operating system, this can quickly become a large quantity.
+Different hardware platforms support different page sizes. For the sake of argument, taking a page size of `4 KB` (a commonly used page size), on a 32-bit architecture, this results in $\frac{2^{32}\,\text{total addressable bits}}{4 \cdot 2^{10}\,\text{bits/page}} \cdot \frac{4\,\mathrm{KB}}{1\,\mathrm{PTE}} = 4\,\mathrm{MB}/\text{page}$ for *each* process. With many active processes in a modern operating system, this can quickly become a large quantity.
   * ***N.B.*** Other common page sizes include `8 KB`, `2 MB`, `4 MB`, and `1 GB`
 
 <center>
 <img src="./assets/P03L02-017.png" width="600">
 </center>
 
-Consider similar analysis for a **64-bit architecture** having a page table entry (PTE) size of `8 bytes` and a `4 KB` page size (as before), as in the figure shown above. This gives a total number of page table entries (PTEs) of `[(2`<sup>`64`</sup>` total addressable bits) / (4 * 2`<sup>`10`</sup>` bits/page)] * (8 B / 1 PTE) = 32 PB/page` for *each* process, an astronomically large number. A natural question is therefore: Where is all of this memory stored?
+Consider similar analysis for a **64-bit architecture** having a page table entry (PTE) size of `8 bytes` and a `4 KB` page size (as before), as in the figure shown above. This gives a total number of page table entries (PTEs) of $\frac{2^{64}\,\text{total addressable bits}}{4 \cdot 2^{10}\,\text{bits/page}} \cdot \frac{8\,\mathrm{B}}{1\,\mathrm{PTE}} = 32\,\mathrm{PB}/\text{page}$ for *each* process, an astronomically large number. A natural question is therefore: Where is all of this memory stored?
 
 <center>
 <img src="./assets/P03L02-018.png" width="600">
@@ -279,16 +279,16 @@ To find the correct element within the internal page table, the **virtual addres
 </center>
 
 Using this address format, the correct physical address can be determined by the sequence shown in the figure above.
-  * The last portion of the address (`d`) is the offset (as before), which is used to compute the offset within the actual physical page frame.
-  * The first two components of the address (`p1` and `p2`) are indices into the respective page tables, which in combination produce the physical frame number (PFN) constituting the starting address of the physical-memory region.
-    * `p1` is used as an index into the outer page table (which determines the page table directory entry, i.e., pointing to the actual page table in question).
-    * `p2` is used as an index into the internal page table to produce the page table entry consisting of the physical frame number (PFN), which in turn is added to the offset (as before) to compute the actual physical address.
+  * The last portion of the address ($d$) is the offset (as before), which is used to compute the offset within the actual physical page frame.
+  * The first two components of the address ($p_{1}$ and $p_{2}$) are indices into the respective page tables, which in combination produce the physical frame number (PFN) constituting the starting address of the physical-memory region.
+    * $p_{1}$ is used as an index into the outer page table (which determines the page table directory entry, i.e., pointing to the actual page table in question).
+    * $p_{2}$ is used as an index into the internal page table to produce the page table entry consisting of the physical frame number (PFN), which in turn is added to the offset (as before) to compute the actual physical address.
 
 <center>
 <img src="./assets/P03L02-022.png" width="600">
 </center>
 
-In the figure shown above, the example shows an address format having `10 bits` for the internal page table offset (i.e., `p2`), or a page size of `2`<sup>`10`</sup> pages. Therefore, given a page offset (i.e., `d`) of `10 bits` (i.e., a corresponding **page size** of `2`<sup>`10`</sup> bits/page), each internal page table can address `(2`<sup>`10`</sup>` pages/internal page table) * (2`<sup>`10`</sup>` page size) = 1 MB / inner-page-table page element`. This indicates that whenever there is a "**gap**" in the virtual memory of size `1 MB`, it is unnecessary to allocate the corresponding page table entry in the internal page table; this correspondingly ***reduces*** the overall size of the internal page table required for a given process.
+In the figure shown above, the example shows an address format having `10 bits` for the internal page table offset (i.e., $p_{2}$), or a page size of $2^{10}$ pages. Therefore, given a page offset (i.e., $d$) of `10 bits` (i.e., a corresponding **page size** of $2^{10}$ bits/page), each internal page table can address $(2^{10}\,\text{pages/internal page table}) \cdot (2^{10}\,\text{page size}) = 1\,\mathrm{MB}/\text{inner-page-table page element}$. This indicates that whenever there is a "**gap**" in the virtual memory of size `1 MB`, it is unnecessary to allocate the corresponding page table entry in the internal page table; this correspondingly ***reduces*** the overall size of the internal page table required for a given process.
 
 In contrast, with a single-level page table design, the page table must translate *every* single virtual address, with corresponding entries for *every* virtual page number (VPN).
 
@@ -312,7 +312,7 @@ This technique is particularly important on 64-bit architectures, where the page
 <img src="./assets/P03L02-024.png" width="600">
 </center>
 
-Consider an example of such a four-level address (using 64-bit addresses), as shown in the figure above. As before, a 64-bit virtual address can be interpreted to determine which indices are used to access the various levels of the page table hierarchy. In both the two-level and four-level addresses, the last region is the offset (`d`), representing the index into the actual physical page table.
+Consider an example of such a four-level address (using 64-bit addresses), as shown in the figure above. As before, a 64-bit virtual address can be interpreted to determine which indices are used to access the various levels of the page table hierarchy. In both the two-level and four-level addresses, the last region is the offset ($d$), representing the index into the actual physical page table.
 
 There is a **trade-off** in supporting multiple levels in the page table hierarchy.
   * As a **benefit**, as multiple levels are added, the internal page tables and page table directories consequently cover increasingly smaller regions of the virtual address space, thereby potentially ***reducing*** the **page table size** (due to the resulting "gaps" increasingly matching the appropriate level of granularity).
@@ -332,9 +332,9 @@ How many total entries are there in a **single-level page table** that uses **Ad
 How many entries are there in the inner page tables of the **2-level page table** that uses **Address Format 2**?
   * `48`
 
-***Explanation***: In both formats, the page offset is `6` bits, therefore each page is `2`<sup>`6`</sup> or `64 bytes`. Furthermore:
-  * In **Address Format 1**, `6 bits` are used for the virtual page number (VPN) (i.e., `p`). Therefore, there are a total of `2`<sup>`6`</sup> or `64` different pages. Furthermore, in a single-level page table, there is an entry for *each* of these `64` pages, giving a total of `64` page table entries.
-  * In **Address Format 2**, the first two bits provide the index into the outer page table (i.e., `p`<sub>`1`</sub>), and the next four bits provide the index into to the inner page tables (i.e., `p`<sub>`2`</sub>). The bits of `p`<sub>`1`</sub> address `2`<sup>`4 + 6`</sup>` = 2`<sup>`10`</sup> virtual addresses from the virtual address space. This means that every element of the outer page table can be used to hold the translations for `1 KB` of the virtual addresses. Given that the process is such that only the first `2 KB` and the last `1 KB` of the virtual address space are allocated, then one of the entries of the outer page table will not need to be populated with a corresponding inner page table; therefore, the four-bit memory required for the inner page table (i.e., `p`<sub>`2`</sub>) can be saved and consequently reused for indexing into the inner page table, giving `2`<sup>`4`</sup>` = 16` possible entries per inner page table element. Therefore, the total number of entries that are needed across the remaining inner page tables will be `64 - 16 = 48` total page table entries, a 25% reduction in the page table size relative to the single-level page table format.
+***Explanation***: In both formats, the page offset is `6` bits, therefore each page is $2^{6}$ or `64 bytes`. Furthermore:
+  * In **Address Format 1**, `6 bits` are used for the virtual page number (VPN) (i.e., $p$). Therefore, there are a total of $2^{6}$ or `64` different pages. Furthermore, in a single-level page table, there is an entry for *each* of these `64` pages, giving a total of `64` page table entries.
+  * In **Address Format 2**, the first two bits provide the index into the outer page table (i.e., $p_{1}$), and the next four bits provide the index into to the inner page tables (i.e., $p_{2}$). The bits of $p_{1}$ address $2^{4 + 6} = 2^{10}$ virtual addresses from the virtual address space. This means that every element of the outer page table can be used to hold the translations for `1 KB` of the virtual addresses. Given that the process is such that only the first `2 KB` and the last `1 KB` of the virtual address space are allocated, then one of the entries of the outer page table will not need to be populated with a corresponding inner page table; therefore, the four-bit memory required for the inner page table (i.e., $p_{2}$) can be saved and consequently reused for indexing into the inner page table, giving $2^{4} = 16$ possible entries per inner page table element. Therefore, the total number of entries that are needed across the remaining inner page tables will be $64 - 16 = 48$ total page table entries, a 25% reduction in the page table size relative to the single-level page table format.
 
 ## 10. Speeding Up Translation Lookaside Buffers (TLBs)
 
@@ -390,12 +390,12 @@ Another (and completely different) way to organize the address translation proce
 
 Here, the **page table entries (PTEs)** contain information, one for each element of the **physical memory** (e.g., in terms of **physical frame numbers (PFNs)**, each of the page table elements correpsond to one such PFN).
 
-On modern platforms, there is physical memory on the order of 10s of terabytes (i.e., `O(10 TB)`), and correspondingly a virtual memory comprising an address space that can reach the order of petabytes and beyond (i.e., `O(PB)`, `O(EB)`, etc.). Therefore, it is much more efficient for a process to have a page table structure that is on the order of the available physical memory, rather than on the order of the virtual memory address space.
+On modern platforms, there is physical memory on the order of 10s of terabytes (i.e., $O(10\,\mathrm{TB})$), and correspondingly a virtual memory comprising an address space that can reach the order of petabytes and beyond (i.e., $O(\mathrm{PB})$, $O(\mathrm{EB})$, etc.). Therefore, it is much more efficient for a process to have a page table structure that is on the order of the available physical memory, rather than on the order of the virtual memory address space.
 
 Using such inverted page tables, finding the translation occurs as follows:
-1. The page table is searched based on the **process id** (`pid`) and the first part of the virtual address (`p`), as was seen previously. 
-2. When the appropriate entry (i.e., `pid-p` combination) is found in the page table, the corresponding **index** (`i`) (i.e., the element where this information is stored) denotes the **physical frame number (PFN)** of the memory location that is indexed by the **logical address** in question.
-3. Combining this with the actual offset (i.e., combining `pid-p` with `d`) produces the **physical address** that is being referenced from the CPU.
+1. The page table is searched based on the **process id** (`pid`) and the first part of the virtual address ($p$), as was seen previously.
+2. When the appropriate entry (i.e., `pid-p` combination) is found in the page table, the corresponding **index** ($i$) (i.e., the element where this information is stored) denotes the **physical frame number (PFN)** of the memory location that is indexed by the **logical address** in question.
+3. Combining this with the actual offset (i.e., combining `pid-p` with $d$) produces the **physical address** that is being referenced from the CPU.
 
 The **problem** with inverted page tables is that they require to perform a **linear search** of the page table to find which entry matches the `pid-p` information that is part of the logical address presented by the CPU. Since the physical memory can be arbitrarily assigned to different processes, the page table generally is *not* ordered (i.e., two adjacent entries in the page table in general will pertain to two unrelated processes), and there is no clever search technique used to speed up this search operation.
 
@@ -410,10 +410,10 @@ However, in practice, the **translation look-aside buffer (TLB)** catches  many 
 To address the linear search issue of inverted page tables, they are supplemented with so-called **hashing page tables**, as in the figure shown above.
 
 In the most general terms, a hashing page table operates as follows:
-  1. A **hash function** is used to compute a **hash** based on a portion of the address (i.e., `p`).
-  2. The resulting hash is an entry in the **hash table**, which points to a **linked list** of possible matches for the corresponding portion (i.e., `p`) of the **logical address**.
+  1. A **hash function** is used to compute a **hash** based on a portion of the address (i.e., $p$).
+  2. The resulting hash is an entry in the **hash table**, which points to a **linked list** of possible matches for the corresponding portion (i.e., $p$) of the **logical address**.
       * This correspondingly increases the speed of the linear search (and therefore the overall address translation operation), inasmuch as it narrows the search candidates to the relatively few entries into the inverted page table that are present in the linked list (i.e., as opposed to searching the entire page table itself).
-  3. When a match is found on the linked list, the **physical address** can be produced from the offest (`d`), as before.
+  3. When a match is found on the linked list, the **physical address** can be produced from the offest ($d$), as before.
 
 ## 12. Segmentation
 
@@ -446,7 +446,7 @@ The type of address translation that is possible on a particular platform is det
 <img src="./assets/P03L02-031.png" width="650">
 </center>
 
-Up to this point, the matter of selecting an appropriate page size has not been considered. In the examples examined thus far, the address formats used (arbitrarily selected) offsets of `10` or `12` bits (i.e., for demonstration purposes). Correspondingly, this offset determines the total amount of addresses in the page, and therefore the corresponding page size (e.g., `2`<sup>`10`</sup>` = 1 KB` and `2`<sup>`12`</sup>` = 4 KB` addressable page sizes, respectively).
+Up to this point, the matter of selecting an appropriate page size has not been considered. In the examples examined thus far, the address formats used (arbitrarily selected) offsets of `10` or `12` bits (i.e., for demonstration purposes). Correspondingly, this offset determines the total amount of addresses in the page, and therefore the corresponding page size (e.g., $2^{10} = 1\,\mathrm{KB}$ and $2^{12} = 4\,\mathrm{KB}$ addressable page sizes, respectively).
 
 However, in practice, real systems support different page sizes. Linux and x86 platforms support several common page sizes:
   * `4 KB`, the most common, and the default option on these platforms
@@ -456,8 +456,8 @@ However, in practice, real systems support different page sizes. Linux and x86 p
     * To address `1 GB` of content in a page, this requires `30 bits` for the page offsets.
 
 The key **benefit** of using the larger page sizes (e.g., `2 MB` and `1 GB`) is that more bits in the virtual address are used for the offset bits, and consequently fewer bits are used to represent the virtual page numbers (VPNs) and correspondingly fewer necessary entries in the page table. In fact, use of the larger page sizes significantly reduces the size of the page table:
-  * Compared to the `4 KB` page size, the large (`2 MB`) page size reduces the page table size by a factor of `512×`.
-  * Compared to the `4 KB` page size, the huge (`1 GB`) page size reduces the page table size by a factor of `1024×`.
+  * Compared to the `4 KB` page size, the large (`2 MB`) page size reduces the page table size by a factor of $512\times$.
+  * Compared to the `4 KB` page size, the huge (`1 GB`) page size reduces the page table size by a factor of $1024\times$.
 
 Therefore, in summary, the key **benefits** of larger page sizes include:
   * Fewer page table entries, resulting in smaller page tables
@@ -482,8 +482,8 @@ On a **12-bit architecture**, what are the number of entries in the page table i
     * `8` entries
 
 ***Explanation***: If the architecture is 12-bit, then the addresses are 12 bits long.
-  * For a 32-byte page size, this requires `log`<sub>`2`</sub>`32 = 5` bits for the offset into the page, leaving `12 - 5 = 7` bits for the virtual page number (VPN), or `2`<sup>`7`</sup>` = 128` entries.
-  * Similarly, for a 512-byte page size, this requires `log`<sub>`2`</sub>`512 = 9` bits for the offset into the page, leaving `12 - 9 = 3` bits for the virtual page number (VPN), or `2`<sup>`3`</sup>` = 8` entries.
+  * For a 32-byte page size, this requires $\log_{2} 32 = 5$ bits for the offset into the page, leaving $12 - 5 = 7$ bits for the virtual page number (VPN), or $2^{7} = 128$ entries.
+  * Similarly, for a 512-byte page size, this requires $\log_{2} 512 = 9$ bits for the offset into the page, leaving $12 - 9 = 3$ bits for the virtual page number (VPN), or $2^{3} = 8$ entries.
 
 Therefore, the impact of using a larger page size is a corresponding decrease in the number of page table entries (i.e., a smaller page table size).
 
@@ -576,9 +576,9 @@ To address the issues of free-space fragmentation and aggregation discussed in t
 <img src="./assets/P03L02-041.png" width="650">
 </center>
 
-The Buddy Allocator starts with some consecutive memory region that is free and has a size of `2`<sup>`x`</sup>.
+The Buddy Allocator starts with some consecutive memory region that is free and has a size of $2^{x}$.
 
-Whenever a **request** arrives, the allocator subdivides the initial large area into **chunks**, such that each chunk is also `2`<sup>`x`</sup>. It continues to subdivide the chunks in this manner until it finds the ***smallest*** chunk of size `2`<sup>`x`</sup> that can satisfy the request.
+Whenever a **request** arrives, the allocator subdivides the initial large area into **chunks**, such that each chunk is also $2^{x}$. It continues to subdivide the chunks in this manner until it finds the ***smallest*** chunk of size $2^{x}$ that can satisfy the request.
   * For example, in the figure shown above, when the first request of `8` pages is received, the Buddy Allocator subdivides the initial `64`-page region into two `32`-page chunks, then subdivides one of these into two `16`-page chunks, and then subdivides one of these into two `8`-page chunks, using one of these to satisfy the request.
   * Subsequently, when another request for `8` pages is received, the other `8`-page free chunk is allocated accordingly.
   * Subsequently, when another request for `4` pages is received, the other `16`-page chunk is subdivided into two `8`-page chunks, one of which is subdivided into two `4`-page chunks, which provides a free chunk to satisfy the request.
@@ -588,7 +588,7 @@ Therefore, fragmentation still occurs in the Buddy Allocator, however, a key **b
 
 Furthermore, the checking of the free areas can be propagated further up the tree to check the other "buddies" (i.e., those having larger sizes than the initial chunk in question at the time of the request to free).
 
-***N.B.*** The use of regions of size `2`<sup>`x`</sup> ensures alignment of the "buddies" regions such that they only differ by one bit, making it easier to perform the necessary checks when combining or splitting chunks.
+***N.B.*** The use of regions of size $2^{x}$ ensures alignment of the "buddies" regions such that they only differ by one bit, making it easier to perform the necessary checks when combining or splitting chunks.
 
 ### Slab Allocator
 
@@ -596,7 +596,7 @@ Furthermore, the checking of the free areas can be propagated further up the tre
 <img src="./assets/P03L02-042.png" width="650">
 </center>
 
-Inasmuch as allocations using the Buddy algorithm must be made strictly at a granularity of `2`<sup>`x`</sup>, this means that there will be some **internal fragmentation** when using the Buddy Allocator. This is particularly problematic because there are a lot of data structures used commonly in the Linux kernel that are not of a size close to `2`<sup>`x`</sup> (e.g., the task data structure `task_struct` is 1.7 KB).
+Inasmuch as allocations using the Buddy algorithm must be made strictly at a granularity of $2^{x}$, this means that there will be some **internal fragmentation** when using the Buddy Allocator. This is particularly problematic because there are a lot of data structures used commonly in the Linux kernel that are not of a size close to $2^{x}$ (e.g., the task data structure `task_struct` is 1.7 KB).
 
 To resolve this issue, Linux also uses the **Slab Allocator** in the Linux kernel. The Slab Allocator build custom object **caches** on top of **slabs**, with the slabs themselves representing contiguously-allocated physical memory. 
   * When the kernel starts, it pre-creates caches for the different object types (e.g., a cache for `task_struct`, for the directory entries objects, etc.).

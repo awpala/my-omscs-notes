@@ -60,7 +60,7 @@ Therefore, a process represents the **execution state** of an *active* applicati
 
 A process encapsulates the ***entire state*** of a running application, including the code, data, all variables allocated by the application, etc.
 
-Every element of the process state must be ***uniquely idenfied*** by its **address**. Therefore, an **address space** is an abstraction provided by the operating system used to encapsulate the process's state. The address state is defined over a range `V`<sub>`0`</sub> to `V`<sub>`max`</sub>, with different parts of the process state occurring in correspondingly different parts of this range.
+Every element of the process state must be ***uniquely idenfied*** by its **address**. Therefore, an **address space** is an abstraction provided by the operating system used to encapsulate the process's state. The address state is defined over a range $V_{0}$ to $V_{\max}$, with different parts of the process state occurring in correspondingly different parts of this range.
 
 The different types of state include:
   * **text** and **data**
@@ -85,7 +85,7 @@ If a procedure (e.g., `Y`) is called in the stack during process execution, the 
 <img src="./assets/P02L01-008.png" width="300">
 </center>
 
-Collectively, this "in memory" representation of a process is called an **address space**, wherein the potential range of addresses (i.e., `V`<sub>`0`</sub> to `V`<sub>`max`</sub>) constitute the **virtual addresses** used by the process to reference the relevant parts of its state.
+Collectively, this "in memory" representation of a process is called an **address space**, wherein the potential range of addresses (i.e., $V_{0}$ to $V_{\max}$) constitute the **virtual addresses** used by the process to reference the relevant parts of its state.
 
 <center>
 <img src="./assets/P02L01-009.png" width="150">
@@ -102,7 +102,7 @@ In the case of a process, the memory management hardware and the operating syste
 
 ## 6. Address Space and Memory Management
 
-Recall that not all addresses require the *entire* virtual address space; there may be portions which are ***not*** allocated. Furthermore, there may be insufficient physical memory available to store the entire virtual address space that is occupied/allocated (e.g., a virtual address space comprised of 32-bit addresses can occupy up to 2<sup>32</sup> or over 4 GB of physical memory *per process*).
+Recall that not all addresses require the *entire* virtual address space; there may be portions which are ***not*** allocated. Furthermore, there may be insufficient physical memory available to store the entire virtual address space that is occupied/allocated (e.g., a virtual address space comprised of 32-bit addresses can occupy up to $2^{32}$ or over 4 GB of physical memory *per process*).
 
 <center>
 <img src="./assets/P02L01-011.png" width="350">
@@ -350,7 +350,7 @@ As these questions imply, the longer a process runs, the less frequently the sch
 <img src="./assets/P02L01-029.png" width="550">
 </center>
 
-Consider the scenario in the figure shown above, wherein a process runs for an elapsed time of *`T`*<sub>`p`</sub>, and the scheduler spends time *`t`*<sub>`sched`</sub> to execute.
+Consider the scenario in the figure shown above, wherein a process runs for an elapsed time of $T_{p}$, and the scheduler spends time $t_{\text{sched}}$ to execute.
 
 To quantify how well the CPU is utilized, this can be computed as follows:
 
@@ -361,19 +361,19 @@ $$
 = \boxed{\frac{T_p}{T_p + t_{\text{sched}}}}
 $$
 
-Therefore, if *`T`*<sub>`P`</sub> `=` *`t`*<sub>`sched`</sub>, only 50% of the CPU time is spent on useful work.
+Therefore, if $T_{p} = t_{\text{sched}}$, only 50% of the CPU time is spent on useful work.
 
 <center>
 <img src="./assets/P02L01-031.png" width="550">
 </center>
 
-Now consider the case where *`T`*<sub>`P`</sub> `>>` *`t`*<sub>`sched`</sub> (e.g., *`T`*<sub>`P`</sub> `=` `10`*`t`*<sub>`sched`</sub>). In this case, the useful CPU work is much higher (e.g., `91%` when *`T`*<sub>`P`</sub> `=` `10`*`t`*<sub>`sched`</sub>).
+Now consider the case where $T_{p} \gg t_{\text{sched}}$ (e.g., $T_{p} = 10\,t_{\text{sched}}$). In this case, the useful CPU work is much higher (e.g., $91\%$ when $T_{p} = 10\,t_{\text{sched}}$).
 
 <center>
 <img src="./assets/P02L01-032.png" width="550">
 </center>
 
-In these examples, time *`T`*<sub>`P`</sub> (the **timeslice**) refers to the time allocated to a process on the CPU.
+In these examples, time $T_{p}$ (the **timeslice**) refers to the time allocated to a process on the CPU.
 
 As is apparent from these examples, there are many **tradeoffs** in making **design decisions** for scheduling, e.g.,:
   * What are the appropriate timeslice values?

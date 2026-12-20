@@ -114,17 +114,17 @@ A useful way to organize the tasks is to use a first-in, first-out (FIFO) queue 
 <img src="./assets/P03L01-006.png" width="550">
 </center>
 
-Consider a scenario where tasks `T1`, `T2`, and `T3` have the execution times `1s`, `10s`, and `1s` (respectively). Furthermore, the tasks arrive in the order `T1 (first) -> T2 -> T3 (last)` (i.e., the order in which the tasks are placed in the runqueue).
+Consider a scenario where tasks `T1`, `T2`, and `T3` have the execution times $1\,\mathrm{s}$, $10\,\mathrm{s}$, and $1\,\mathrm{s}$ (respectively). Furthermore, the tasks arrive in the order `T1 (first) -> T2 -> T3 (last)` (i.e., the order in which the tasks are placed in the runqueue).
 
 Evaluating the corresponding metrics gives the following:
   * ***throughput***
-    * `3 tasks / (1 + 10 + 1) s = 0.25 tasks/s`
+    * $\frac{3\,\text{tasks}}{(1 + 10 + 1)\,\mathrm{s}} = 0.25\,\text{tasks}/\mathrm{s}$
   * ***average completion time***
-    * `(1 + 11 + 12) s / 3 tasks = 8 s/task`
-      * `T1` completes in `1s`, which is immediately followed by execution of `T2` taking `10s` to complete (for a total completion time of `1 + 10 = 11s`, including the prior execution time of `T1`), and then finally `T3` completes execution in `1s` (in total `1 + 10 + 1 = 12s`, including the prior execution times of `T1` and `T2`)
+    * $\frac{(1 + 11 + 12)\,\mathrm{s}}{3\,\text{tasks}} = 8\,\mathrm{s}/\text{task}$
+      * `T1` completes in $1\,\mathrm{s}$, which is immediately followed by execution of `T2` taking $10\,\mathrm{s}$ to complete (for a total completion time of $1 + 10 = 11\,\mathrm{s}$, including the prior execution time of `T1`), and then finally `T3` completes execution in $1\,\mathrm{s}$ (in total $1 + 10 + 1 = 12\,\mathrm{s}$, including the prior execution times of `T1` and `T2`)
   * ***average wait time***
-    * `(0 + 1 + 11) s / 3 tasks = 4 s/task`
-      * `T2` waits `1s` for `T1` to complete in order to proceed with execution, and similarly `T3` waits `10s` for `T2`
+    * $\frac{(0 + 1 + 11)\,\mathrm{s}}{3\,\text{tasks}} = 4\,\mathrm{s}/\text{task}$
+      * `T2` waits $1\,\mathrm{s}$ for `T1` to complete in order to proceed with execution, and similarly `T3` waits $10\,\mathrm{s}$ for `T2`
 
 Given this simple scheduling algorithm, we can achieve better performance with respect to these metrics using other algorithms, as discussed next.
 
@@ -150,18 +150,18 @@ Therefore, it is not strictly necessary to use a queue data structure for the ru
 
 Consider an analysis of the performance of the shortest job first (SJF) scheduling algorithm. Assume that SJF is used to schedule the tasks `T1`, `T2`, and `T3`. Furthermore, assume the following:
   * The CPU scheduler does not preempt tasks (i.e., a run-to-completion model is used).
-  * The known execution times are as follows: `T1 = 1s`, `T2 = 10s`, `T3 = 1s`
-  * All three tasks arrive into the system at the same time, `t = 0s`
+  * The known execution times are as follows: $\mathrm{T1} = 1\,\mathrm{s}$, $\mathrm{T2} = 10\,\mathrm{s}$, $\mathrm{T3} = 1\,\mathrm{s}$
+  * All three tasks arrive into the system at the same time, $t = 0\,\mathrm{s}$
 
 Calculate the throughput, average completion time, and average wait time via the SJF algorithm.
   * **throughput**
-    * `3 tasks / (1 + 1 + 10) s = 0.25 tasks/s`
+    * $\frac{3\,\text{tasks}}{(1 + 1 + 10)\,\mathrm{s}} = 0.25\,\text{tasks}/\mathrm{s}$
       * via ordering `T1 (first) -> T3 -> T2 (last)`
   * **average completion time**
-    * `(1 + 2 + 12) s / 3 tasks = 5 s/task`
+    * $\frac{(1 + 2 + 12)\,\mathrm{s}}{3\,\text{tasks}} = 5\,\mathrm{s}/\text{task}$
       * via ordering `T1 (first) -> T3 -> T2 (last)`
   * **average wait time**
-    * `(0 + 1 + 2) s / 3 tasks = 1 s/task`
+    * $\frac{(0 + 1 + 2)\,\mathrm{s}}{3\,\text{tasks}} = 1\,\mathrm{s}/\text{task}$
       * via ordering `T1 (first) -> T3 -> T2 (last)`
 
 ***N.B.*** Observe that the average completion time and average wait time are shorter compared to the first-come, first serve scheduling algorithm (cf. Section 4).
@@ -194,8 +194,8 @@ Reference equations:
   {n_{\text{tasks}}}
   $$
 
-where *`n`*<sub>`tasks`</sub> is the number of tasks, *`t`*<sub>`e`</sub> is the total (cumulative) execution time for a task (i.e., relative to time `t = 0`), and *`t`*<sub>`w`</sub> is a wait time for a task.
-  * ***N.B.*** *`i`* and *`j`* are indices denoting specific tasks, where both *`i`* and *`j`* are indexed in the ***order*** of the tasks' executions (e.g., *`i`* and *`j`* represent indices `1`, `2`, and `3` for tasks `T1`, `T3`, and `T2` (respectively) in this quiz's example). Correspondingly, index variables *`t`*<sub>*`i`*</sub> and *`t`*<sub>*`j`*</sub> denote these tasks' single-task execution times (e.g., `1s`, `1s`, and `10s` for tasks `T1`, `T3`, and `T2` (respectively) in this quiz's example).
+where $n_{\text{tasks}}$ is the number of tasks, $t_{e}$ is the total (cumulative) execution time for a task (i.e., relative to time $t = 0$), and $t_{w}$ is a wait time for a task.
+  * ***N.B.*** $i$ and $j$ are indices denoting specific tasks, where both $i$ and $j$ are indexed in the ***order*** of the tasks' executions (e.g., $i$ and $j$ represent indices `1`, `2`, and `3` for tasks `T1`, `T3`, and `T2` (respectively) in this quiz's example). Correspondingly, index variables $t_{i}$ and $t_{j}$ denote these tasks' single-task execution times (e.g., $1\,\mathrm{s}$, $1\,\mathrm{s}$, and $10\,\mathrm{s}$ for tasks `T1`, `T3`, and `T2` (respectively) in this quiz's example).
 
 ## 6-7. Preemptive Scheduling
 
@@ -209,19 +209,19 @@ Up to this point, the discussion has assumed that the currently executing task o
 
 First, consider preemption in conjunction with the shortest job first (SJF) scheduling algorithm.
 
-Here, let us additionally relax the assumption that all tasks arrive at the same time (i.e., time `t = 0 s`), but rather the tasks can **arrive** at ***arbitrarily different*** times. Furthermore, the initial assumption that the tasks' respective execution times are known still holds.
+Here, let us additionally relax the assumption that all tasks arrive at the same time (i.e., time $t = 0\,\mathrm{s}$), but rather the tasks can **arrive** at ***arbitrarily different*** times. Furthermore, the initial assumption that the tasks' respective execution times are known still holds.
 
-In the figure shown above, task `T2` arrives first (i.e., at time `t = 0s`). Therefore, upon arrival, the CPU scheduler detects `T2` and schedules it to run on the CPU immediately.
+In the figure shown above, task `T2` arrives first (i.e., at time $t = 0\,\mathrm{s}$). Therefore, upon arrival, the CPU scheduler detects `T2` and schedules it to run on the CPU immediately.
 
-Upon arrival of tasks `T1` and `T3` at time `t = 2s`, `T2` is preempted due to the shortest job first scheduling algorithm (i.e., `T2`'s execution time is comparatively larger than both `T1` and `T3`).
+Upon arrival of tasks `T1` and `T3` at time $t = 2\,\mathrm{s}$, `T2` is preempted due to the shortest job first scheduling algorithm (i.e., `T2`'s execution time is comparatively larger than both `T1` and `T3`).
 
-The subsequent execution therefore occurs as in the time plot in the figure shown above. To achieve this behavior, whenever a new task(s) enter the runqueue (e.g., `T1` and `T3` at time `t = 2s`), the CPU scheduler must be invoked in order to inspect the execution times of the tasks and consequently decide whether or not to preempt the currently executing task (e.g., `T2` immediately prior to time `t = 2s`).
+The subsequent execution therefore occurs as in the time plot in the figure shown above. To achieve this behavior, whenever a new task(s) enter the runqueue (e.g., `T1` and `T3` at time $t = 2\,\mathrm{s}$), the CPU scheduler must be invoked in order to inspect the execution times of the tasks and consequently decide whether or not to preempt the currently executing task (e.g., `T2` immediately prior to time $t = 2\,\mathrm{s}$).
 
 While it is assumed here that the execution time for each task is known, in practice it is difficult to determine this a priori, as this is influenced by many factors (e.g., input dependencies for the task, presence/absent of the task's data in the cache, which other tasks are running in the system, etc.).
 
 Therefore, in principle, it is necessary to employ certain **heuristics** based on the task's history in order to estimate the execution time for the task in question. With respect to the *future* execution time of the task, a useful heuristic is to use the task's **past running time**, e.g.,:
   * How long did a task run in the most recent execution?
-  * How long did a task run for the last `n` executions?
+  * How long did a task run for the last $n$ executions?
     * This can be used to determine an average over a period of time, over a number of past executions, etc. Such an averaging over a defined time interval is called a **windowed average**.
 
 ### 7. Priority Scheduling
@@ -238,7 +238,7 @@ In such scenarios, the CPU scheduler must be able to run the **highest priority*
 
 Returning to the previous example, consider now the scenario which includes priority scheduling as in the figure shown above, whereby tasks `T1`, `T2`, and `T3` have priorities `P1`, `P2`, and `P3` (respectively) such that `P1 (lowest) < P2 < P3 (highest)`.
 
-As before, the process begins with task `T2` executing immediately upon arrival at time `t = 0s`. Upon arrival of tasks `T1` and `T3` at time `t = 2s`, based on the relative priorities of these tasks, `T2` is preempted to permit the higher-priority task `T3` to execute.
+As before, the process begins with task `T2` executing immediately upon arrival at time $t = 0\,\mathrm{s}$. Upon arrival of tasks `T1` and `T3` at time $t = 2\,\mathrm{s}$, based on the relative priorities of these tasks, `T2` is preempted to permit the higher-priority task `T3` to execute.
 
 Once `T3` completes execution, `T2` is now of relatively highest priority and proceed with completing execution, followed by `T1` (which executes last).
 
@@ -268,22 +268,22 @@ Consider now the performance metrics for a preemptive CPU scheduler.
 
 An operating system scheduler uses a priority-based scheduling algorithm with preemption to schedule tasks. Given the values shown in the table above, determine the finishing times of each task. Assume that the priorities are `P3 (lowest) < P2 < P1 (highest)`.
   * `T1` finishes at:
-    * `t = 8s`
+    * $t = 8\,\mathrm{s}$
   * `T2` finishes at:
-    * `t = 10s`
+    * $t = 10\,\mathrm{s}$
   * `T3` finishes at:
-    * `t = 11s`
+    * $t = 11\,\mathrm{s}$
 
 <center>
 <img src="./assets/P03L01-016.png" width="400">
 </center>
 
 The time plot for these tasks is as shown in the figure above, which is described by the following sequence of events:
-  1. `T3` arrives first, and executes for `3s` (`1s` remaining to complete `T3`).
-  2. At time `t = 3s` `T2` arrives, and `T3` is preempted to allow `T2` to run. `T2` runs for `2s` (`2s` remaining to complete `T2`).
-  * At time `t = 5s` `T1` arrives, and `T2` is preempted to allow `T1` to run. `T1` runs for `3s` to completion.
-  * At time `t = 8s` (upon completion of `T1`), `T2` and `T3` remain in the runqueue. Since `T2` has relatively higher priority, it is scheduled to run, and subsequently runs to completion.
-  * Finally, at `t = 10s`, `T3` is scheduled to run, and subsequently runs to completion.
+  1. `T3` arrives first, and executes for $3\,\mathrm{s}$ ($1\,\mathrm{s}$ remaining to complete `T3`).
+  2. At time $t = 3\,\mathrm{s}$ `T2` arrives, and `T3` is preempted to allow `T2` to run. `T2` runs for $2\,\mathrm{s}$ ($2\,\mathrm{s}$ remaining to complete `T2`).
+  * At time $t = 5\,\mathrm{s}$ `T1` arrives, and `T2` is preempted to allow `T1` to run. `T1` runs for $3\,\mathrm{s}$ to completion.
+  * At time $t = 8\,\mathrm{s}$ (upon completion of `T1`), `T2` and `T3` remain in the runqueue. Since `T2` has relatively higher priority, it is scheduled to run, and subsequently runs to completion.
+  * Finally, at $t = 10\,\mathrm{s}$, `T3` is scheduled to run, and subsequently runs to completion.
 
 ## 9. Priority Inversion
 
@@ -296,17 +296,17 @@ An interesting phenomenon called **priority inversion** occurs when priorities a
 Consider the configuration described in the figure shown above, which assumes a shortest job first (SJF) scheduling algorithm. Here, the priorities are: `P3 (lowest) < P2 < P1 (highest)`. For simplicity, the execution times are omitted, but can be assumed to have some finite duration extending beyond the time scale of the shown time plot.
 
 The sequence of events is as follows:
-  1. Initially, `T3` is the only task present in the system. At time `t = 3s`, `T3` acquires a lock.
-  2. At time `t = 3s`, `T2` arrives, and since `T2` has a higher priority than `T3`, `T3` is preempted to allow for `T2`'s execution.
-  3. At time `t = 5s`, `T1` arrives, and since `T1` has a higher priority than `T2`, `T2` is preempted to allow for `T1`'s execution.
-  4. `T1` executes for `2s`, at which point it reaches a point in its execution where it must acquire the lock held by `T3`.
+  1. Initially, `T3` is the only task present in the system. At time $t = 3\,\mathrm{s}$, `T3` acquires a lock.
+  2. At time $t = 3\,\mathrm{s}$, `T2` arrives, and since `T2` has a higher priority than `T3`, `T3` is preempted to allow for `T2`'s execution.
+  3. At time $t = 5\,\mathrm{s}$, `T1` arrives, and since `T1` has a higher priority than `T2`, `T2` is preempted to allow for `T1`'s execution.
+  4. `T1` executes for $2\,\mathrm{s}$, at which point it reaches a point in its execution where it must acquire the lock held by `T3`.
   5. Since the lock is not accessible by `T1`, `T1` is put on a wait queue associated with the lock, and the next highest priority task `T2` is consequently scheduled to execute.
-  6. At time `t = 9s`, `T2` completes execution, and since `T3` is the only *runnable* task at this point, `T3` proceeds with execution.
-  7. At time `t = 11s`, `T3` releases the lock, thereby allowing for the higher priority `T1` to proceed with execution; consequently, `T3` is preempted, and `T1` acquires the lock and executes.
+  6. At time $t = 9\,\mathrm{s}$, `T2` completes execution, and since `T3` is the only *runnable* task at this point, `T3` proceeds with execution.
+  7. At time $t = 11\,\mathrm{s}$, `T3` releases the lock, thereby allowing for the higher priority `T1` to proceed with execution; consequently, `T3` is preempted, and `T1` acquires the lock and executes.
 
 Based on this sequence, the ***expected priority*** is `T1 (highest) > T2 > T3 (lowest)`. However, the ***actual order of execution*** that occurs is `T2`, `T3`, `T1`. Therefore, the priorities of the tasks are **inverted**.
 
-A **solution** to this inversion problem is to temporarily **boost** the priority of the mutex owner (e.g., at time `t = 7s`, rather than executing `T2`, boost the priority of `T3` to the level of `T1` in order to allow `T3` to execute and eventually free the lock so that `T1` can proceed, rather than performing the intermediate switch to `T2` first instead).
+A **solution** to this inversion problem is to temporarily **boost** the priority of the mutex owner (e.g., at time $t = 7\,\mathrm{s}$, rather than executing `T2`, boost the priority of `T3` to the level of `T1` in order to allow `T3` to execute and eventually free the lock so that `T1` can proceed, rather than performing the intermediate switch to `T2` first instead).
   * This technique in particular demonstrates the importance of tracking the current owner of the mutex (e.g., in the corresponding mutex data structure), as this information allows to perform such coordination in the first place.
   * Furthermore, note that such boosting generally should only be performed ***temporarily*** (e.g., after `T3` releases the lock, it should be restored to its original low priority level).
 
@@ -320,7 +320,7 @@ When it comes to running tasks that have the ***same*** priority level, there ar
 <img src="./assets/P03L01-018.png" width="650">
 </center>
 
-A popular option is the so-called **round robin scheduling** algorithm, as demonstrated in the figure shown above. Here, there are three tasks `T1`, `T2`, and `T3`, with all three having the *same* priority and entering the system at the same time (i.e., time `t = 0s`), and consequently entering the runqueue.
+A popular option is the so-called **round robin scheduling** algorithm, as demonstrated in the figure shown above. Here, there are three tasks `T1`, `T2`, and `T3`, with all three having the *same* priority and entering the system at the same time (i.e., time $t = 0\,\mathrm{s}$), and consequently entering the runqueue.
 
 With round robin scheduling, the first task is selected from the head of the queue (e.g., `T1`), similarly to the first-come, first serve (FCFS) scheduling algorithm.
 
@@ -328,7 +328,7 @@ With round robin scheduling, the first task is selected from the head of the que
 <img src="./assets/P03L01-019.png" width="650">
 </center>
 
-However, unlike in first-come, first-serve (FCFS) scheduling (where it is assumed that each task executes to completion), there is the possibility of a task being interrupted (e.g., `T1` yields to wait on an I/O operation at time `t = 1s`). If this occurs, the blocked task either completes or is placed at the tail of the queue, and the next task in the queue (e.g., `T2`) is selected to run. This process then proceeds in this manner until the queue is empty.
+However, unlike in first-come, first-serve (FCFS) scheduling (where it is assumed that each task executes to completion), there is the possibility of a task being interrupted (e.g., `T1` yields to wait on an I/O operation at time $t = 1\,\mathrm{s}$). If this occurs, the blocked task either completes or is placed at the tail of the queue, and the next task in the queue (e.g., `T2`) is selected to run. This process then proceeds in this manner until the queue is empty.
 
 <center>
 <img src="./assets/P03L01-020.png" width="650">
@@ -340,7 +340,7 @@ Conversely, if there were no I/O operation to interrupt `T1`, execution of the t
 <img src="./assets/P03L01-021.png" width="650">
 </center>
 
-Round robin scheduling can also be generalized to include **priorities**. Consider, for example (as in the figure shown above), that the tasks arrive at different times having different priorities such that `P1 (lowest) < P2 < P3 (highest)`. In this case, if a higher priority task arrives (e.g., when `T2` arrives at time `t = 1s`), then the currently running task (e.g., `T1` immediately prior to time `t = 1s`) is preempted to proceed with execution of the former.
+Round robin scheduling can also be generalized to include **priorities**. Consider, for example (as in the figure shown above), that the tasks arrive at different times having different priorities such that `P1 (lowest) < P2 < P3 (highest)`. In this case, if a higher priority task arrives (e.g., when `T2` arrives at time $t = 1\,\mathrm{s}$), then the currently running task (e.g., `T1` immediately prior to time $t = 1\,\mathrm{s}$) is preempted to proceed with execution of the former.
 
 <center>
 <img src="./assets/P03L01-022.png" width="650">
@@ -356,7 +356,7 @@ Therefore, in order to include priorities with round robin scheduling, it is nec
 
 A further **modification** that is sensible for round robin scheduling is rather than to wait for tasks to yield explicitly, instead to interrupt them so that they are **interleaved** (i.e., such that the tasks currently in the system are "mixed" together). Such a mechanism is called **timeslicing**.
 
-For example, in the figure shown above, each task is assigned a timeslice of one time unit (e.g., `1s`), and operates over this fixed interval and then the system proceeds onto the next task in a round-robin manner via the runqueue (with a corresponding interruption of the current task, if necessary), and thus the system proceeds in this manner until all tasks complete execution.
+For example, in the figure shown above, each task is assigned a timeslice of one time unit (e.g., $1\,\mathrm{s}$), and operates over this fixed interval and then the system proceeds onto the next task in a round-robin manner via the runqueue (with a corresponding interruption of the current task, if necessary), and thus the system proceeds in this manner until all tasks complete execution.
 
 Timeslicing will now be discussed in more detail in the following sections.
 
@@ -389,14 +389,14 @@ Irrespectively of the particular system configuration, the use of timeslices all
 Consider an example derived from that seen previously in the lecture, as in the figure shown above.
   * Note that here the metrics (i.e., throughput, average wait time, and average completion time) computed with respect to the first-come, first-serve (FCFS) scheduling algorithm also apply to the round robin (RR) without timeslices scheduling algorithm. As given, the tasks `T1`, `T2`, and `T3` would be scheduled in the usual manner via the runqueue (i.e., in order of position within the queue).
 
-For the round robin (RR) scheduling algorithm with a timeslice *`t`*<sub>`s`</sub> of `1s`, the execution for the tasks is as shown in the figure above, corresponding to the following sequence:
-  1. Tasks `T1`, `T2`, and `T3` each execute for `1s` per the timeslice (in that order), thereby completing the execution of both `T1` and `T3`.
-  2. At time `t = 3s`, since `T2` is the only remaining runnable task, it is scheduled an proceeds to execute until completion.
+For the round robin (RR) scheduling algorithm with a timeslice $t_{s}$ of $1\,\mathrm{s}$, the execution for the tasks is as shown in the figure above, corresponding to the following sequence:
+  1. Tasks `T1`, `T2`, and `T3` each execute for $1\,\mathrm{s}$ per the timeslice (in that order), thereby completing the execution of both `T1` and `T3`.
+  2. At time $t = 3\,\mathrm{s}$, since `T2` is the only remaining runnable task, it is scheduled an proceeds to execute until completion.
 
-Regarding the corresponding metrics (relative to time `t = 0s`, as before):
-  * **throughput** - by inspection, this is identical to that of the first-come, first-serve (FCFS) scheduling algorithm (i.e., the three tasks are completed over the course of `12s`)
-  * **average wait time** - `(0 + 1 + 2) s / 3 tasks = 1 s/task`
-  * **average completion time** - `(1 + 12 + 3) s / 3 tasks = 5.33 s/task`
+Regarding the corresponding metrics (relative to time $t = 0\,\mathrm{s}$, as before):
+  * **throughput** - by inspection, this is identical to that of the first-come, first-serve (FCFS) scheduling algorithm (i.e., the three tasks are completed over the course of $12\,\mathrm{s}$)
+  * **average wait time** - $\frac{(0 + 1 + 2)\,\mathrm{s}}{3\,\text{tasks}} = 1\,\mathrm{s}/\text{task}$
+  * **average completion time** - $\frac{(1 + 12 + 3)\,\mathrm{s}}{3\,\text{tasks}} = 5.33\,\mathrm{s}/\text{task}$
 
 Therefore, by simply using a round robin scheduling algorithm with a timeslice, a comparable performance to that of the shortest job first (SJF) scheduling algorithm is achieved with respect to the average completion time. Furthermore, this is achieved by maintaining the simplicity of the first-come, first-serve (FCFS) scheduling algorithm (i.e., without the additional complexity of managing the runqueue, as in SJF).
 
@@ -415,13 +415,13 @@ Accordingly, the **benefits** of timeslice scheduling (particularly with a relat
 
 Conversely, a key **drawback** is the **overhead** associated with performing the task changes (e.g., interrupts, scheduling, and context switches).
   * In practice, these are not instantaneous events, and can add non-trivial overhead in terms of run-time (i.e., relative to the timeslice's time scale), memory, and performance, etc. Furthermore, there is no useful application processing occurring during this overhead "downtime."
-  * Also, note that, in principle, this "pure overhead" is incurred at each timeslice interval even when the *same* task is running (e.g., `T2` performs these overhead operations at *each* interval `t = 4s`, `t = 5s`, etc. until it completes). However, in practice, these timeouts are handled by the operating system in a more efficient manner (e.g., avoiding re-schedules and context switches for the *same* task, with those being among the two most expensive overhead operations) than this "naive" approach in such a case; the details of this are beyond the present scope.
+  * Also, note that, in principle, this "pure overhead" is incurred at each timeslice interval even when the *same* task is running (e.g., `T2` performs these overhead operations at *each* interval $t = 4\,\mathrm{s}$, $t = 5\,\mathrm{s}$, etc. until it completes). However, in practice, these timeouts are handled by the operating system in a more efficient manner (e.g., avoiding re-schedules and context switches for the *same* task, with those being among the two most expensive overhead operations) than this "naive" approach in such a case; the details of this are beyond the present scope.
 
 Therefore, relative to the "ideal" metrics as computed (i.e., assuming *no* overhead), the dominant overhead operations will impact the performance accordingly:
   * The **throughput** will be lower than that computed.
   * The tasks will begin slightly later (i.e., rather than *immediately* following the previous time slice), thereby increasing the average wait time and the average completion time due to this overhead time delay.
 
-The exact impact of overhead on these metrics will depend on the exact time duration of the overhead operations relative to that of the timeslice. In general, it is ideal to maintain *`t`*<sub>`s`</sub>`  >>  `*`t`*<sub>`context_switch`</sub> to maximize performance accordingly (i.e., to minimize the impact of overheads on performance).
+The exact impact of overhead on these metrics will depend on the exact time duration of the overhead operations relative to that of the timeslice. In general, it is ideal to maintain $t_{s} \gg t_{\text{context\_switch}}$ to maximize performance accordingly (i.e., to minimize the impact of overheads on performance).
 
 Therefore, in general, consider both the nature of the tasks as well as intrinsic overheads in the system when **determining** meaningful values for the timeslice.
 
@@ -447,21 +447,21 @@ These two scenarios are discussed in turn next.
 
 (***N.B.*** There are **errata** in the metrics calculations in the table shown above. See the in-text table below for the correct values.)
 
-Now consider an example consisting of two **CPU-bound tasks** both having an execution time of `10s` and a context switching time of `0.1s` (i.e., to switch between the two tasks), as shown in the figure above. Furthermore, consider two different timeslice values (*`t`*<sub>`s`</sub>): `1s` and `5s`.
+Now consider an example consisting of two **CPU-bound tasks** both having an execution time of $10\,\mathrm{s}$ and a context switching time of $0.1\,\mathrm{s}$ (i.e., to switch between the two tasks), as shown in the figure above. Furthermore, consider two different timeslice values ($t_{s}$): $1\,\mathrm{s}$ and $5\,\mathrm{s}$.
   * **N.B.** In the time plot of the figure, the "thick" vertical bars encompass the corresponding context switching time.
 
-As demonstrated in the time plot, the context switches are more frequent with a shorter timeslice (`1s`).
+As demonstrated in the time plot, the context switches are more frequent with a shorter timeslice ($1\,\mathrm{s}$).
 
 The corresponding metrics are calculated as follows:
 
 | Scheduling Algorithm | Throughput (tasks/s) | Average Wait Time (s) | Average Completion Time (s) |
 | :---: | :---: | :---: | :---: |
-| round robin<br/>(*`t`*<sub>`s`</sub>` = 1s`) | `2 / (10 + 10 + 19*0.1)`<br/>`= 0.091` | `[0 + (1 + 0.1)] / 2`<br/>`= 0.55` | `[(19*1 + 18*0.1) + (1.1 + 19*1 + 18*0.1)] / 2`<br/>`= 21.35` |
-| round robin<br/>(*`t`*<sub>`s`</sub>` = 5s`) | `2 / (10 + 10 + 3*0.1)`<br/>`= 0.098` | `[0 + (5 + 0.1)] / 2`<br/>`= 2.55` | `[(5*3 + 2*0.1) + (5.1 + 5*3 + 2*0.1)] / 2`<br/>`= 17.75` |
+| round robin<br/>($t_{s} = 1\,\mathrm{s}$) | $\frac{2}{(10 + 10 + 19\cdot 0.1)}$<br/>$= 0.091$ | $\frac{[0 + (1 + 0.1)]}{2}$<br/>$= 0.55$ | $\frac{[(19\cdot 1 + 18\cdot 0.1) + (1.1 + 19\cdot 1 + 18\cdot 0.1)]}{2}$<br/>$= 21.35$ |
+| round robin<br/>($t_{s} = 5\,\mathrm{s}$) | $\frac{2}{(10 + 10 + 3\cdot 0.1)}$<br/>$= 0.098$ | $\frac{[0 + (5 + 0.1)]}{2}$<br/>$= 2.55$ | $\frac{[(5\cdot 3 + 2\cdot 0.1) + (5.1 + 5\cdot 3 + 2\cdot 0.1)]}{2}$<br/>$= 17.75$ |
 
 As these metrics suggest:
-  * A higher timeslice value (e.g., *`t`*<sub>`s`</sub>` = 5s`) is more advantageous for higher throughput and for a shorter average completion time
-  * Conversely, a lower timeslice value (e.g., *`t`*<sub>`s`</sub>` = 1s`) is more advantageous for a shorter average wait time
+  * A higher timeslice value (e.g., $t_{s} = 5\,\mathrm{s}$) is more advantageous for higher throughput and for a shorter average completion time
+  * Conversely, a lower timeslice value (e.g., $t_{s} = 1\,\mathrm{s}$) is more advantageous for a shorter average wait time
 
 However, since these are CPU-bound tasks, the wait time is not particular concern here, but rather, the user is more interested in throughput and completion times, therefore, in general a ***longer*** timeslice is more advantageous here.
 
@@ -473,7 +473,7 @@ In particular, for CPU-bound tasks, the theoretical limit for this example/confi
 
 | Scheduling Algorithm | Throughput (tasks/s) | Average Wait Time (s) | Average Completion Time (s) |
 | :---: | :---: | :---: | :---: |
-| round robin<br/>(*`t`*<sub>`s`</sub>` → ∞`) | `2 / (10 + 10)`<br/>`= 0.1` | `[0 + (10)] / 2`<br/>`= 5` | `[(10) + (20)] / 2`<br/>`= 15` |
+| round robin<br/>($t_{s} \to \infty$) | $\frac{2}{(10 + 10)}$<br/>$= 0.1$ | $\frac{[0 + (10)]}{2}$<br/>$= 5$ | $\frac{[(10) + (20)]}{2}$<br/>$= 15$ |
 
 Therefore, in summary, in general a CPU-bound task prefers a **large timeslice**.
 
@@ -483,19 +483,19 @@ Therefore, in summary, in general a CPU-bound task prefers a **large timeslice**
 <img src="./assets/P03L01-031.png" width="650">
 </center>
 
-Now consider an example consisting of two **I/O-bound tasks** both having an execution time of `10s` and a context switching time of `0.1s` (i.e., to switch between the two tasks), as shown in the figure above. Furthermore, consider two different timeslice values (*`t`*<sub>`s`</sub>): `1s` and `5s`. The nature of the I/O calls is such that the task issues an I/O operation every `1s`, and each such I/O operation completes in `0.5s`.
+Now consider an example consisting of two **I/O-bound tasks** both having an execution time of $10\,\mathrm{s}$ and a context switching time of $0.1\,\mathrm{s}$ (i.e., to switch between the two tasks), as shown in the figure above. Furthermore, consider two different timeslice values ($t_{s}$): $1\,\mathrm{s}$ and $5\,\mathrm{s}$. The nature of the I/O calls is such that the task issues an I/O operation every $1\,\mathrm{s}$, and each such I/O operation completes in $0.5\,\mathrm{s}$.
 
-As shown above in the figure, the resulting time plot is identical to that of the CPU-bound tasks with for a timeslice of `1s`. However, in this scenario, rather than being preempted, the tasks issue the I/O operation and subsequently yield of their own volition (i.e., irrespectively of the timeslice length).
+As shown above in the figure, the resulting time plot is identical to that of the CPU-bound tasks with for a timeslice of $1\,\mathrm{s}$. However, in this scenario, rather than being preempted, the tasks issue the I/O operation and subsequently yield of their own volition (i.e., irrespectively of the timeslice length).
 
-Furthermore, with a timeslice `5s`, the resulting timeslice is also equivalent, since the I/O operations' frequency (once per `1s`) is higher than that of the timeslice duration (`5s`).
+Furthermore, with a timeslice $5\,\mathrm{s}$, the resulting timeslice is also equivalent, since the I/O operations' frequency (once per $1\,\mathrm{s}$) is higher than that of the timeslice duration ($5\,\mathrm{s}$).
 
 
 The corresponding metrics are calculated as follows:
 
 | Scheduling Algorithm | Throughput (tasks/s) | Average Wait Time (s) | Average Completion Time (s) |
 | :---: | :---: | :---: | :---: |
-| round robin<br/>(*`t`*<sub>`s`</sub>` = 1s`) | `2 / (10 + 10 + 19*0.1)`<br/>`= 0.091` | `[0 + (1 + 0.1)] / 2`<br/>`= 0.55` | `[(19*1 + 18*0.1) + (1.1 + 19*1 + 18*0.1)] / 2`<br/>`= 21.35` |
-| round robin<br/>(*`t`*<sub>`s`</sub>` = 5s`) | `2 / (10 + 10 + 19*0.1)`<br/>`= 0.091` | `[0 + (1 + 0.1)] / 2`<br/>`= 0.55` | `[(19*1 + 18*0.1) + (1.1 + 19*1 + 18*0.1)] / 2`<br/>`= 21.35` |
+| round robin<br/>($t_{s} = 1\,\mathrm{s}$) | $\frac{2}{(10 + 10 + 19\cdot 0.1)}$<br/>$= 0.091$ | $\frac{[0 + (1 + 0.1)]}{2}$<br/>$= 0.55$ | $\frac{[(19\cdot 1 + 18\cdot 0.1) + (1.1 + 19\cdot 1 + 18\cdot 0.1)]}{2}$<br/>$= 21.35$ |
+| round robin<br/>($t_{s} = 5\,\mathrm{s}$) | $\frac{2}{(10 + 10 + 19\cdot 0.1)}$<br/>$= 0.091$ | $\frac{[0 + (1 + 0.1)]}{2}$<br/>$= 0.55$ | $\frac{[(19\cdot 1 + 18\cdot 0.1) + (1.1 + 19\cdot 1 + 18\cdot 0.1)]}{2}$<br/>$= 21.35$ |
 
 Therefore, it can be concluded here that for I/O-bound tasks, the value of the timeslice is not relevant.
 
@@ -504,16 +504,16 @@ Therefore, it can be concluded here that for I/O-bound tasks, the value of the t
 </center>
 
 However, as demonstrated by the figure shown above, this is not a correct conclusion. Here, consider the case where *only* `T2` is I/O-bound (with characteristic times as given previously), while `T1` is not (i.e., `T1` is strictly CPU-bound).
-  * In this case, the time plots are identical for `T1` and `T2` for a timeslice of `1s`, with the difference that for `T1` there is preemption after each `1s` timeslice, whereas for `T2` there is a voluntary yield off of the CPU to wait the I/O operation.
-  * However, for the timeslice of `5s`, at time `t = 5s`, `T1` is preempted, and then `T2` is scheduled for `1s` until it yields due to the I/O operation, and then `T1` is scheduled again and executes to completion. Lastly, `T2` is the last remaining task from time `t = 11s` onwards.
+  * In this case, the time plots are identical for `T1` and `T2` for a timeslice of $1\,\mathrm{s}$, with the difference that for `T1` there is preemption after each $1\,\mathrm{s}$ timeslice, whereas for `T2` there is a voluntary yield off of the CPU to wait the I/O operation.
+  * However, for the timeslice of $5\,\mathrm{s}$, at time $t = 5\,\mathrm{s}$, `T1` is preempted, and then `T2` is scheduled for $1\,\mathrm{s}$ until it yields due to the I/O operation, and then `T1` is scheduled again and executes to completion. Lastly, `T2` is the last remaining task from time $t = 11\,\mathrm{s}$ onwards.
 
-For the latter case (i.e., a timeslice of `5s` with only `T2` being I/O-bound), the performance metrics are as follows:
+For the latter case (i.e., a timeslice of $5\,\mathrm{s}$ with only `T2` being I/O-bound), the performance metrics are as follows:
 
 | Scheduling Algorithm | Throughput (tasks/s) | Average Wait Time (s) | Average Completion Time (s) |
 | :---: | :---: | :---: | :---: |
-| round robin<br/>(*`t`*<sub>`s`</sub>` = 5s`)* | `2 / (10 + 10 + 3*0.1 + 8*0.5)`<br/>`= 0.082` | `[0 + (5 + 0.1)] / 2`<br/>`= 2.55` | `[(11 + 2*0.1) + (11 + 9 + 3*0.1 + 8*0.5)] / 2`<br/>`= 17.75` |
+| round robin<br/>($t_{s} = 5\,\mathrm{s}$)* | $\frac{2}{(10 + 10 + 3\cdot 0.1 + 8\cdot 0.5)}$<br/>$= 0.082$ | $\frac{[0 + (5 + 0.1)]}{2}$<br/>$= 2.55$ | $\frac{[(11 + 2\cdot 0.1) + (11 + 9 + 3\cdot 0.1 + 8\cdot 0.5)]}{2}$<br/>$= 17.75$ |
 
-Therefore, in the I/O-bound case, a decreased timeslice (i.e., `1s`) both increases throughput and decreases the average wait time. With respect to the average completion time, this is increased in the smaller timeslice due to the large variance in the completion times of `T1` and `T2` (i.e., `t = 11s` and `t = 20s`, respectively). However, overall, it can be concluded that for I/O-bound tasks, a **smaller** timeslice is generally more advantageous.
+Therefore, in the I/O-bound case, a decreased timeslice (i.e., $1\,\mathrm{s}$) both increases throughput and decreases the average wait time. With respect to the average completion time, this is increased in the smaller timeslice due to the large variance in the completion times of `T1` and `T2` (i.e., $t = 11\,\mathrm{s}$ and $t = 20\,\mathrm{s}$, respectively). However, overall, it can be concluded that for I/O-bound tasks, a **smaller** timeslice is generally more advantageous.
   * With a smaller timeslice, an I/O-bound task is more likely to run sooner, to issue an I/O request, or to respond to a user.
   * Furthermore, with a smaller timeslice, it is possible to keep both the CPU and the I/O devices busy, thereby maximizing the use of the system resources.
 
@@ -536,20 +536,20 @@ Revisiting the question of "*How long should a timeslice be?*"...
 
 On a single-CPU system, consider the following workload and conditions:
   * `10` I/O-bound tasks and `1` CPU-bound task
-  * The I/O-bound tasks issue an I/O operation every `1ms` of CPU computing time
-  * I/O operations always take `10ms` to complete
-  * The overhead for context switching is `0.1ms`
+  * The I/O-bound tasks issue an I/O operation every $1\,\mathrm{ms}$ of CPU computing time
+  * I/O operations always take $10\,\mathrm{ms}$ to complete
+  * The overhead for context switching is $0.1\,\mathrm{ms}$
   * All tasks are long-running (i.e., assume *large* execution times relative to the other aforementioned times)
 
 Given these parameters, what is the CPU utilization (%) for a round robin scheduler where the timeslice is:
-  * `1ms`?
-    * `91%`
-      * Every `1ms`, there is either a preemption of the CPU-bound task, or the I/O-bound task will intrinsically stop to perform the I/O operation.
-      * Therefore, over a timeslice of `1ms`, the CPU utilization is `1ms / (1ms + 0.1ms) = 0.91`.
-  * `10ms`?
-    * `95%`
-      * Each of the ten I/O-bound tasks run for `1ms` apiece, with an immediately succeeding context switch of `0.1ms` after each. After this, the CPU-bound task is scheduled and then runs for `10ms` (i.e., the full timeslice).
-      * Therefore, over a timeslice of `10ms`, the (aggregate) CPU utilization is `(10*1 + 1*10) / [(10*1 + 10*0.1) + (1*10 + 1*0.1)] = 0.95`. This is represented diagrammatically as follows:
+  * $1\,\mathrm{ms}$?
+    * $91\%$
+      * Every $1\,\mathrm{ms}$, there is either a preemption of the CPU-bound task, or the I/O-bound task will intrinsically stop to perform the I/O operation.
+      * Therefore, over a timeslice of $1\,\mathrm{ms}$, the CPU utilization is $\frac{1\,\mathrm{ms}}{1\,\mathrm{ms} + 0.1\,\mathrm{ms}} = 0.91$.
+  * $10\,\mathrm{ms}$?
+    * $95\%$
+      * Each of the ten I/O-bound tasks run for $1\,\mathrm{ms}$ apiece, with an immediately succeeding context switch of $0.1\,\mathrm{ms}$ after each. After this, the CPU-bound task is scheduled and then runs for $10\,\mathrm{ms}$ (i.e., the full timeslice).
+      * Therefore, over a timeslice of $10\,\mathrm{ms}$, the (aggregate) CPU utilization is $\frac{10\cdot 1 + 1\cdot 10}{(10\cdot 1 + 10\cdot 0.1) + (1\cdot 10 + 1\cdot 0.1)} = 0.95$. This is represented diagrammatically as follows:
       <center>
       <img src="./assets/P03L01-034.png" width="200">
       </center>
@@ -566,8 +566,8 @@ $$
 Tips to solve:
   1. Determine a ***consistent, recurring interval***.
   2. In the interval, each task should be given an opportunity to run.
-  3. During that interval, how much time is spent computing? This is the ***CPU running time*** (*`t`*<sub>`CPU`</sub>).
-  4. During that interval, how much time is spent context switching? This is the ***context switching overheads*** (*`t`*<sub>`cso`</sub>).
+  3. During that interval, how much time is spent computing? This is the ***CPU running time*** ($t_{\text{CPU}}$).
+  4. During that interval, how much time is spent context switching? This is the ***context switching overheads*** ($t_{\text{cso}}$).
   5. Calculate based on (1)-(4).
 
 ## 17. Runqueue Data Structure
@@ -597,8 +597,8 @@ Therefore, in order to have I/O- and CPU-bound tasks to have *different* timesli
 </center>
 
 One solution for the latter approach (i.e., separate/distinct runqueues) is to use the data structure as in the figure shown above. This is a **multi-queue** data structure having the following queues (i.e., for incoming tasks):
-  1. The most I/O-intensive tasks are assigned to the first runqueue, with a corresponding short timeslice (e.g., `8ms`).
-  2. Medium I/O-intensive tasks (i.e., those having a mix of I/O-bound and CPU-bound processing), with a corresponding medium-length timeslice (e.g., `16ms`).
+  1. The most I/O-intensive tasks are assigned to the first runqueue, with a corresponding short timeslice (e.g., $8\,\mathrm{ms}$).
+  2. Medium I/O-intensive tasks (i.e., those having a mix of I/O-bound and CPU-bound processing), with a corresponding medium-length timeslice (e.g., $16\,\mathrm{ms}$).
   3. Strictly CPU-intensive tasks, with a corresponding "infinite" timeslice (i.e., having the equivalent behavior of first-come, first-serve (FCFS)).
 
 From the scheduler's perspective, the relative priorities of these runqueues are: `1 (highest) > 2 > 3 (lowest)`. Therefore, it generally favors I/O-bound tasks over CPU-bound tasks.
@@ -638,7 +638,7 @@ When a newly created task first enters the system, it enters in the top-most que
 <img src="./assets/P03L01-041.png" width="600">
 </center>
 
-If the task stops executing (e.g., by yielding voluntarily, or to wait for an I/O operation) before expiration of the timeslice (i.e., before `8ms` have elapsed), then this assumption is *correct*, and therefore it is appropriate to keep the task at this level/queue. Therefore, when the task becomes runnable again, it will be returned to this level/queue.
+If the task stops executing (e.g., by yielding voluntarily, or to wait for an I/O operation) before expiration of the timeslice (i.e., before $8\,\mathrm{ms}$ have elapsed), then this assumption is *correct*, and therefore it is appropriate to keep the task at this level/queue. Therefore, when the task becomes runnable again, it will be returned to this level/queue.
 
 <center>
 <img src="./assets/P03L01-042.png" width="600">
@@ -648,9 +648,9 @@ If the task stops executing (e.g., by yielding voluntarily, or to wait for an I/
 <img src="./assets/P03L01-043.png" width="600">
 </center>
 
-Conversely, if the task executes for the entire initial timeslice (i.e., `8ms`), then it is pushed down to a lower level (i.e., the fundamental assumption is *incorrect*--the task is more CPU-intensive than initially thought).
-  * The task is subsequently preempted and scheduled via the next queue (having timeslice `16ms`).
-  * Similarly, if necessary, the task can again be preempted on the middle queue (having timeslice `16ms`) and then scheduled via the final queue.
+Conversely, if the task executes for the entire initial timeslice (i.e., $8\,\mathrm{ms}$), then it is pushed down to a lower level (i.e., the fundamental assumption is *incorrect*--the task is more CPU-intensive than initially thought).
+  * The task is subsequently preempted and scheduled via the next queue (having timeslice $16\,\mathrm{ms}$).
+  * Similarly, if necessary, the task can again be preempted on the middle queue (having timeslice $16\,\mathrm{ms}$) and then scheduled via the final queue.
 
 Therefore, this configuration provides a **mechanism** whereby the queue placement is dictated by historic information of the task's behavior within the overall runqueue, starting with the initial assumption that the task is mostly I/O-intensive (rather than CPU-intensive), which is subsequently refined (i.e., it may turn out to be more CPU-intensive than initially assumed).
 
@@ -683,7 +683,7 @@ Consider now some concrete examples of schedulers that are part of an actual ope
 
 The first such example is the **Linux O(1) scheduler**, as shown in the figure above.
 
-The O(1) scheduler is so called because it is able to perform task management operations (e.g., selecting or adding a task to/from the runqueue) in constant time (i.e., `O(1)` run-time operation), regardless of the total number of active tasks in the system at any given time.
+The O(1) scheduler is so called because it is able to perform task management operations (e.g., selecting or adding a task to/from the runqueue) in constant time (i.e., $O(1)$ run-time operation), regardless of the total number of active tasks in the system at any given time.
 
 The O(1) scheduler is a preemptive and priority-based scheduler, with a total of `140` **priority levels**, with `0` being the highest and `139` being the lowest.
 
@@ -724,7 +724,7 @@ The two arrays are called **active** and **expired**.
   * The **expired** array:
     * Contains the list of inactive tasks (i.e., those tasks that are not currently active in the sense that the scheduler will *not* select them as long as there are any tasks remaining in the active array).
     * Swaps (i.e., exchanges the pointers of) the active and expired arrays when there are no more tasks present in the active array.
-      * This also explains why in the O(1) scheduler, the low-priority tasks are given short timeslices (e.g., `10ms`), while high-priority tasks are given long timeslices (e.g., `200ms`); therefore, as long as any of the high-priority tasks have remaining time in their timeslice, they will continue to be scheduled (i.e., they will remain in one of the active-array queues) until they are placed on the expired array (at which point they are no longer being scheduled), thereby allowing lower priority tasks having a shorter timeslice the opportunity to run without also disrupting (i.e., without excessively delaying) the high-priority tasks.
+      * This also explains why in the O(1) scheduler, the low-priority tasks are given short timeslices (e.g., $10\,\mathrm{ms}$), while high-priority tasks are given long timeslices (e.g., $200\,\mathrm{ms}$); therefore, as long as any of the high-priority tasks have remaining time in their timeslice, they will continue to be scheduled (i.e., they will remain in one of the active-array queues) until they are placed on the expired array (at which point they are no longer being scheduled), thereby allowing lower priority tasks having a shorter timeslice the opportunity to run without also disrupting (i.e., without excessively delaying) the high-priority tasks.
       * Furthermore, note that having such a two-array setup provides an **aging mechanism**, whereby the high-priority tasks ultimately consume their timeslice, are placed on the expired array, and allow the low-priority tasks to run (for their relatively shorter timeslice amount).
 
 <center>
@@ -800,8 +800,8 @@ Note that the Completely Fair Scheduler (CFS) uses *one* tree data structure for
 </center>
 
 In summary, the **performance** of the Completely Fair Scheduler (CFS) is as follows:
-  * ***Selecting*** a task to execute from the runqueue takes `O(1)` run-time (i.e., typically a trivially simple access of the left-most node in the tree).
-  * ***Adding*** a new task to the runqueue takes `O(log N)` run-time (where `N` is the total number of tasks in the system).
+  * ***Selecting*** a task to execute from the runqueue takes $O(1)$ run-time (i.e., typically a trivially simple access of the left-most node in the tree).
+  * ***Adding*** a new task to the runqueue takes $O(\log N)$ run-time (where $N$ is the total number of tasks in the system).
     * Given current systems' load levels, this run-time performance is acceptable, however, as the computer's capacity of the nodes continues to increase and systems are able to support more and more tasks, it is possible that at some point the Completely Fair Scheduler (CFS) will be replaced by something else that will be more performant with respect to this performance criterion (i.e., adding a new task).
 
 ## 20. Linux Scheduler Quiz and Answers
@@ -935,9 +935,9 @@ Hardware today frequently supports two hardware threads, however, there are mult
 
 For example, in the figure shown above, the scheduler has the impression that it has two available CPUs, and consequently the scheduler will load the corresponding registers with the contexts of the respective threads. Therefore, one of the key **decisions** that the scheduler must make is to determine which particular two threads to schedule at the same time to run on these hardware contexts.
 
-Recall (cf. P2L2) that if *`t`*<sub>`idle`</sub>` > 2*`*`t`*<sub>`ctx_switch`</sub>, then the context switch among the threads will hide idling latency. In simultaneous multithreading (SMT) systems:
-  * *`t`*<sub>`ctx_switch`</sub> (i.e., between the two hardware threads) is on the order of cycles (i.e., `O(cycles)`)
-  * The time to perform a memory access operation (e.g., memory load) remains on the order of 100s of cycles (i.e., `O(10`<sup>`2`</sup>` cycles)`), which is much greater
+Recall (cf. P2L2) that if $t_{\text{idle}} > 2t_{\text{ctx\_switch}}$, then the context switch among the threads will hide idling latency. In simultaneous multithreading (SMT) systems:
+  * $t_{\text{ctx\_switch}}$ (i.e., between the two hardware threads) is on the order of cycles (i.e., $O(\text{cycles})$)
+  * The time to perform a memory access operation (e.g., memory load) remains on the order of 100s of cycles (i.e., $O(10^{2}\,\text{cycles})$), which is much greater
 
 Therefore, hyperthreading can **hide** memory access latency (i.e., it *is* sensible to perform context switches among the threads).
 
@@ -1057,7 +1057,7 @@ As a more concrete example, Fedorova et al. speculated that a useful **metric** 
 
 Consequently, the authors speculated that it would be useful to gather this type of information (i.e., metrics regarding the cycles per instruction (CPI)) as a suitable **metric** for scheduling threads on hyperthreaded platforms.
 
-Given that there were no "CPI counters" present on the processors used by the authors, and furthermore given that computing a quantity such as `1/IPC` would require software computations (which is not acceptable for performance reasons), the authors elected to use a **simulator** (i.e., which simulates the notion of a CPI counter) to determine whether a scheduler can use this information to make good decisions. The authors therefore propose that if CPI can be demonstrated to be a suitable metric in this manner, then hardware engineers could add this type of IPC measurement directly (e.g., as a hardware counter) in future architecture designs.
+Given that there were no "CPI counters" present on the processors used by the authors, and furthermore given that computing a quantity such as $\frac{1}{\mathrm{IPC}}$ would require software computations (which is not acceptable for performance reasons), the authors elected to use a **simulator** (i.e., which simulates the notion of a CPI counter) to determine whether a scheduler can use this information to make good decisions. The authors therefore propose that if CPI can be demonstrated to be a suitable metric in this manner, then hardware engineers could add this type of IPC measurement directly (e.g., as a hardware counter) in future architecture designs.
 
 ### Experimental Methodology
 
@@ -1072,7 +1072,7 @@ To vary the threads that are assigned to these hardware contexts based on their 
   * An overall workload mix having four threads of each kind (i.e., CPI level)
 
 Given this testbed and workload, the authors evaluated the overall performance when a specific mix of threads (i.e., the workload) is assigned to each of these `16` hardware contexts. To understand the performance impact of such potentially different scheduling decisions, the authors used the **metric** of **instructions per cycle (IPC)**.
-  * Since the system has `4` cores in total, accordingly the maximum achievable performance (i.e., ***best-case scenario***) for this system is `IPC = 4` (i.e., each of the four cores performs an instruction in each cycle).
+  * Since the system has `4` cores in total, accordingly the maximum achievable performance (i.e., ***best-case scenario***) for this system is $\mathrm{IPC} = 4$ (i.e., each of the four cores performs an instruction in each cycle).
 
 ### Actual Experiments
 

@@ -17,7 +17,7 @@ How many datacenters are there worldwide as of 2011?
   * `510,000`
 
 How much total area is required to house all of the world's datacenters as of 2011?
-  * `285.5 million ft`<sup>`2`</sup>
+  * $285.5\,\text{million}\,\mathrm{ft}^2$
 
 ***Reference***: [*How Many Data Centers?*](https://www.datacenterknowledge.com/archives/2011/12/14/how-many-data-centers-emerson-says-500000/)
 
@@ -335,17 +335,17 @@ Given the preceding discussion, the technologies used to support cloud computing
 
 Consider now why failures are a prominent issue in large-scale systems (e.g., cloud platforms) compared to systems for which scale is of less concern.
 
-A hypothetical cloud has `n = 10` components (CPUs). Each has a failure probability of `p = 0.03`.
+A hypothetical cloud has $n = 10$ components (CPUs). Each has a failure probability of $p = 0.03$.
 
 What is the probability that there will be a **failure** somewhere in the system?
-  * `26%`
-    * `1 - (1 - p)`<sup>`n`</sup>` = 0.26` (where `n = 10`)
+  * $26\%$
+    * $1 - (1 - p)^n = 0.26$ (where $n = 10$)
 
-What if the system has `n = 100` components?
-  * `95%`
-    * `1 - (1 - p)`<sup>`n`</sup>` = 0.26` (where `n = 100`)
+What if the system has $n = 100$ components?
+  * $95\%$
+    * $1 - (1 - p)^n = 0.26$ (where $n = 100$)
 
-***N.B.*** Modern cloud systems have `n` components on the order of `10`<sup>`3`</sup>, `10`<sup>`5`</sup>, or even more. Even though they typically operate at a much lower `p` level than `0.03`, in general as more components are added to the system, the probability of failure increases dramatically. Therefore, it is necessary to include mechanisms that are prepared to deal with these types of failures (e.g., software timeouts, restart/retry, backups, checkpointing, etc.).
+***N.B.*** Modern cloud systems have $n$ components on the order of $10^{3}$, $10^{5}$, or even more. Even though they typically operate at a much lower $p$ level than $0.03$, in general as more components are added to the system, the probability of failure increases dramatically. Therefore, it is necessary to include mechanisms that are prepared to deal with these types of failures (e.g., software timeouts, restart/retry, backups, checkpointing, etc.).
 
 ***Reference Equations***:
 * Probability of a *single* component *NOT* failing
@@ -362,8 +362,8 @@ What if the system has `n = 100` components?
 ```
 
 where:
-* `p` is the failure probability of a *single* component
-* `n` is the number of components
+* $p$ is the failure probability of a *single* component
+* $n$ is the number of components
 
 ## 20. Cloud-Enabling Technologies
 

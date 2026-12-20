@@ -407,7 +407,7 @@ The consistency model guarantees that accesses will be correctly interleaved and
 
 For instance, suppose that the memory system makes no guarantee that updates to a particular memory location will be performed in exactly the order in which they were issued. Given this information, it is up to the programmer to use additional operations (e.g., locking constructs) to obtain the desired behavior.
 
-This is by no means specific to distributed systems. Even on a single CPU, given multiple threads attempting to access a particular memory location, there is no guarantee as to how the accesses of the individual threads will be ordered, or which particular update will be observed when, for instance, thread `n` reads a shared variable. To achieve stronger guarantees, the software must make use of locks, atomic operations, counters, etc.
+This is by no means specific to distributed systems. Even on a single CPU, given multiple threads attempting to access a particular memory location, there is no guarantee as to how the accesses of the individual threads will be ordered, or which particular update will be observed when, for instance, thread $n$ reads a shared variable. To achieve stronger guarantees, the software must make use of locks, atomic operations, counters, etc.
 
 Thus, a consistency model specifies how memory will behave, and the upper layers of the software must understand this behavior and set their expectations accordingly. At the same time, the memory layer may export certain APIs (e.g., the aforementioned locking operations) which, if used correctly by the software, permit the memory system to provide stronger guarantees.
 
@@ -418,8 +418,8 @@ Thus, a consistency model specifies how memory will behave, and the upper layers
 In the following discussion of consistency models, timeline diagrams such as the one shown above will be used to indicate when operations occur in *real time*, from the perspective of a neutral external observer who sees all operations instantaneously as they occur.
 
 The notation is as follows:
-  * `R_m1(x)` indicates that the value `x` was read from memory location `m1`. In the figure shown above, this is followed at a later point in time by a read of the value `y` from memory location `m2`.
-  * `W_m1(y)` indicates that the value `y` was written to memory location `m1`. For instance, the write operation shown in the figure (`W_m3(z)`) writes the value `z` to memory location `m3`.
+  * $R_{m_1}(x)$ indicates that the value $x$ was read from memory location $m_1$. In the figure shown above, this is followed at a later point in time by a read of the value $y$ from memory location $m_2$.
+  * $W_{m_1}(y)$ indicates that the value $y$ was written to memory location $m_1$. For instance, the write operation shown in the figure ($W_{m_3}(z)$) writes the value $z$ to memory location $m_3$.
 
 ***N.B.*** At the start of each of these timelines, all memory is assumed to be initialized to `0`.
 
@@ -431,9 +431,9 @@ The notation is as follows:
 
 Theoretically, in a perfect consistency model, it would be desirable to have absolute ordering and immediate visibility of all state updates and accesses, in exactly the order in which these operations were performed in real time. This is referred to as **strict consistency**.
 
-With this model, changes are instantaneously visible *everywhere*. For instance, even if the reads of `m1` and `m2` shown in the figure above were performed immediately following the corresponding writes, they would still return `x` and `y`, respectively. Regardless of how far away `P3` is from `P1`, `P3` would instantaneously observe that `P1` wrote `x` to `m1`.
+With this model, changes are instantaneously visible *everywhere*. For instance, even if the reads of $m_1$ and $m_2$ shown in the figure above were performed immediately following the corresponding writes, they would still return $x$ and $y$, respectively. Regardless of how far away `P3` is from `P1`, `P3` would instantaneously observe that `P1` wrote $x$ to $m_1$.
 
-Furthermore, every node in the system must observe all of the writes performed in the system in exactly the same order. Suppose, for instance, that `P3` is closer to `P2` than to `P1`, and that the time intervals shown above are very small. In reality, it is possible that the message from `P1` conveying the new value `x` to `P3` would take longer to arrive. Strict consistency does not permit such a delay to affect the observations made by `P3`. Each update must be immediately visible everywhere, and the ordering of the updates must be preserved.
+Furthermore, every node in the system must observe all of the writes performed in the system in exactly the same order. Suppose, for instance, that `P3` is closer to `P2` than to `P1`, and that the time intervals shown above are very small. In reality, it is possible that the message from `P1` conveying the new value $x$ to `P3` would take longer to arrive. Strict consistency does not permit such a delay to affect the observations made by `P3`. Each update must be immediately visible everywhere, and the ordering of the updates must be preserved.
 
 In practice, even in a single shared memory multiprocessor, there are no guarantees regarding the ordering of memory accesses from different cores without the use of additional locking and synchronization primitives. In a distributed system, the additional latency and the possibility of messages being lost or reordered can make such guarantees impossible to provide. Consequently, strict consistency remains a theoretical model, and other consistency models are used in practice.
 
@@ -445,15 +445,15 @@ In practice, even in a single shared memory multiprocessor, there are no guarant
 
 Given the difficulty of achieving strict consistency, the next best alternative at a reasonable cost is **sequential consistency**.
 
-Consider again the example from the preceding section. Suppose that `x` and `y` are completely unrelated, i.e., `P2` computed the value of `y` independently, without any reference to memory location `m1`. In this case, the two writes need not necessarily appear to have occurred in the particular order shown above.
+Consider again the example from the preceding section. Suppose that $x$ and $y$ are completely unrelated, i.e., `P2` computed the value of $y$ independently, without any reference to memory location $m_1$. In this case, the two writes need not necessarily appear to have occurred in the particular order shown above.
 
-For instance, as in the preceding example, it is possible for `P3` to observe that the value of `m1` has become `x` and subsequently that the value of `m2` has become `y`.
+For instance, as in the preceding example, it is possible for `P3` to observe that the value of $m_1$ has become $x$ and subsequently that the value of $m_2$ has become $y$.
 
 <center>
 <img src="./assets/P04L03-031.png" width="650">
 </center>
 
-However, it is also reasonable for `P3`, upon accessing `m1` at a particular point in time, to observe that its value is still `0` (i.e., `P3` is unaware that the write has occurred), and yet upon subsequently accessing `m2` to observe that its value has already been updated to `y`.
+However, it is also reasonable for `P3`, upon accessing $m_1$ at a particular point in time, to observe that its value is still `0` (i.e., `P3` is unaware that the write has occurred), and yet upon subsequently accessing $m_2$ to observe that its value has already been updated to $y$.
 
 This is analogous to what would happen in a regular shared memory system with multiple threads, in the absence of additional controls (e.g., locking or other means of serializing the operations). When the two operations are issued, they will be applied in *some* order, but there is not necessarily any control over which order this will be.
 
@@ -465,7 +465,7 @@ Consequently, provided that the ordering observed is equivalent to *some possibl
 
 However, once one process is permitted to observe a particular ordering of the updates, *all other processes* must observe that same ordering.
 
-For instance, in the example shown above, it is not permissible for `P3` to observe the update of `m1` to `x` preceding the update of `m2` to `y`, while at the same time `P4` considers `m1` to still be `0` when `m2` has already been updated to `y`. In this example, from the perspective of `P4`, `m2` has been updated before `m1`.
+For instance, in the example shown above, it is not permissible for `P3` to observe the update of $m_1$ to $x$ preceding the update of $m_2$ to $y$, while at the same time `P4` considers $m_1$ to still be `0` when $m_2$ has already been updated to $y$. In this example, from the perspective of `P4`, $m_2$ has been updated before $m_1$.
 
 It would be very difficult to reason about the execution of a program if every processor could observe a completely different ordering of the updates, without the software (or programmer) understanding how and when those updates were reordered.
 
@@ -477,9 +477,9 @@ Thus, under sequential consistency, **all processes observe the same interleavin
 
 An additional constraint on the interleaving is that updates made by the **same process** cannot be arbitrarily reordered.
 
-For instance, suppose `P1` subsequently writes `z` to memory location `m3`. It must not be possible for another process to first observe that `z` has been written to `m3` and only subsequently discover that `x` was written to `m1`.
+For instance, suppose `P1` subsequently writes $z$ to memory location $m_3$. It must not be possible for another process to first observe that $z$ has been written to $m_3$ and only subsequently discover that $x$ was written to $m_1$.
 
-Consider specifically the last two reads by `P4` in the figure above. With respect to the ordering of the two updates by `P1`, these reads are in the correct order. By the time `P4` observes that `m3` contains `z`, it already knows that `m1` has been updated to `x`.
+Consider specifically the last two reads by `P4` in the figure above. With respect to the ordering of the two updates by `P1`, these reads are in the correct order. By the time `P4` observes that $m_3$ contains $z$, it already knows that $m_1$ has been updated to $x$.
 
 ### **20. Causal Consistency**
 
@@ -487,11 +487,11 @@ Consider specifically the last two reads by `P4` in the figure above. With respe
 <img src="./assets/P04L03-034.png" width="650">
 </center>
 
-Requiring all processes to observe exactly the same ordering of *all* updates may be excessive. For instance, in the first example shown above, `P3` and `P4` may perform completely different, independent computations using the values of `m1` and `m2`. Furthermore, the update to `m2` had nothing to do with the value of `m1`, i.e., the two updates were themselves independent.
+Requiring all processes to observe exactly the same ordering of *all* updates may be excessive. For instance, in the first example shown above, `P3` and `P4` may perform completely different, independent computations using the values of $m_1$ and $m_2$. Furthermore, the update to $m_2$ had nothing to do with the value of $m_1$, i.e., the two updates were themselves independent.
 
-Consider, however, the second example. Prior to writing to `m2`, `P2` read the contents of `m1`. In particular, the read performed by `P2` immediately prior to the write returned the value written by `P1`. Consequently, there is a flow of information, i.e., a *potential dependence* between these two updates performed on different processors.
+Consider, however, the second example. Prior to writing to $m_2$, `P2` read the contents of $m_1$. In particular, the read performed by `P2` immediately prior to the write returned the value written by `P1`. Consequently, there is a flow of information, i.e., a *potential dependence* between these two updates performed on different processors.
 
-Given this dependence, it would be incorrect for `P4` to perceive that `m2` was updated to `y` before `m1` was updated to `x`. In the second example, `P4` considers `m1` to still be `0` and then discovers that `m2` has become `y`. However, the write of `y` to `m2` depends on `x` having already been written to `m1`.
+Given this dependence, it would be incorrect for `P4` to perceive that $m_2$ was updated to $y$ before $m_1$ was updated to $x$. In the second example, `P4` considers $m_1$ to still be `0` and then discovers that $m_2$ has become $y$. However, the write of $y$ to $m_2$ depends on $x$ having already been written to $m_1$.
 
 It would be very difficult for the software to reason about the behavior of memory if it could not rely on dependencies of this type. In the first example, in which no such dependence exists, it may be perfectly acceptable to tolerate this reordering.
 
@@ -501,7 +501,7 @@ The consistency model providing this behavior is referred to as **causal consist
 <img src="./assets/P04L03-035.png" width="650">
 </center>
 
-Consequently, in the second example, every processor must observe the update of `m1` to `x` before the update of `m2` to `y`. In particular, in the execution depicted above, the first read of `m1` by `P4` should return `x`. With this change, the execution is causally consistent with respect to the indicated relationship between the updates.
+Consequently, in the second example, every processor must observe the update of $m_1$ to $x$ before the update of $m_2$ to $y$. In particular, in the execution depicted above, the first read of $m_1$ by `P4` should return $x$. With this change, the execution is causally consistent with respect to the indicated relationship between the updates.
 
 For writes that are *not* causally related (referred to as **concurrent writes** in the context of causal consistency), no such ordering guarantees are made. These updates may appear in arbitrary orders on different processors, as in the first example.
 
@@ -509,7 +509,7 @@ For writes that are *not* causally related (referred to as **concurrent writes**
 <img src="./assets/P04L03-036.png" width="650">
 </center>
 
-As before, causal consistency also ensures that writes performed by the **same processor** are visible in that same order on the other processors. For instance, in the second example above, `P5` observes the writes by `P1` to `m1` and `m3` in the order in which they were issued. Again, it would be very difficult to reason about a system in which updates from a single processor could be arbitrarily reordered.
+As before, causal consistency also ensures that writes performed by the **same processor** are visible in that same order on the other processors. For instance, in the second example above, `P5` observes the writes by `P1` to $m_1$ and $m_3$ in the order in which they were issued. Again, it would be very difficult to reason about a system in which updates from a single processor could be arbitrarily reordered.
 
 ### **21. Weak Consistency**
 
@@ -521,9 +521,9 @@ In the consistency models discussed thus far, memory was accessed exclusively vi
 
 In the preceding models, the underlying memory managers (or more generally, state managers) had to determine or infer which updates were important and how to order and propagate information regarding these updates.
 
-For instance, there is no way for the distributed memory managers to determine whether `y` was actually computed using the value `x` read from `m1`. It is quite possible that `P2` simply generated a random value `y` to write to `m2`, entirely unrelated to the fact that it had previously read `x` from `m1`. Nevertheless, given that `P2` observed this particular update, causal consistency would require every processor to observe the update of `m1` to `x` before the update of `m2` to `y`.
+For instance, there is no way for the distributed memory managers to determine whether $y$ was actually computed using the value $x$ read from $m_1$. It is quite possible that `P2` simply generated a random value $y$ to write to $m_2$, entirely unrelated to the fact that it had previously read $x$ from $m_1$. Nevertheless, given that `P2` observed this particular update, causal consistency would require every processor to observe the update of $m_1$ to $x$ before the update of $m_2$ to $y$.
 
-Suppose that subsequently, in the same process `P2`, another update is performed, this time writing `z` to `m3`. Perhaps `z` was computed directly from the value read from `m1`. In this case, there may be a dependence between this latter write and the earlier read, but no such dependence for the write to `m2`. How can the memory system distinguish between these situations?
+Suppose that subsequently, in the same process `P2`, another update is performed, this time writing $z$ to $m_3$. Perhaps $z$ was computed directly from the value read from $m_1$. In this case, there may be a dependence between this latter write and the earlier read, but no such dependence for the write to $m_2$. How can the memory system distinguish between these situations?
 
 To this end, the memory system introduces **synchronization points**. These are operations made available by the underlying memory system to the upper layers of the software. In addition to reading and writing a memory location, the software can explicitly request that the DSM system synchronize (i.e., `sync`).
 
@@ -531,9 +531,9 @@ A synchronization point serves two purposes:
   * Updates performed prior to the synchronization point are made visible to other processors.
   * Updates performed on other processors are made visible to subsequent accesses on the processor performing the synchronization.
 
-Consider the `sync` performed by `P1` immediately after writing `x` to `m1`. This does *not* guarantee that the first read of `m1` by `P2` will return `x`. Although, from the perspective of an external observer, this read occurs later in real time than both the write and the synchronization by `P1`, `P2` has yet to make any attempt to synchronize with the distributed shared memory. Consequently, `P2` has no guarantee that it will observe the updates performed by others.
+Consider the `sync` performed by `P1` immediately after writing $x$ to $m_1$. This does *not* guarantee that the first read of $m_1$ by `P2` will return $x$. Although, from the perspective of an external observer, this read occurs later in real time than both the write and the synchronization by `P1`, `P2` has yet to make any attempt to synchronize with the distributed shared memory. Consequently, `P2` has no guarantee that it will observe the updates performed by others.
 
-Thus, synchronization must be performed both by the process making the updates and by the processes wishing to have a guarantee that they will observe those updates. Once `P2` performs its own `sync`, it is guaranteed to observe the preceding updates to any memory location in the system. In particular, the subsequent read of `m1` by `P2` in the figure above is guaranteed to return `x`.
+Thus, synchronization must be performed both by the process making the updates and by the processes wishing to have a guarantee that they will observe those updates. Once `P2` performs its own `sync`, it is guaranteed to observe the preceding updates to any memory location in the system. In particular, the subsequent read of $m_1$ by `P2` in the figure above is guaranteed to return $x$.
 
 There are several variations of this model.
   * In the example above, a **single synchronization operation** applies to all variables (i.e., the entire shared memory).
@@ -553,7 +553,7 @@ In summary, the models that introduce synchronization primitives in addition to 
 </center>
 
 Consider the sequence of operations shown above. Is this execution **sequentially consistent**?
-  * `YES` - This is a relatively trivial example. All of the write updates/operations in the system are performed by processor `P1`, which are subsequently read by processor `P2`. Furthermore, the updates (i.e., via values `x` and `y`) are visible in the same order (i.e., `R_m3(y)` is visible in `P2` *after* the update `R_m1(x)` is made visible in `P2` first).
+  * `YES` - This is a relatively trivial example. All of the write updates/operations in the system are performed by processor `P1`, which are subsequently read by processor `P2`. Furthermore, the updates (i.e., via values $x$ and $y$) are visible in the same order (i.e., $R_{m_3}(y)$ is visible in `P2` *after* the update $R_{m_1}(x)$ is made visible in `P2` first).
 
 ## 23. Consistency Models Quiz 2 and Answers
 
@@ -564,13 +564,13 @@ Consider the sequence of operations shown above. Is this execution **sequentiall
 Consider the sequence of operations shown above.
 
 Is this execution **sequentially consistent**?
-  * `YES` - Since `m1 == 0` is not the result of a particular write operation, both `P3` and `P4` observe that `m2` has changed but `m1` has not.
-    * ***N.B.*** Per instructor's notes clarification, the video erroneously indicates that the answer is `NO` on the basis that since all the processors in the system must observe the *same* order of the events that are occurring on some other processor, then consequently the ordering in `P3` and `P4` is not legal per the sequential consistency model. However, this is incorrect, as the value of `m1` is arbitrary in this diagram. This (erroneously described) situation is described more concretely in the next section's quiz activity.
+  * `YES` - Since $m_1 = 0$ is not the result of a particular write operation, both `P3` and `P4` observe that $m_2$ has changed but $m_1$ has not.
+    * ***N.B.*** Per instructor's notes clarification, the video erroneously indicates that the answer is `NO` on the basis that since all the processors in the system must observe the *same* order of the events that are occurring on some other processor, then consequently the ordering in `P3` and `P4` is not legal per the sequential consistency model. However, this is incorrect, as the value of $m_1$ is arbitrary in this diagram. This (erroneously described) situation is described more concretely in the next section's quiz activity.
 
 Is this execution **causally consistent**?
-  * `YES` - From the figure, `m1` and `m2` are *not* causally related. However, this is inconsequential, therefore, "by default" this execution conforms correctly to the causal consistency model.
+  * `YES` - From the figure, $m_1$ and $m_2$ are *not* causally related. However, this is inconsequential, therefore, "by default" this execution conforms correctly to the causal consistency model.
 
-***N.B.*** Observe per the figure that processors `P3` and `P4` observe the updates to `R_m2` and `R_m1` in a complementarily reverse manner.
+***N.B.*** Observe per the figure that processors `P3` and `P4` observe the updates to $R_{m_2}$ and $R_{m_1}$ in a complementarily reverse manner.
 
 ## 24. Consistency Models Quiz 3 and Answers
 
@@ -581,12 +581,12 @@ Is this execution **causally consistent**?
 Consider the sequence of operations shown above.
 
 Is this execution **sequentially consistent**?
-  * `NO` - `P4` incorrectly perceives `m3` having been updated first, rather than `m2`.
+  * `NO` - `P4` incorrectly perceives $m_3$ having been updated first, rather than $m_2$.
 
 Is this execution **causally consistent**?
-  * `NO` - On `P1`, `R_m2(y)` (which sees the updated value from `P2`'s operation `W_m2(y)`) occurs *before* `W_m3(z)`; therefore, these operations are potentially causally related. Therefore, every processor in the system must observe that `m2` is updated before `m3`, however, this is not the case, which violates the requirement of causal consistency.
+  * `NO` - On `P1`, $R_{m_2}(y)$ (which sees the updated value from `P2`'s operation $W_{m_2}(y)$) occurs *before* $W_{m_3}(z)$; therefore, these operations are potentially causally related. Therefore, every processor in the system must observe that $m_2$ is updated before $m_3$, however, this is not the case, which violates the requirement of causal consistency.
 
-***N.B.*** Observe per the figure that processors `P3` and `P4` observe the updates to `R_m2` and `R_m3` in a complementarily reverse manner. `P3` observes both updates `R_m2(y)` and `R_m3(z)`, however, `P4` only observes `R_m3(z)` but not `R_m2(y)` (via `W_m2(y)` performed by `P2`). Therefore, `P3` (correctly) perceives update to `m2` having occurred first, while `P4` (incorrectly) perceives update to `m3` having occurred first.
+***N.B.*** Observe per the figure that processors `P3` and `P4` observe the updates to $R_{m_2}$ and $R_{m_3}$ in a complementarily reverse manner. `P3` observes both updates $R_{m_2}(y)$ and $R_{m_3}(z)$, however, `P4` only observes $R_{m_3}(z)$ but not $R_{m_2}(y)$ (via $W_{m_2}(y)$ performed by `P2`). Therefore, `P3` (correctly) perceives update to $m_2$ having occurred first, while `P4` (incorrectly) perceives update to $m_3$ having occurred first.
 
 ## 25. Consistency Models Quiz 4 and Answers
 

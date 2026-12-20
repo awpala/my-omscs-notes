@@ -246,7 +246,7 @@ Some (e.g., **serializers**) make it easier to define **priorities** while also 
 Others (e.g., **path expressions**) requires that the programmer specify the **regular expression** that captures the correct synchronization behavior.
   * As opposed to using locks or other constructs, the programmer would specify something like "*many reads or a single write*," and accordingly the run-time ensures that the operations that access the shared resource are interleaved in such a manner that satisfies the particular regular expression provided.
 
-Another useful construct includes **barriers**, which behave as a "*reverse* of a semaphore" (i.e., if a semaphore allows `n` threads to proceed before it blows, then correspondingly a barrier blocks all threads until `n` threads arrive at this particular point protected by the barrier).
+Another useful construct includes **barriers**, which behave as a "*reverse* of a semaphore" (i.e., if a semaphore allows $n$ threads to proceed before it blows, then correspondingly a barrier blocks all threads until $n$ threads arrive at this particular point protected by the barrier).
 
 **Rendezvous points** is a synchronization construct that waits for *multiple* threads to meet at that particular point of the execution.
 
@@ -656,16 +656,16 @@ Recall when discussing atomics that one outcome of executing an atomic instructi
 
 Consider further the implications of the `test_and_test_and_set()` spinlock implementation, repeated for reference in the figure shown above.
 
-In a **shared memory multi-processor (SMP)** system with `N` processors, what is the memory **complexity** of the memory contention (accesses), relative to `N`, that will result from releasing a `test_and_test_and_set()` spinlock?
+In a **shared memory multi-processor (SMP)** system with $N$ processors, what is the memory **complexity** of the memory contention (accesses), relative to $N$, that will result from releasing a `test_and_test_and_set()` spinlock?
   * cache-coherent system with write-update: `O( _ )`?
-    * `O(N)`
-      * In this case, *all* of the processors are able to detect when `lock` is released immediately (i.e., when `lock == busy` becomes false), and consequently *all* will issues the atomic operation `test_and_set()`. Therefore, there will be as many references to `lock` as there are  `test_and_set()` operations occurring (i.e., `O(N)`).
+    * $O(N)$
+      * In this case, *all* of the processors are able to detect when `lock` is released immediately (i.e., when `lock == busy` becomes false), and consequently *all* will issues the atomic operation `test_and_set()`. Therefore, there will be as many references to `lock` as there are  `test_and_set()` operations occurring (i.e., $O(N)$).
   * cache-coherent system with write-invalidate: `O ( _ )`?
-    * `O(N`<sup>`2`</sup>`)`
+    * $O(N^2)$
       * In this case, if all of the processors' respective caches are invalidated, this will occur for all ***after*** the initial release of `lock` (i.e., after `lock == busy` is false).
         * For some processors, by the time they re-read the memory value of `lock` from main memory in order to execute the second part of the predicate (`test_and_set(lock) = busy)`), `lock` already will have been set to `busy` by another processor, and consequently those processors will attempt to spin on the *newly read* cached copy of `lock` (i.e., going back to the first condition `lock == busy`).
         * Conversely, for other processors, when they attempt to re-read the memory value of `lock` from main memory, this occurs ***before*** any  `test_and_set()` operations have been executed, and therefore they will detect the value of `lock` as `free`. Consequently, these processors attempt to execute the operation `test_and_set()` accordingly. Only *one* of these `test_and_set()` operations will succeed, however, every single one of them will invalidate all the other processors' caches, including the caches of those processors that detected that `lock` is `busy` (i.e., via the first condition/check `lock == busy`).
-      * Therefore, the worst-case complexity due the bandwidth that is generated from the contention that results when `lock` is freed is `O(N`<sup>`2`</sup>`)`.
+      * Therefore, the worst-case complexity due the bandwidth that is generated from the contention that results when `lock` is freed is $O(N^2)$.
 
 ## 25. Spinlock "Delay" Alternatives
 
@@ -736,7 +736,7 @@ The alternative delay strategies described in the previous section solve the **p
 In Anderson's paper, the proposed implementation is called a **queueing lock** (also called the **Anderson lock**), which solves a complementary problem: Every process/thread **detects** *simultaneously* that the lock is free. Therefore, if this problem is solved (i.e., *not every* process/thread *detects* that the lock is free), then this equivalently solves the same problem as before (i.e., as a direct consequent of not *detecting* the lock is free simultaneously, accordingly the threads/processes also do not attempt to *acquire* the lock simultaneously either).
 
 The **queueing lock** is as in the figure shown above.
-  * The queuing lock consists of an **array** of **flags** of `N` elements (indexed `0` to `N-1`), where `N` is the number of processors in the system. 
+  * The queuing lock consists of an **array** of **flags** of $N$ elements (indexed `0` to $N-1$), where $N$ is the number of processors in the system.
   * Each element in the array contains one of two possible values: **`has_lock`** (**`hl`**) or **`must_wait`** (**`mw`**).
   * Additionally there are two **pointers** to the array elements:
     * the **current lock holder** (having value `has_lock`)
@@ -756,7 +756,7 @@ For each of the threads arriving at the queueing lock, the assigned elements of 
     * Otherwise if `queue[ticket] == has_lock` becomes true, then the lock is free and consequently the thread may proceed with entering the critical section.
   * When a thread completes the critical section and therefore must release the lock, it must **signal**/**set** the next thread in the array to indicate that it currently owns the lock.This can be accomplished by setting `queue[ticket + 1] = has_lock` accordingly.
 
-An additional **drawback** to the queueing lock implementation is that the memory complexity is of size `O(N)` with respect to `N` processors (i.e., tracking `has_lock` vs. `must_wait` for *each* element/processor in the array), which is generally a much larger complexity than the other spinlock implementations (which only required *one* memory location to maintain information on the spinlock, i.e., whether it is `free` or `busy`).
+An additional **drawback** to the queueing lock implementation is that the memory complexity is of size $O(N)$ with respect to $N$ processors (i.e., tracking `has_lock` vs. `must_wait` for *each* element/processor in the array), which is generally a much larger complexity than the other spinlock implementations (which only required *one* memory location to maintain information on the spinlock, i.e., whether it is `free` or `busy`).
 
 ### 28. Queueing Lock Implementation
 
@@ -816,7 +816,7 @@ Assume the use of Anderson's queueing spinlock implementation wherein each array
   * `32` bytes
   * neither
     * `CORRECT`
-      * In order for the queueing lock implementation to work correctly, each array element must be in a *different* cache line. Therefore, the size of the array data structure itself depends on the size of the cache line (e.g., if a machine has a cache-line size of 64 bytes, then the size of the array data structure is `32 * 64 = 2048 bytes`).
+      * In order for the queueing lock implementation to work correctly, each array element must be in a *different* cache line. Therefore, the size of the array data structure itself depends on the size of the cache line (e.g., if a machine has a cache-line size of 64 bytes, then the size of the array data structure is $32 \cdot 64 = 2048\,\text{bytes}$).
 
 ## 30. Spinlock Performance Comparisons
 
@@ -827,11 +827,11 @@ Assume the use of Anderson's queueing spinlock implementation wherein each array
 As final consideration, in closing of this lecture, consider one of the results from the performance measurements demonstrated in Anderson's paper (Figure 3), as per the figure shown above.
 
 This figure shows measurements that were gathered from executing a program with multiple processes/processors, consisting of the following **setup**:
-  * Each process executes a critical section (CS) in a loop for `10`<sup>`6`</sup> iterations.
-  * The number of processes (i.e., `N`) was varied such that there is only one process per processor, running on the Sequent Computer Systems Symmetry (Model B) platform having 20 such processors (and therefore correspondingly `N` ranges from `1` to `20` in the experiments).
+  * Each process executes a critical section (CS) in a loop for $10^{6}$ iterations.
+  * The number of processes (i.e., $N$) was varied such that there is only one process per processor, running on the Sequent Computer Systems Symmetry (Model B) platform having 20 such processors (and therefore correspondingly $N$ ranges from `1` to `20` in the experiments).
   * The platform is **cache-coherent** with **write-invalidate**.
 
-The computed **metrics** based on the experiments is the relative **overhead** as measured compared to the case of the **ideal performance**, which was defined as the theoretical limit based on how long it takes to execute the fixed number of critical sections (`10`<sup>`6`</sup>).
+The computed **metrics** based on the experiments is the relative **overhead** as measured compared to the case of the **ideal performance**, which was defined as the theoretical limit based on how long it takes to execute the fixed number of critical sections ($10^{6}$).
   * The **rationale** for the ideal case is that if there is *no* contention (i.e., no such effects due to the fact that each of the critical sections must be locked and unlocked), then how long would it take to run this number of critical sections; accordingly, the measured ***difference*** between this theoretical limit and whatever time is measured for the actual performance of the experiment can be defined as the (relative) **overhead**, as in plotted curves in the figure shown above.
 
 The experiments were performed for each one of the spinlock implementations discussed previously in this lecture.
@@ -839,12 +839,12 @@ The experiments were performed for each one of the spinlock implementations disc
   * Furthermore, note that both delay alternatives (i.e., static and dynamic) were also tested.
 
 The results of the experiments were as follows:
-  * Under **high** loads (i.e., large `N`, with many processes contending for the lock):
+  * Under **high** loads (i.e., large $N$, with many processes contending for the lock):
     * The **queueing lock** implementation had the ***best*** performance. It is the most ***scalable***: As more processors are added, there is no appreciable increase on the overhead.
-    * The `test_and_test_and_set()` implementation (denoted **spin on read** in the figure) had the ***worst*** performance. In this particular case, there is a cache-coherent architecture with write-invalidate, which on release of the atomic operation `test_and_test_and_set()` there is an order of `O(N`<sup>`2`</sup>`)` memory references (i.e., very high contention on the shared bus), which in turn greatly adversely impacted performance with respect to overhead.
+    * The `test_and_test_and_set()` implementation (denoted **spin on read** in the figure) had the ***worst*** performance. In this particular case, there is a cache-coherent architecture with write-invalidate, which on release of the atomic operation `test_and_test_and_set()` there is an order of $O(N^2)$ memory references (i.e., very high contention on the shared bus), which in turn greatly adversely impacted performance with respect to overhead.
     * Of the delay-based alternatives, the **static** implementations performed slightly better than the **dynamic** counterparts (denoted **backoff** in the figure). Under high loads, the static implementation more adequately balances out the atomic instructions compared to the dynamic implementation (which introduces some randomness resulting in additional collisions which are otherwise avoided by the static implementation).
       * Furthermore, with respect to the delay-based alternatives, note that delaying after every single memory reference (denoted `ref.` in the figure) is slightly better performing than delaying only after the lock is freed/released (denoted `release`/`rel.` in the figure), because avoiding delaying after every reference avoids some additional invalidations originating from the fact that the Sequent platform is a write-invalidate architecture.
-  * Under **light** loads (i.e., small `N`, with few processors/processes):
+  * Under **light** loads (i.e., small $N$, with few processors/processes):
     * The `test_and_test_and_set()` (or **spin-on-read**) implementation performs **very well** because this spinlock implementation has **low latency** (i.e., there is a simple check for `lock == busy` and then it proceeds to the atomic operation `test_and_set()`).
     * Among the delay-based alternatives, the **dynamic** (or **backoff**) implementations perform better than the **static** implementations because with the dynamic alternatives, there is a **low delay**. Recall that with the static implementations, they can lead to situations in which the two processors have the most extreme (i.e., shortest or longest) delays, and in cases where they contend for the lock, this results in wasted CPU cycles.
     * The **queueing lock** implementation has the **worst** performance due to **high latency** resulting from implementation of the atomic instruction `read_and_increment()` and of the required modular arithmetic operations (i.e., for queue array processing).

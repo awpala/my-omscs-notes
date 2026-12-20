@@ -130,7 +130,7 @@ In **shard-memory inter-process communication (IPC)**, processes read and write 
 
 The operating system is involved in establishing this **shared-memory channel/buffer** between the processes. 
   * This means that the operating system will **map** certain physical pages of memory into the virtual address spaces of both processes (e.g., the virtual addresses in `P1` and the virtual addresses in `P2` will map to the *same* physical addresses in main memory).
-  * At the same time, the virtual-address regions corresponding to the shared-memory buffer in the two processes, i.e., they do not have to have the same virtual addresses (e.g., `VA(P1) ≠ VA(P2)` in general).
+  * At the same time, the virtual-address regions corresponding to the shared-memory buffer in the two processes, i.e., they do not have to have the same virtual addresses (e.g., $\mathrm{VA}(\mathrm{P1}) \ne \mathrm{VA}(\mathrm{P2})$ in general).
   * Furthermore, the physical memory that is backing the shared-memory buffer need not be a contiguous portion of the physical memory.
 
 ***N.B.*** All of these features leverage the memory management support that is available in operating systems running on modern hardware.
@@ -187,7 +187,7 @@ In **message passing**, this goal requires that the CPU be involved in the **cop
 
 Conversely, in **shared memory**, this goal requires that (at a minimum) there are CPU cycles expended to **map** the physical memory into the appropriate address spaces. Furthermore, the CPU is also used to copy the data into the channel whenever necessary (however, in this case there are no user-to-kernel switches required).
   * The memory mapping itself is a costly operation, however, once the channel is established once and then subsequently used many times, this results in a **good payoff** (i.e., the setup cost is amortized appropriately).
-  * Furthermore, even for a single use, the memory-mapped approach can still perform quite well. In particular, when it is necessary to move large amounts of data from one address space into another, the CPU time that is required to perform the copy operation can greatly exceed the CPU time required to perform the map operation (i.e., *`t`*`(copy) >> `*`t`*`(map)`).
+  * Furthermore, even for a single use, the memory-mapped approach can still perform quite well. In particular, when it is necessary to move large amounts of data from one address space into another, the CPU time that is required to perform the copy operation can greatly exceed the CPU time required to perform the map operation (i.e., $t(\text{copy}) \gg t(\text{map})$).
     * In fact, Windows systems internally leverage the fact that there exists this difference with respect to the communication mechanisms they support between processes (i.e., if the data to be transferred is smaller than a certain threshold, then the data is copied in/out of a communication channel via a port-like interface, otherwise the data is potentially copied at least *once* to ensure that it is in a page-aligned area and then that area is mapped into the address space of the target process). This mechanism supported by the Windows kernel is called **"Local" Procedure Calls (LPCs)"**.
 
 ## 9-10. System V (SysV) Shared Memory
@@ -461,7 +461,7 @@ Conversely, if the processes use **many, small segments** (i.e., one for *each* 
 
 Another design question is: How large should a segment be?
 
-`segment size == data size` works very well if the size of the data is known a priori and is ***static*** (i.e., not changing over time).
+$\text{segment size} = \text{data size}$ works very well if the size of the data is known a priori and is ***static*** (i.e., not changing over time).
 
 #### What if Data Does Not Fit?
 
@@ -471,7 +471,7 @@ Another design question is: How large should a segment be?
 
 However, in addition to the fact that the data sizes may not actually be static (i.e., but rather may be ***dynamic***), a **drawback** with this approach is that it **limits** the maximum data size that can be transferred between the processes, because typically an operating system will have a limit on the maximum segment size.
 
-Therefore, in order to support potentially arbitrarily-sized messages, where `segment size < message size` (or perhaps even `segment size << message size`), one option is to transfer the data in **rounds**. With this approach, a **portion** of the data gets written into the segment by the sending process (e.g., `P1`), and then once the receiving process (e.g., `P2`) receives it, the latter is ready to move onto the next round for that data item. However, in this case, the programmer must include a **protocol** to track the progress of the data movement through the rounds; typically, this involves **casting** the shared-memory region as a **data structure** having the following components:
+Therefore, in order to support potentially arbitrarily-sized messages, where $\text{segment size} < \text{message size}$ (or perhaps even $\text{segment size} \ll \text{message size}$), one option is to transfer the data in **rounds**. With this approach, a **portion** of the data gets written into the segment by the sending process (e.g., `P1`), and then once the receiving process (e.g., `P2`) receives it, the latter is ready to move onto the next round for that data item. However, in this case, the programmer must include a **protocol** to track the progress of the data movement through the rounds; typically, this involves **casting** the shared-memory region as a **data structure** having the following components:
   * The actual data buffer
   * Some synchronization construct(s)
   * Additional flags to track the progress

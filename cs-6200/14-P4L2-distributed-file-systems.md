@@ -454,7 +454,7 @@ Given the infrequency with which the latter situation occurs, the corresponding 
 
 To illustrate the policies employed in Sprite, consider the sequence of file accesses shown above. In the process, consider what state must be maintained at the server and at each of the clients in order to provide the requisite file-sharing semantics.
 
-Suppose that initially there are `n` clients accessing the file for reading (`R1`, ..., `Rn`) and one client accessing the file for writing (`W1`). All of the `open` operations go through the server, which permits all of these accesses.
+Suppose that initially there are $n$ clients accessing the file for reading (`R1`, ..., `Rn`) and one client accessing the file for writing (`W1`). All of the `open` operations go through the server, which permits all of these accesses.
 
 All of the clients, both readers and writer, are permitted to cache blocks of the file. The writer must keep track of when each block of the file was modified in order to enforce the write-back policy (i.e., every `30 seconds`, write back the blocks that have not been modified in the preceding `30 seconds`). Consequently, it is necessary to maintain **timestamps**.
 

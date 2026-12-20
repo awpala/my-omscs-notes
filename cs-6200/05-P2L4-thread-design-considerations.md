@@ -699,11 +699,11 @@ Furthermore, in such a multi-CPU system, we can specify that only *one* of the C
 A final point regarding signal handling is that there are two **types** of signals:
   * **one-shot signals**
     * given that if there are many instances of a given signal that will occur, then they will be handled at least once
-      * therefore, it is possible that either only 1 signal or `n` signals of that kind will occur, but in either case only *one* execution of the signal handler is performed
+      * therefore, it is possible that either only 1 signal or $n$ signals of that kind will occur, but in either case only *one* execution of the signal handler is performed
     * consequently, the signal handler must be explicitly re-enabled every time the signal occurs
       * therefore, if the process installs some custom handler for a particular signal, then it will be invoked on the initial occurrence of the signal, however, subsequent signal(s) will invoke the default handler provided by the operating system, or the operating system can elect to ignore the signal(s) (and they will be consequently lost)
   * **real-time signals**
-    * if `n` signals are raised, then correspondingly the handler is guaranteed to be called `n` times
+    * if $n$ signals are raised, then correspondingly the handler is guaranteed to be called $n$ times
     * supported in the Linux operating system
 
 ## 24. Signals Quiz and Answers

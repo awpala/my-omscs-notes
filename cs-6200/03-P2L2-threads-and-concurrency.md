@@ -123,19 +123,19 @@ In summary, multithreaded applications are more efficient in their resource requ
 
 ## 5. Benefits of Multithreading: Are Threads Useful on a *Single* CPU?
 
-Are threads useful on a single CPU? Or, more generally, are threads useful when `# Threads > # CPUs`?
+Are threads useful on a single CPU? Or, more generally, are threads useful when $\#\text{ Threads} > \#\text{ CPUs}$?
 
 <center>
 <img src="./assets/P02L02-011.png" width="300">
 </center>
 
 Consider the scenario of a single thread `T1` making a disk request.
-  * Upon receiving the request, the disk requires time `t`<sub>`idle`</sub> to fulfill the request (i.e., time required to move the disk spindle, access the appropriate data, and then respond to the request).
-  * During `t`<sub>`idle`</sub>, thread `T1` cannot perform any useful work and instead must wait for the response (i.e., the CPU is **idle** during this time).
+  * Upon receiving the request, the disk requires time $t_{\text{idle}}$ to fulfill the request (i.e., time required to move the disk spindle, access the appropriate data, and then respond to the request).
+  * During $t_{\text{idle}}$, thread `T1` cannot perform any useful work and instead must wait for the response (i.e., the CPU is **idle** during this time).
 
-If `t`<sub>`idle`</sub> is longer than the time required to perform a context switch, then it may be sensible to perform a context switch to another thread (e.g., `T2`) during this time instead. In particular, `t`<sub>`idle`</sub> `>` `2t`<sub>`ctx_switch`</sub> is the critical point at which context switching can "hide" idling time.
+If $t_{\text{idle}}$ is longer than the time required to perform a context switch, then it may be sensible to perform a context switch to another thread (e.g., `T2`) during this time instead. In particular, $t_{\text{idle}} > 2t_{\text{ctx\_switch}}$ is the critical point at which context switching can "hide" idling time.
   * This applies to both processes and threads, however, recall that one of the most costly steps during a context switch is the time required to create the new virtual-to-physical memory mapping of the address space for the new process that will be scheduled. However, given that threads ***share*** an address space, when context switching among ***threads*** it is ***not*** necessary to recreate ***new*** virtual-to-physical memory mapping.
-  * Therefore, because this costly step is avoided, in general `t`<sub>`ctx_switch`</sub> is less among threads than among processes. Correspondingly, it is much more likely the critical point will be reached when using threads, and so threads can be effectively used in this manner to **hide latency** (i.e., by being productive during idling time), even on a ***single*** CPU.
+  * Therefore, because this costly step is avoided, in general $t_{\text{ctx\_switch}}$ is less among threads than among processes. Correspondingly, it is much more likely the critical point will be reached when using threads, and so threads can be effectively used in this manner to **hide latency** (i.e., by being productive during idling time), even on a ***single*** CPU.
 
 ## 6. Benefits of Multithreading: Applications and Operating Systems Code
 
@@ -1172,26 +1172,26 @@ For the six-step toy orders application, we have designed two solutions as follo
   2. a pipeline solution
 
 Both solutions have six threads. Furthermore, the following are assumed:
-  * in the boss/workers solution, a worker processes a toy order in `120 ms`
-  * in the pipeline solution, each of the six stages/steps take `20 ms`
+  * in the boss/workers solution, a worker processes a toy order in $120\,\mathrm{ms}$
+  * in the pipeline solution, each of the six stages/steps take $20\,\mathrm{ms}$
 
 How long will it take for each respective solution to complete `10` toy orders? (Ignore any time required for the shared queues in both solutions, and assume infinite process resources are available, e.g., tools, work areas, etc.)
-  * boss/workers - `240 ms`
-  * pipeline - `300 ms`
+  * boss/workers - $240\,\mathrm{ms}$
+  * pipeline - $300\,\mathrm{ms}$
 
 What about if there are `11` toy orders?
-  * boss/workers - `360 ms`
-  * pipeline - `320 ms`
+  * boss/workers - $360\,\mathrm{ms}$
+  * pipeline - $320\,\mathrm{ms}$
 
 **N.B.** The corresponding formulas are as follows:
-  * boss/workers (where *`n`*<sub>`concurrent threads`</sub> *excludes* the boss thread, e.g., only counts the `5` worker threads in this example)
+  * boss/workers (where $n_{\text{concurrent threads}}$ *excludes* the boss thread, e.g., only counts the `5` worker threads in this example)
 
     $$
     t_{\text{per order}} \cdot
     \left\lceil \frac{n_{\text{orders}}}{n_{\text{concurrent threads}}} \right\rceil
     $$
 
-  * pipeline (e.g., where *`t`*<sub>`first order`</sub> `=` `6 * 20 ms` in this example)
+  * pipeline (e.g., where $t_{\text{first order}} = 6 \cdot 20\,\mathrm{ms}$ in this example)
 
     $$
     \underbrace{\left(n_{\text{stages}} \cdot t_{\text{per stage}}\right)}_{t_{\text{first order}}}

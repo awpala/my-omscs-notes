@@ -378,7 +378,7 @@ Lastly, the Linux man pages provide a corresponding entry via `man rpc`, which d
 <img src="./assets/P04L01-023.png" width="650">
 </center>
 
-Consider now the various components of Sun RPC via example, as in the figure shown above. As before, the client contacts a server that can perform calculations. In this example, the client passes the single argument `x`, which the client requests to the server to use to determine/compute the value of `x`<sup>`2`</sup>.
+Consider now the various components of Sun RPC via example, as in the figure shown above. As before, the client contacts a server that can perform calculations. In this example, the client passes the single argument `x`, which the client requests to the server to use to determine/compute the value of $x^{2}$.
 
 The corresponding `.x` XDR file is shown in the figure above, which describes how the server specifies its interface.
   * The server specifies all of the **data types** (e.g., `square_in` and `square_out`) required for the procedures that it supports (e.g., `SQUARE_PROC()`).
@@ -579,7 +579,7 @@ int data<5>;
 
 Furthermore, assume that the array `data` is ***full***. How many bytes are required to represent this five-element array in a C client on a `32`-bit machine?
   * `28` bytes
-    * For a variable-length array, in C, this is compiled to a data structure comprised of fields `int len` (`4` bytes) and `int *val` (`4` bytes, for an address on a `32`-bit machine). Furthermore, since the memory required for five `int` elements is `5 * 4` bytes, the total memory required is the sum of these quantities, i.e., `4 + 4 + (5 * 4) = 28` bytes.
+    * For a variable-length array, in C, this is compiled to a data structure comprised of fields `int len` (`4` bytes) and `int *val` (`4` bytes, for an address on a `32`-bit machine). Furthermore, since the memory required for five `int` elements is $5 \cdot 4$ bytes, the total memory required is the sum of these quantities, i.e., $4 + 4 + (5 \cdot 4) = 28$ bytes.
 
 ## 27. XDR Routines
 
@@ -654,7 +654,7 @@ int data<5>;
 
 Furthermore, assume that the array `data` is ***full***. How many bytes are required to encode this five-element array to send it from a client to a server, both of which are `32`-bit machine? (Ignore bytes required for the headers and protocol-related information.)
   * `24` bytes
-    * Variable-length arrays are encoded such that the first four bytes correspond to the integer value of the array size (i.e., `len`), and the remaining bytes correspond to the actual array elements (with appropriate padding as necessary). In this case, the array elements require `5 * 4 = 20` bytes, and since `len` is `4` bytes (i.e., an `int` on a 32-bit machine), this gives `20 + 4 = 24` bytes, which is an integer multiple of `4` (i.e., no additional padding is necessary).
+    * Variable-length arrays are encoded such that the first four bytes correspond to the integer value of the array size (i.e., `len`), and the remaining bytes correspond to the actual array elements (with appropriate padding as necessary). In this case, the array elements require $5 \cdot 4 = 20$ bytes, and since `len` is `4` bytes (i.e., an `int` on a 32-bit machine), this gives $20 + 4 = 24$ bytes, which is an integer multiple of `4` (i.e., no additional padding is necessary).
     <center>
     <img src="./assets/P04L01-038.png" width="300">
     </center>

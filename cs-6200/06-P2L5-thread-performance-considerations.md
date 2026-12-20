@@ -17,9 +17,9 @@ The lecture will conclude with a discussion on how to structure good experiments
 <img src="./assets/P02L05-001.png" width="650">
 </center>
 
-Recall the comparison between the boss/workers and pipeline concurrency models (cf. P2L2 Section 40). As shown above, the total execution times to process 11 work orders are `360 ms` and `320 ms` (respectively).
+Recall the comparison between the boss/workers and pipeline concurrency models (cf. P2L2 Section 40). As shown above, the total execution times to process 11 work orders are $360\,\mathrm{ms}$ and $320\,\mathrm{ms}$ (respectively).
 
-Additionally, consider a comparison of the respective **average times** to complete the orders. Per the calculations shown above, these amount to `196 ms` and `220 ms` (respectively).
+Additionally, consider a comparison of the respective **average times** to complete the orders. Per the calculations shown above, these amount to $196\,\mathrm{ms}$ and $220\,\mathrm{ms}$ (respectively).
 
 Therefore, for this particular configuration (i.e., 11 toy orders processed by 6 threads):
   * If minimizing the execution time is of importance (e.g., for the toy shop manager), then select the pipeline model
@@ -314,8 +314,8 @@ An immediately arising question is: *Why* does the event-driven model work? And,
 </center>
 
 Recall from the introductory lecture on threads (cf. P2L2) that even on one CPU, threads **hide latency**.
-  * The main takeaway from that discussion (cf. P2L2 Section 5) is that if a thread will wait more than twice the amount of time that it takes to perform a context switch (i.e., if `t_idle > 2 * t_ctx_switch`), then it makes sense to perform the context switch to another thread that will perform some useful work in the meantime, thereby hiding latency.
-  * Conversely, if there truly is no idle time (i.e., if `t_idle == 0`, such as if the processing of the request does not result in some type of blocking operation [e.g., I/O] on which it must wait), then context switching simply wastes cycles that otherwise could have been use for processing the requests, and therefore it is not sensible to perform the context switch in the first place.
+  * The main takeaway from that discussion (cf. P2L2 Section 5) is that if a thread will wait more than twice the amount of time that it takes to perform a context switch (i.e., if $t_{\text{idle}} > 2t_{\text{ctx\_switch}}$), then it makes sense to perform the context switch to another thread that will perform some useful work in the meantime, thereby hiding latency.
+  * Conversely, if there truly is no idle time (i.e., if $t_{\text{idle}} = 0$, such as if the processing of the request does not result in some type of blocking operation [e.g., I/O] on which it must wait), then context switching simply wastes cycles that otherwise could have been use for processing the requests, and therefore it is not sensible to perform the context switch in the first place.
 
 Therefore, in the event-driven model, the request is processed (in the context of a single thread) until it is necessary to wait, and then it switches to another request.
 
@@ -602,7 +602,7 @@ For these best-case experiments, the authors measured the **bandwidth** by varyi
 ```
 BW = N * bytes(F)/t
 ```
-where `N` is the number of requests, `bytes(F)` is the file size, and `t` is the time required to process the `N` requests for the given file size.
+where $N$ is the number of requests, $\operatorname{bytes}(F)$ is the file size, and $t$ is the time required to process the $N$ requests for the given file size.
 
 Therefore, by varying the file size, they varied the work that *both* the Web server performed per request *and* also the amount of bytes that were generated per request. Correspondingly, with this setup, as the file size is increased, the bandwidth generally increases.
 
@@ -821,8 +821,8 @@ Finally, also consider comparing with **extreme conditions** (i.e., best/worst c
 </center>
 
 Once the experiment is properly ***designed***, it can be **performed** as follows:
-  * Run the **test cases** `n` times, using the various ranges of the selected experimental factors
-  * Compute the relevant **metrics** (e.g., averages over the `n` experimental runs)
+  * Run the **test cases** $n$ times, using the various ranges of the selected experimental factors
+  * Compute the relevant **metrics** (e.g., averages over the $n$ experimental runs)
   * Represent the **results** appropriately
     * Best practices for this are beyond the scope of current discussion, however, keep in mind that the appropriately selected visual representation can help to strengthen the arguments. Furthermore, reference other works/papers, online documentation, courses, etc. to gain insight into these best practices as well.
 

@@ -232,7 +232,7 @@ For instance, consider a **network interface card (NIC)** as an example of a dev
 
 For instance, suppose that the packet is `1,500 bytes` in size, and that the data registers on the device (or the bus connecting the device to the CPU) are `8 bytes` wide. In this case, performing programmed I/O requires:
   * `1` CPU access to the device registers to write out the command
-  * An additional `188` accesses to copy the packet (i.e., `1,500 / 8 ≈ 188`)
+  * An additional `188` accesses to copy the packet (i.e., $1{,}500 / 8 \approx 188$)
 
 Therefore, in total, the CPU must perform **`189` accesses** to the device-specific registers. Recall that, from the perspective of the CPU, these accesses look like store instructions. This gives some indication of the cost associated with performing programmed I/O.
 
@@ -516,7 +516,7 @@ The benefit of this organization is the ease with which both **sequential** and 
 
 The drawback is that the **size of the file** is limited by the total number of blocks that can be indexed via this linear data structure.
 
-For instance, suppose that an inode occupies `128 bytes`, and that it contains *only* indexes to blocks on disk. If `4 bytes` are needed to address an individual block, at most `128 / 4 = 32` block pointers can be included in the inode (even assuming that there is no metadata whatsoever in the inode). For a block size of `1 KB`, the maximum file size that can be addressed in this manner is therefore only `32 KB`, which is quite restrictive.
+For instance, suppose that an inode occupies `128 bytes`, and that it contains *only* indexes to blocks on disk. If `4 bytes` are needed to address an individual block, at most $128 / 4 = 32$ block pointers can be included in the inode (even assuming that there is no metadata whatsoever in the inode). For a block size of `1 KB`, the maximum file size that can be addressed in this manner is therefore only `32 KB`, which is quite restrictive.
 
 ## 26. inodes with Indirect Pointers
 
@@ -528,9 +528,9 @@ One solution to the preceding problem is to use **indirect pointers**. Consider 
 
 The first set of pointers are **direct pointers**, each pointing directly to a block on disk containing file data. Using the same example as before (`1 KB` blocks and `4 bytes` to address an individual block), each such entry in the inode points to `1 KB` of file data.
 
-In order to increase the number of disk blocks addressable via a single entry while keeping the inode small, an **indirect pointer** points to a block containing an entire set of *pointers*. Given the block and pointer sizes in this example, this block can contain `1,024 / 4 = 256` pointers. Consequently, a single indirect pointer can address `256 KB` of file contents. Observe how substantially the maximum file size can be increased by using just *one* entry in the inode in this manner.
+In order to increase the number of disk blocks addressable via a single entry while keeping the inode small, an **indirect pointer** points to a block containing an entire set of *pointers*. Given the block and pointer sizes in this example, this block can contain $1{,}024 / 4 = 256$ pointers. Consequently, a single indirect pointer can address `256 KB` of file contents. Observe how substantially the maximum file size can be increased by using just *one* entry in the inode in this manner.
 
-For still larger files, a **double indirect pointer** can be used. This points to a block containing pointers to blocks which in turn contain pointers to data blocks. Since each block of pointers contains `256` entries, a double indirect pointer can address `256 × 256 × 1 KB = 64 MB` of file data. The same idea can be applied to triple indirect addressing, etc.
+For still larger files, a **double indirect pointer** can be used. This points to a block containing pointers to blocks which in turn contain pointers to data blocks. Since each block of pointers contains `256` entries, a double indirect pointer can address $256 \times 256 \times 1\,\mathrm{KB} = 64\,\mathrm{MB}$ of file data. The same idea can be applied to triple indirect addressing, etc.
 
 <center>
 <img src="./assets/P03L05-033.png" width="650">
@@ -557,11 +557,11 @@ Thus, for a single file operation, up to `4` disk accesses may be required, corr
 An **inode** has the structure shown above, where each block pointer (both direct and indirect) is `4 bytes` long in size.
 
 If a block on disk is `1 KB`, what is the **maximum** file size that can be supported by this inode structure? (Round to the nearest `GB`.) 
-  * `16 GB` - `1` block addresses `256` pointers (i.e., `1 pointer/4 bytes` × `1024 bytes`), therefore the total file size is (`12` + `256` + `256`<sup>`2`</sup> + `256`<sup>`3`</sup> blocks) × `1 KB/block`.
-    * ***N.B.*** Properly rounding up results in `17 GB` or `16 GiB` (where `1 GB` is `10`<sup>`3`</sup> bytes and `1 GiB` is `2`<sup>`10`</sup> bits)
+  * `16 GB` - `1` block addresses `256` pointers (i.e., $\frac{1\,\text{pointer}}{4\,\text{bytes}} \times 1024\,\text{bytes}$), therefore the total file size is $(12 + 256 + 256^2 + 256^3\,\text{ blocks}) \times 1\,\mathrm{KB}/\text{block}$.
+    * ***N.B.*** Properly rounding up results in `17 GB` or `16 GiB` (where `1 GB` is $10^{3}$ bytes and `1 GiB` is $2^{10}$ bits)
 
 Similarly, what is the **maximum** file size if a block on disk is `8 KB`? (Round to the nearest `TB`.)
-  * `64 TB` - `1` block addresses `2048` pointers (i.e., `1 pointer/4 bytes` × `8 * 1024 bytes`), therefore the total file size is (`12` + `2048` + `2048`<sup>`2`</sup> + `2048`<sup>`3`</sup> blocks) × `8 KB/block`.
+  * `64 TB` - `1` block addresses `2048` pointers (i.e., $\frac{1\,\text{pointer}}{4\,\text{bytes}} \times 8 \cdot 1024\,\text{bytes}$), therefore the total file size is $(12 + 2048 + 2048^2 + 2048^3\,\text{ blocks}) \times 8\,\mathrm{KB}/\text{block}$.
 
 To determine these results, it is necessary to add up the sizes that can be addressed with each type of different pointer included in the inode data structure. Per the results, by increasing the block size from `1 KB` to `8 KB`, the corresponding use of non-linear data structures achieves a much larger increase in the maximum file size (`16 GB` to `64 TB`, respectively).
 
@@ -593,7 +593,7 @@ For instance, suppose that a request to write block `25` is issued, followed by 
 
 **Prefetching** - For many workloads, there is considerable locality in the manner in which a file is accessed. In particular, given an access to one data block, it is likely that the subsequent blocks will also be accessed. File systems can take advantage of this property by fetching multiple blocks of a file upon an access to a single block.
 
-Clearly, this consumes additional disk bandwidth to move a larger amount of data from disk into main memory (in the example shown above, `3×` as much data). However, by potentially servicing more of the subsequent accesses from the cache (i.e., increasing the cache hit rate), the access latency can be reduced considerably.
+Clearly, this consumes additional disk bandwidth to move a larger amount of data from disk into main memory (in the example shown above, $3\times$ as much data). However, by potentially servicing more of the subsequent accesses from the cache (i.e., increasing the cache hit rate), the access latency can be reduced considerably.
 
 **Journaling** - Recall that I/O scheduling reduces the number of random accesses. However, in the preceding example, the data for blocks `17` and `25` is still in memory, waiting for the I/O scheduler to appropriately interleave the requests. If the system crashes in the interim, this data will be lost. How can the data be written to disk while still reducing the amount of random access required?
 
