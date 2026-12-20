@@ -9,6 +9,9 @@
 | [CS 8803-O08](/cs-8803-o08/) | Compilers - Theory and Practice | (N/A) |
 | [CSE 6220](/cse-6220) | High Performance Computing | ~~Spring 2024~~ Withdrawal |
 
+> [!IMPORTANT]
+> For a better reading experience, corresponding notes with rendering and typesetting based on the constituent markdown files in this repo are available at [https://omscs-notes.fyi](https://omscs-notes.fyi)
+
 > [!WARNING]
 > Included video links are invalid/defunct as of 2025. See [OMSCS Open Courseware](https://sites.gatech.edu/omscsopencourseware/) as the current alternative.
 
