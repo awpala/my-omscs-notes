@@ -354,9 +354,12 @@ Consider the scenario in the figure shown above, wherein a process runs for an e
 
 To quantify how well the CPU is utilized, this can be computed as follows:
 
-<center>
-<img src="./assets/P02L01-030.gif">
-</center>
+$$
+\text{useful CPU work}
+= \frac{\text{total processing time}}{\text{total time}}
+= \frac{2 \cdot T_p}{2 \cdot T_p + 2 \cdot t_{\text{sched}}}
+= \boxed{\frac{T_p}{T_p + t_{\text{sched}}}}
+$$
 
 Therefore, if *`T`*<sub>`P`</sub> `=` *`t`*<sub>`sched`</sub>, only 50% of the CPU time is spent on useful work.
 

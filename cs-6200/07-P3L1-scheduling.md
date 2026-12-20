@@ -168,19 +168,31 @@ Calculate the throughput, average completion time, and average wait time via the
 
 Reference equations:
 * throughput
-<center>
-<img src="./assets/P03L01-008.png" width="200">
-</center>
+
+  $$
+  t_{\text{throughput}} =
+  \frac{n_{\text{tasks}}}{\displaystyle\sum_{i=1}^{n_{\text{tasks}}} t_i}
+  $$
 
 * average completion time
-<center>
-<img src="./assets/P03L01-009.png" width="200">
-</center>
+
+  $$
+  \bar{t}_{e} =
+  \frac{\displaystyle\sum_{i=1}^{n_{\text{tasks}}}
+  \overbrace{\left[\sum_{j=1}^{i} t_j\right]}^{t_{i_e}}}
+  {n_{\text{tasks}}}
+  $$
 
 * average wait time
-<center>
-<img src="./assets/P03L01-010.png" width="425">
-</center>
+
+  $$
+  \bar{t}_{w}
+  = \frac{\displaystyle\sum_{i=1}^{n_{\text{tasks}}} t_{i_w}}{n_{\text{tasks}}}
+  = \frac{\displaystyle\overbrace{t_{1_w}}^{0} + \sum_{i=2}^{n_{\text{tasks}}} t_{i_w}}{n_{\text{tasks}}}
+  = \frac{\displaystyle\sum_{i=2}^{n_{\text{tasks}}}
+  \overbrace{\left[\sum_{j=1}^{i-1} t_j\right]}^{t_{i_w}}}
+  {n_{\text{tasks}}}
+  $$
 
 where *`n`*<sub>`tasks`</sub> is the number of tasks, *`t`*<sub>`e`</sub> is the total (cumulative) execution time for a task (i.e., relative to time `t = 0`), and *`t`*<sub>`w`</sub> is a wait time for a task.
   * ***N.B.*** *`i`* and *`j`* are indices denoting specific tasks, where both *`i`* and *`j`* are indexed in the ***order*** of the tasks' executions (e.g., *`i`* and *`j`* represent indices `1`, `2`, and `3` for tasks `T1`, `T3`, and `T2` (respectively) in this quiz's example). Correspondingly, index variables *`t`*<sub>*`i`*</sub> and *`t`*<sub>*`j`*</sub> denote these tasks' single-task execution times (e.g., `1s`, `1s`, and `10s` for tasks `T1`, `T3`, and `T2` (respectively) in this quiz's example).
@@ -546,9 +558,10 @@ As this example demonstrates, from the CPU's perspective (i.e., with respect to 
   * Though not computed explicitly in the example, from the perspective of the I/O device, the opposite will be true: Having a smaller timeslice will favor more frequent operation of the I/O device, inasmuch as the I/O device is otherwise idle while the system is running the CPU-bound task.
 
 Reference equation:
-<center>
-<img src="./assets/P03L01-035.png" width="200">
-</center>
+
+$$
+\left(\frac{t_{\text{CPU}}}{t_{\text{CPU}} + t_{\text{cso}}}\right) \times 100\%
+$$
 
 Tips to solve:
   1. Determine a ***consistent, recurring interval***.

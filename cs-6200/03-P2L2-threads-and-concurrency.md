@@ -1061,9 +1061,10 @@ With respect to the toy shop example, the corresponding ***steps*** are as label
   * each of the worker threads will subsequently perform steps 2-6 
 
 The **throughput** of the system is limited by the boss thread, therefore, the boss thread must be kept as ***efficient*** as possible (e.g., the boss thread must execute on every newly arriving order). The throughout is therefore characterized as follows:
-<center>
-<img src="./assets/P02L02-061.gif">
-</center>
+
+$$
+\boxed{\text{throughput} = \frac{1}{\text{boss\_time\_per\_order}}}
+$$
 
 The boss thread can assign work to the worker threads by:
   * directly signaling a *specific* worker thread among the currently available worker threads, requiring more work per order performed by the boss thread (i.e., keeping track of the available workers and waiting for the selected worker thread to accept the order [e.g., via handshake])
@@ -1184,14 +1185,18 @@ What about if there are `11` toy orders?
 
 **N.B.** The corresponding formulas are as follows:
   * boss/workers (where *`n`*<sub>`concurrent threads`</sub> *excludes* the boss thread, e.g., only counts the `5` worker threads in this example)
-  <center>
-  <img src="./assets/P02L02-067.png" width="175">
-  </center>
+
+    $$
+    t_{\text{per order}} \cdot
+    \left\lceil \frac{n_{\text{orders}}}{n_{\text{concurrent threads}}} \right\rceil
+    $$
 
   * pipeline (e.g., where *`t`*<sub>`first order`</sub> `=` `6 * 20 ms` in this example)
-  <center>
-  <img src="./assets/P02L02-068.png" width="350">
-  </center>
+
+    $$
+    \underbrace{\left(n_{\text{stages}} \cdot t_{\text{per stage}}\right)}_{t_{\text{first order}}}
+    + \left(n_{\text{orders remaining}} \cdot t_{\text{finish the last stage}}\right)
+    $$
 
 As this example demonstrates, the relative efficiency of each pattern will depend on the specific inputs (e.g., in this example, boss/workers is faster for `10` orders but slower for `11` orders). Furthermore, accounting for overhead would require more precise measurement and analysis (this example uses over-simplifying assumptions to make "back-of-the-envelope" calculations).
 
