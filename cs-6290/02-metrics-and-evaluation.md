@@ -391,11 +391,7 @@ What is the overall speedup of the system?
   * via Iron Law:
 
 $$
-\text{speedup} = {\frac{
-\begin{gathered}[(0.4 \times 1) + (0.2 \times 4) + (0.3 \times 2) + (0.1 \times 3)\,\text{cycles}/\text{ins}]\\ {}\times (50 \times 10^9\,\text{ins}) \times {\frac{1}{2 \times 10^9\,\text{cycles/s}}}\end{gathered}
-}{
-\begin{gathered}[(0.4 \times 1) + (0.2 \times 2) + (0.3 \times 2) + (0.1 \times 3)\,\text{cycles}/\text{ins}]\\ {}\times (50 \times 10^9\,\text{ins}) \times {\frac{1}{2 \times 10^9\,\text{cycles/s}}}\end{gathered}
-}} = 1.24
+\text{speedup} = {\frac{[(0.4 \times 1) + (0.2 \times 4) + (0.3 \times 2) + (0.1 \times 3)\,\text{cycles}/\text{ins}] \times (50 \times 10^9\,\text{ins}) \times {\frac{1}{2 \times 10^9\,\text{cycles/s}}}}{[(0.4 \times 1) + (0.2 \times 2) + (0.3 \times 2) + (0.1 \times 3)\,\text{cycles}/\text{ins}] \times (50 \times 10^9\,\text{ins}) \times {\frac{1}{2 \times 10^9\,\text{cycles/s}}}}} = 1.24
 $$
 
 ***N.B.*** While it may seem appropriate to apply Amdahl's Law as follows (via $\mathrm{Frac}_{\mathrm{ENH}} = 20\%$ per instruction `BRANCH`):
