@@ -484,12 +484,7 @@ The data throughput for the system is twice that of a single disk while ***readi
 Lastly, with respect to $\mathrm{MTTF}_{\mathrm{RAID1},2}$, this can be determined as follows by definition (cf. Section 21):
 
 $$
-\begin{aligned}
-\mathrm{MTTF}_{\mathrm{RAID1},2} &= \left({\frac{\mathrm{MTTF}_{1}}{2}}\right) \times \left({\frac{\mathrm{MTTF}_{1}}{\mathrm{MTTR}_{1}}}\right) \\
-&= \left({\frac{100{,}000\,\text{hours}}{2}}\right) \times \left({\frac{100{,}000\,\text{hours}}{24\,\text{hours}}}\right) \\
-&= (50{,}000\,\text{hours}) \times (4166.667) \\
-&= 208{,}333{,}333\,\text{hours}
-\end{aligned}
+\mathrm{MTTF}_{\mathrm{RAID1},2} = \left({\frac{\mathrm{MTTF}_{1}}{2}}\right) \times \left({\frac{\mathrm{MTTF}_{1}}{\mathrm{MTTR}_{1}}}\right) = \left({\frac{100{,}000\,\text{hours}}{2}}\right) \times \left({\frac{100{,}000\,\text{hours}}{24\,\text{hours}}}\right) = (50{,}000\,\text{hours}) \times (4166.667) = 208{,}333{,}333\,\text{hours}
 $$
 
   * ***N.B.*** The second factor `4166.667` is the amount of possible attempted repairs of the second disk while the first disk is still in operation, prior to both disks ultimately failing.
@@ -552,10 +547,7 @@ $$
 Conversely, in sequence 1→2B (with repair), the `MTTF` is as follows:
 
 $$
-\begin{aligned}
-\mathrm{MTTF} &= {\frac{\mathrm{MTTF}_1}{N}} \times {\frac{{\frac{\mathrm{MTTF}_1}{N-1}}}{\mathrm{MTTR}_1}} \\
-&= {\frac{\mathrm{MTTF}_{1} \times \mathrm{MTTF}_{1}}{N \times (N - 1) \times \mathrm{MTTR}_{1}}}
-\end{aligned}
+\mathrm{MTTF} = {\frac{\mathrm{MTTF}_1}{N}} \times {\frac{{\frac{\mathrm{MTTF}_1}{N-1}}}{\mathrm{MTTR}_1}} = {\frac{\mathrm{MTTF}_{1} \times \mathrm{MTTF}_{1}}{N \times (N - 1) \times \mathrm{MTTR}_{1}}}
 $$
 
  * ***N.B.*** Recall (cf. Section 21) that in general $\mathrm{MTTR}_{1} \ll \mathrm{MTTF}_{1}$, thus the corresponding factor ${\frac{\mathrm{MTTF}_{1}}{\mathrm{MTTR}_{1}}}$ gives rise to a very large overall `MTTF` (i.e., much improved reliability) for the system.
@@ -607,12 +599,7 @@ The data throughput for the system is four times that of a single disk while ***
 Lastly, with respect to $\mathrm{MTTF}_{\mathrm{RAID4},5}$, this can be determined as follows by definition (cf. Section 24):
 
 $$
-\begin{aligned}
-\mathrm{MTTF}_{\mathrm{RAID4},5} &= {\frac{\mathrm{MTTF}_{1} \times \mathrm{MTTF}_{1}}{N \times (N - 1) \times \mathrm{MTTR}_{1}}} \\
-&= {\frac{(100{,}000\,\text{hours}) \times (100{,}000\,\text{hours})}{(5) \times (4) \times (24\,\text{hours})}} \\
-&= (20{,}000\,\text{hours}) \times (416.667) \\
-&= 20{,}833{,}333\,\text{hours}
-\end{aligned}
+\mathrm{MTTF}_{\mathrm{RAID4},5} = {\frac{\mathrm{MTTF}_{1} \times \mathrm{MTTF}_{1}}{N \times (N - 1) \times \mathrm{MTTR}_{1}}} = {\frac{(100{,}000\,\text{hours}) \times (100{,}000\,\text{hours})}{(5) \times (4) \times (24\,\text{hours})}} = (20{,}000\,\text{hours}) \times (416.667) = 20{,}833{,}333\,\text{hours}
 $$
 
   * ***N.B.*** The second factor `416.667` is the amount of possible attempted repairs of the remaining four disks while the first disk is still in operation, prior to all disks ultimately failing.
@@ -699,13 +686,7 @@ The data throughput for the system is five times that of a single disk while ***
 Lastly, with respect to $\mathrm{MTTF}_{\mathrm{RAID5},5}$, this can be determined as follows by definition (cf. Section 24):
 
 $$
-\begin{aligned}
-\mathrm{MTTF}_{\mathrm{RAID5},5} &= \mathrm{MTTF}_{\mathrm{RAID4},5} \\
-&= {\frac{\mathrm{MTTF}_{1} \times \mathrm{MTTF}_{1}}{N \times (N - 1) \times \mathrm{MTTR}_{1}}} \\
-&= {\frac{(100{,}000\,\text{hours}) \times (100{,}000\,\text{hours})}{(5) \times (4) \times (24\,\text{hours})}} \\
-&= (20{,}000\,\text{hours}) \times (416.667) \\
-&= 20{,}833{,}333\,\text{hours}
-\end{aligned}
+\mathrm{MTTF}_{\mathrm{RAID5},5} = \mathrm{MTTF}_{\mathrm{RAID4},5} = {\frac{\mathrm{MTTF}_{1} \times \mathrm{MTTF}_{1}}{N \times (N - 1) \times \mathrm{MTTR}_{1}}} = {\frac{(100{,}000\,\text{hours}) \times (100{,}000\,\text{hours})}{(5) \times (4) \times (24\,\text{hours})}} = (20{,}000\,\text{hours}) \times (416.667) = 20{,}833{,}333\,\text{hours}
 $$
 
   * ***N.B.*** The second factor `416.667` is the amount of possible attempted repairs of the remaining four disks while the first disk is still in operation, prior to all disks ultimately failing.

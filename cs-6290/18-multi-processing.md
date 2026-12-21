@@ -70,29 +70,19 @@ In the second alternative, assemble the processor chip from two of these newer-g
 With respect to the first alternative, since the dynamic power is proportional to $f \times V^{2}$ (cf. Lesson 1), and furthermore the voltage is proportional to $f$ (i.e., $f \times V^{2} = f \times (f)^{2} = f^{3}$), then this implies:
 
 $$
-\begin{aligned}
-f_{\text{new}} &= \left({\frac{P_{\text{new}}}{P_{\text{old}}}}\right)^{1/3} \times f_{\text{old}} \\
-&= \left({\frac{100\,\mathrm{W}}{75\,\mathrm{W}}}\right)^{1/3} \times (2\,\mathrm{GHz}) \\
-&= (1.1) \times (2\,\mathrm{GHz}) = 2.2\,\mathrm{GHz}
-\end{aligned}
+f_{\text{new}} = \left({\frac{P_{\text{new}}}{P_{\text{old}}}}\right)^{1/3} \times f_{\text{old}} = \left({\frac{100\,\mathrm{W}}{75\,\mathrm{W}}}\right)^{1/3} \times (2\,\mathrm{GHz}) = (1.1) \times (2\,\mathrm{GHz}) = 2.2\,\mathrm{GHz}
 $$
 
 Furthermore, the speedup of the first alternative relative to the older-generation processor is determined as follows:
 
 $$
-\begin{aligned}
-&\left({\frac{2.2\,\mathrm{GHz}}{2.0\,\mathrm{GHz}}}\right) \times \left({\frac{3.5\,\mathrm{IPC}}{2.5\,\mathrm{IPC}}}\right) \times \left({\frac{1\,\text{\# new instructions}}{1\,\text{\# old instructions}}}\right) \\
-&= (1.1) \times (1.4) \times (1) = 1.54
-\end{aligned}
+\left({\frac{2.2\,\mathrm{GHz}}{2.0\,\mathrm{GHz}}}\right) \times \left({\frac{3.5\,\mathrm{IPC}}{2.5\,\mathrm{IPC}}}\right) \times \left({\frac{1\,\text{\# new instructions}}{1\,\text{\# old instructions}}}\right) = (1.1) \times (1.4) \times (1) = 1.54
 $$
 
 Conversely, with respect to the second alternative, the speedup relative to the older-generation processor is determined as follows:
 
 $$
-\begin{aligned}
-&\left({\frac{2.0\,\mathrm{GHz}}{2.0\,\mathrm{GHz}}}\right) \times \left[{\frac{2.5 + 2.5\,\mathrm{IPC}}{2.5\,\mathrm{IPC}}}\right] \times \left({\frac{1\,\text{\# new instructions}}{1\,\text{\# old instructions}}}\right) \\
-&= (1.0) \times (2.0) \times (1) = 2.0
-\end{aligned}
+\left({\frac{2.0\,\mathrm{GHz}}{2.0\,\mathrm{GHz}}}\right) \times \left[{\frac{2.5 + 2.5\,\mathrm{IPC}}{2.5\,\mathrm{IPC}}}\right] \times \left({\frac{1\,\text{\# new instructions}}{1\,\text{\# old instructions}}}\right) = (1.0) \times (2.0) \times (1) = 2.0
 $$
 
 As this demonstrates, two cores are achieving a higher speedup relatively to a single-core "additionally improved" single-core processor.

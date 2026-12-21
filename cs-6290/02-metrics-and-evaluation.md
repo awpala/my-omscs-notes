@@ -245,7 +245,8 @@ Therefore, via the geometric mean:
 $$
 \begin{aligned}
 {\frac{\text{geometric mean of }Y}{\text{geometric mean of }X}} &= {\frac{(9 \times 10 \times 5)^{1/3}}{(18 \times 7 \times 11)^{1/3}}} \\
-&= {\frac{11.15}{7.66}} = 1.456 \\
+&= {\frac{11.15}{7.66}} \\
+&= 1.456 \\
 \text{geometric mean of speedups} &= \left({\frac{9}{18}}\times{\frac{10}{7}}\times{\frac{5}{11}}\right)^{1/3} \\
 &= 1.456
 \end{aligned}
@@ -278,11 +279,7 @@ What is the ***overall*** speedup going from the old laptop to the new laptop?
 A large part of this course will focus on the processor itself. Therefore, the **processor (CPU) time** can be expressed as follows (called the **Iron Law of Performance**):
 
 $$
-\begin{aligned}
-\text{CPU Time} &= \text{\# instructions in the program} \\
-&\quad {}\times \text{cycles per instruction} \\
-&\quad {}\times \text{clock cycle time}
-\end{aligned}
+\text{CPU Time} = \text{\# instructions in the program} \times \text{cycles per instruction} \times \text{clock cycle time}
 $$
 
 ***N.B.*** Per dimensional analysis:
@@ -348,14 +345,7 @@ Consider the following system:
   * The processor clock cycle speed/frequency is `4 GHz`
 
 What is the total execution time of the program on this processor?
-  * $$
-    \begin{aligned}
-    &\bigl[(10 \times 10^9\,\text{ins} \times 4\,\text{cycles/ins}) + (15 \times 10^9\,\text{ins} \times 2\,\text{cycles/ins}) \\
-    &\quad {}+ (5 \times 10^9\,\text{ins} \times 3\,\text{cycles/ins}) + (20 \times 10^9\,\text{ins} \times 1\,\text{cycle/ins})\bigr] \\
-    &\quad {}\times {\frac{1}{4 \times 10^9\,\text{cycles/s}}} \\
-    &= {\frac{105}{4}}\,\mathrm{s} = 26.25\,\mathrm{s}
-    \end{aligned}
-    $$
+  * $\bigl[(10 \times 10^9\,\text{ins} \times 4\,\text{cycles/ins}) + (15 \times 10^9\,\text{ins} \times 2\,\text{cycles/ins}) + (5 \times 10^9\,\text{ins} \times 3\,\text{cycles/ins}) + (20 \times 10^9\,\text{ins} \times 1\,\text{cycle/ins})\bigr] \times {\frac{1}{4 \times 10^9\,\text{cycles/s}}} = {\frac{105}{4}}\,\mathrm{s} = 26.25\,\mathrm{s}$
 
 ## 19. Amdahl's Law
 

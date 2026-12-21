@@ -79,13 +79,7 @@ Therefore, when the head assembly reaches a particular cylinder, the correspondi
 Given this, the **disk capacity** can therefore be defined as:
 
 $$
-\begin{aligned}
-\text{disk capacity} &= (\text{\# platters}) \\
-&\quad {}\times (2\,\text{surfaces per platter}) \\
-&\quad {}\times (\text{\# tracks per surface}) \\
-&\quad {}\times (\text{\# sectors per track}) \\
-&\quad {}\times (\text{\# bytes per sector})
-\end{aligned}
+\text{disk capacity} = (\text{\# platters}) \times (2\,\text{surfaces per platter}) \times (\text{\# tracks per surface}) \times (\text{\# sectors per track}) \times (\text{\# bytes per sector})
 $$
 
   * ***N.B.*** `# tracks per surface` is equivalent to the `# cylinders`

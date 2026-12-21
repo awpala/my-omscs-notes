@@ -490,11 +490,7 @@ Correspondingly, this will require two distinct entries in the outer page table,
 With respect to sizing of the inner page tables, this gives:
 
 $$
-\begin{aligned}
-&(2\,\text{inner page tables}) \times (2^{10}\,\text{entries}) \\
-&\quad {}\times (8\,\text{bytes per page table entry}) \\
-&= 16\,\mathrm{KB}
-\end{aligned}
+(2\,\text{inner page tables}) \times (2^{10}\,\text{entries}) \times (8\,\text{bytes per page table entry}) = 16\,\mathrm{KB}
 $$
 
 Combining this with the outer page table size (`8 KB`), this gives a cumulative size of $16\,\mathrm{KB} + 8\,\mathrm{KB} = 24\,\mathrm{KB}$ for the two-level page table (cf. `8 MB` for the equivalent flat page table). Given this substantial reduction in size (i.e., relative to the equivalent flat page table), multi-level page tables are almost exclusively used in modern processors, especially when dealing with a `64 bit` virtual address space (for which an equivalent flat page table is much larger than what can actually fit in physical memory).
@@ -563,12 +559,7 @@ Generalizing in this manner, the page table sizes (from *outermost* to *innermos
 Accordingly, the cumulative size of this four-level page table configuration is:
 
 $$
-\begin{aligned}
-&[1 + 1 + 1 + 16\,\text{page tables}] \\
-&\quad {}\times [(2^{12}\,\text{page table entries}) \times (2^{3}\,\text{bytes per page table entry})] \\
-&= [19\,\text{page tables}] \times [2^{15}\,\text{bytes per page table}] \\
-&= 608\,\mathrm{KB}
-\end{aligned}
+[1 + 1 + 1 + 16\,\text{page tables}] \times [(2^{12}\,\text{page table entries}) \times (2^{3}\,\text{bytes per page table entry})] = [19\,\text{page tables}] \times [2^{15}\,\text{bytes per page table}] = 608\,\mathrm{KB}
 $$
 
 ***N.B.*** This is substantially less than the corresponding flat page table (cf. $2^{51}\,\text{bytes}$). Correspondingly, this is why practically all modern processors use multi-level page tables accordingly (typically, at least `3` levels of paging).

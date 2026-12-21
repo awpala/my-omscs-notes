@@ -312,11 +312,7 @@ For a block size of `16 bytes`, this implies an offset of `4 bits` (i.e., $\log_
 Therefore, the maximum possible size of the cache is determined as follows (note that there are $4 = 2^{2}$ cache blocks in a 4-way set-associative cache):
 
 $$
-\begin{aligned}
-&(2^{9}\,\text{cache sets}) \times (2^{4}\,\text{bytes per cache block}) \\
-&\quad {}\times (2^{2}\,\text{cache blocks per cache set}) \\
-&= 2^{15}\,\text{bytes} = 32\,\mathrm{KB}
-\end{aligned}
+(2^{9}\,\text{cache sets}) \times (2^{4}\,\text{bytes per cache block}) \times (2^{2}\,\text{cache blocks per cache set}) = 2^{15}\,\text{bytes} = 32\,\mathrm{KB}
 $$
 
 ***N.B.*** The factor $(2^{9}\,\text{cache sets}) \times (2^{4}\,\text{bytes per cache block})$ here must be equal to the page size (i.e., $2^{13}$ via corresponding least-significant `13 bits` of the virtual address's page offset); therefore, effectively, the maximum size of the cache is the page size itself multiplied by the cache associativity. Correspondingly, all else equal, the only way to avoid aliasing in a cache while increasing its size is to increase its set-associativity.

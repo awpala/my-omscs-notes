@@ -588,11 +588,7 @@ This is a considerable reduction in the number of instructions required to perfo
 Recall the iron law (cf. Lesson 2) as follows:
 
 $$
-\begin{aligned}
-\text{CPU Execution Time} &= \text{\# instructions in the program} \\
-&\quad {}\times \text{cycles per instruction} \\
-&\quad {}\times \text{clock cycle time}
-\end{aligned}
+\text{CPU Execution Time} = \text{\# instructions in the program} \times \text{cycles per instruction} \times \text{clock cycle time}
 $$
 
 Applying this formalism to the present example, the `clock cycle time` remains unchanged for a given processor, and the CPI (`cycles per instruction`) may or may not have changed. However, the most direct impact here from loop unrolling is with respect to the `# instructions in the program`, i.e., its ***reduction*** yields a corresponding overall reduction in the `CPU Execution Time`.
@@ -798,11 +794,7 @@ Effectively, when compounded in this manner, loop unrolling provides more prospe
 Recalling the iron law (cf. Lesson 2):
 
 $$
-\begin{aligned}
-\text{CPU Execution Time} &= \text{\# instructions in the program} \\
-&\quad {}\times \text{cycles per instruction} \\
-&\quad {}\times \text{clock cycle time}
-\end{aligned}
+\text{CPU Execution Time} = \text{\# instructions in the program} \times \text{cycles per instruction} \times \text{clock cycle time}
 $$
 
 The **net effect** is therefore a ***decrease*** in `CPU Execution` by reducing ***both*** `# instructions in the program` (via loop unrolling) ***and*** `cycles per instruction` (via compiler-facilitated instruction scheduling).
