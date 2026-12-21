@@ -50,9 +50,9 @@ Consider a ***large if-then-else***. Here, we have a decision which yields two p
 
 Now, consider a ***small if-then-else*** (as in the figure shown above). With 5 instructions apiece in the then and else paths...
   * Here, predication involves 10 instructions, followed by subsequent instructions done by the program either way (i.e., irrespectively of prediction vs. predication).
-    * With 100% waste, we end up with `1.00 * 5 = 5` instructions wasted with predication.
+    * With 100% waste, we end up with $1.00 \times 5 = 5$ instructions wasted with predication.
   * With prediction, there is no penalty with correct predictions, however, mispredictions yield a waste of 50 instructions, which is substantially ***worse*** than predication.
-    * With a 10% misprediction rate, we end up with `0.10 * 50 = 5` instructions wasted with prediction. Therefore, with an accuracy of 90% or better, we are better off predicting; otherwise, with a worse accuracy than this, predication is better.
+    * With a 10% misprediction rate, we end up with $0.10 \times 50 = 5$ instructions wasted with prediction. Therefore, with an accuracy of 90% or better, we are better off predicting; otherwise, with a worse accuracy than this, predication is better.
 
 Therefore, in general, the smaller the if-then-else, the stronger the bias towards predication and away from prediction (barring high prediction accuracy).
 
@@ -197,7 +197,7 @@ In the previous section (quiz), it was already demonstrated that such branch cod
 
 Suppose now that the instruction `B End` is perfectly predicted, and is therefore the only one of practical concern. Furthermore, assume that the branch is predicted with `80%` accuracy, with a `40%` penalty for misprediction. In this case:
   * The if converted version incurs a penalty of `4` instructions
-  * For the non-converted version, assuming unbiased, difficult-to-predict branching, misprediction yields a penalty of `(0.5*3 + 0.5*2) + (1 - 0.8)*0.4 = 10.5` instructions on average
+  * For the non-converted version, assuming unbiased, difficult-to-predict branching, misprediction yields a penalty of $(0.5 \times 3 + 0.5 \times 2) + (1 - 0.8) \times 0.4 = 10.5$ instructions on average
 
 Therefore, in this instance, the if converted version is more optimal with respect to penalty-minimization.
 
@@ -212,15 +212,18 @@ Consider the code shown above. The branch designated by the first instruction (`
 
 ***Explanation***:
 
-Given a `50%` taken rate, *perfect* prediction implies an execution of `3*0.5 + 2*0.5 = 2.5` instructions between the two branches (in contrast, the if-converted version executes `4` instructions).
+Given a `50%` taken rate, *perfect* prediction implies an execution of $3 \times 0.5 + 2 \times 0.5 = 2.5$ instructions between the two branches (in contrast, the if-converted version executes `4` instructions).
 
 Therefore, the critical level for prediction accuracy can be determined as follows:
-```
-2.5 + x*30 = 4
-x = (4 - 2.5)/30 = 0.05
-```
 
-which implies a critical threshold of `1 - 0.5 = 0.95` (`95%`) prediction accuracy.
+$$
+\begin{aligned}
+2.5 + x \times 30 &= 4 \\
+x &= \frac{4 - 2.5}{30} = 0.05
+\end{aligned}
+$$
+
+which implies a critical threshold of $1 - 0.5 = 0.95$ (`95%`) prediction accuracy.
 
 ## 8. `MOVc` Summary
 
@@ -282,7 +285,7 @@ With this conversion scheme:
   * There are ***no*** additional registers required (cf. `R4` and `R5` from previous conditional-move-based if conversion).
   * Furthermore, while it is still necessary to perform the work of both parts/branches, there is no additional overhead to perform subsequent move instructions for moving the results into the corresponding registers (cf. `MOVN`/`MOVZ` from previous conditional-move-based if conversion); rather, this is handled directly via the predicates.
 
-Collectively, this provides a post-conversion instructions overhead (i.e., `3` instructions via full predication) at closer parity to original/unconverted (i.e., `3*0.5 + 2*0.5 = 2.5` instructions); the net overhead occurs simply by virtue of still requiring to do the work of *both* paths via full predication, rather than just *one* (but otherwise no additional instructions required to select the results, as in conditional-move-based if conversion).
+Collectively, this provides a post-conversion instructions overhead (i.e., `3` instructions via full predication) at closer parity to original/unconverted (i.e., $3 \times 0.5 + 2 \times 0.5 = 2.5$ instructions); the net overhead occurs simply by virtue of still requiring to do the work of *both* paths via full predication, rather than just *one* (but otherwise no additional instructions required to select the results, as in conditional-move-based if conversion).
 
 ## 11. Full Predication Quiz and Answers
 
@@ -312,7 +315,7 @@ which yields the following if conversion via full predication:
 (***N.B.*** Recall that here `P1` is set if `R2 == 0`, otherwise `P2` is set if `R2 != 0`)
 
 Furthermore, assume the following:
-  * This code achieves `CPI = 0.5` without mispredictions
+  * This code achieves $\mathrm{CPI} = 0.5$ without mispredictions
   * The misprediction penalty is `10` cycles
 
 Given this information, what are the corresponding predicates (denoted `(P?)` above) in the post-full-predication-if-converted code? Additionally, at what threshold should if-conversion be performed, below which `BEQZ` prediction is incorrect (i.e., `<_%` accuracy)?
@@ -328,10 +331,10 @@ Given this information, what are the corresponding predicates (denoted `(P?)` ab
 By inspection, since `R2` set to `0` corresponds to the branch `Else`, this corresponds to `P1`; correspondingly, the other ("then") branch corresponds to `P2`.
 
 Regarding the critical threshold for accuracy:
-  * Post-conversion, there are `3` instructions, requiring `0.5*3 + 0.5*3 = 1.5` cycles (assuming other things are performed in the rest of the cycle)
-  * Pre-conversion, there are `3` instructions in the then path and `2` instructions in the `Else` path, therefore (assuming no bias) this requires `2.5` cycles on average, and additionally factoring in the CPI this yields `2.5 * 0.5 = 1.25` cycles.
+  * Post-conversion, there are `3` instructions, requiring $0.5 \times 3 + 0.5 \times 3 = 1.5$ cycles (assuming other things are performed in the rest of the cycle)
+  * Pre-conversion, there are `3` instructions in the then path and `2` instructions in the `Else` path, therefore (assuming no bias) this requires `2.5` cycles on average, and additionally factoring in the CPI this yields $2.5 \times 0.5 = 1.25$ cycles.
 
-Critically, these two schemes perform equally when the cost of mispredictions is `1.5 - 1.25 = 0.25` cycles per branch (i.e., this net loss can be incurred on average in the critical case). Since the misprediction penalty is `10` cycles, this implies a critical misprediction rate of `(0.25 cycles/branch)/(10 cycles) = 1/40` (i.e., 1 in 40 branches mispredicted, or `2.5%`). Therefore, the critical threshold is `1 - 0.025 = 0.975` (`97.5%`), i.e., the correct prediction rate must be at least 97.5% to avoid performing the if conversion via full predication.
+Critically, these two schemes perform equally when the cost of mispredictions is $1.5 - 1.25 = 0.25$ cycles per branch (i.e., this net loss can be incurred on average in the critical case). Since the misprediction penalty is `10` cycles, this implies a critical misprediction rate of $\frac{0.25\,\text{cycles}/\text{branch}}{10\,\text{cycles}} = \frac{1}{40}$ (i.e., 1 in 40 branches mispredicted, or `2.5%`). Therefore, the critical threshold is $1 - 0.025 = 0.975$ (`97.5%`), i.e., the correct prediction rate must be at least 97.5% to avoid performing the if conversion via full predication.
 
 ## 12. Lesson Outro
 

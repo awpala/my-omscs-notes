@@ -18,13 +18,13 @@ This lesson will examine more-advanced topics in caching (e.g., multi-level cach
 
 There are many methods for improving cache performance, however, in general they can be grouped into three **categories**, all three having to do with the aforementioned (cf. Lesson 12) **average memory access time (AMAT)**, defined as:
 
-```
-AMAT = Hit Time + Miss Rate × Miss Penalty
-```
+$$
+\mathrm{AMAT} = \text{Hit Time} + \text{Miss Rate} \times \text{Miss Penalty}
+$$
 
 where:
   * `Hit Time` accounts for a cache hit
-  * `Miss Rate × Miss Penalty` accounts for a cache miss
+  * $\text{Miss Rate} \times \text{Miss Penalty}$ accounts for a cache miss
     * `Miss Penalty` is the cost per cache miss
     * `Miss Rate` is the frequency of cache misses
 
@@ -66,15 +66,15 @@ Additionally, there are more complex methods for reducing the `Hit Time`:
 One way to speed up the `Hit Time` is to overlap one cache hit with another. This can be achieved, for example, by **pipelining** the cache.
 
 If the cache requires multiple cycles to be accessed, then the following ***situations*** can arise:
-  * The cache access occurs in cycle `N`, and it is a cache hit
-  * A subsequent cache access occurs in cycle `N + 1`, and it is also a cache hit
+  * The cache access occurs in cycle $N$, and it is a cache hit
+  * A subsequent cache access occurs in cycle $N + 1$, and it is also a cache hit
     * In a ***non-pipelined*** cache, this subsequent access must ***wait*** until the previous cache access finishes using the cache, which itself requires several cycles to complete.
 
 In the scenario described (i.e., a non-pipelined cache), the `Hit Time` is consequently defined as follows:
 
-```
-Hit Time = Actual Hit + Wait Time
-```
+$$
+\text{Hit Time} = \text{Actual Hit} + \text{Wait Time}
+$$
 
 where the `Wait Time` is the overhead incurred due to the inability to access the cache until the previous cache access is completed.
 
@@ -155,7 +155,7 @@ The overall hit latency of the cache can be improved using a **virtually accesse
   * Otherwise, on a **cache miss**, the virtual address is used in tandem with the translation look-aside buffer (TLB) to determine the physical address, in order to bring that corresponding data into the cache
 
 Therefore, the ***advantages*** of using a virtually accessed cache over a corresponding physically accessed cache (cf. Lesson 12) are as follows:
-  * `Hit Time = Cache Hit Time`, i.e., the `Hit Time` is comprised solely of the `Cache Hit Time`, with no additional translation look-aside buffer (TLB) latency added
+  * $\text{Hit Time} = \text{Cache Hit Time}$, i.e., the `Hit Time` is comprised solely of the `Cache Hit Time`, with no additional translation look-aside buffer (TLB) latency added
   * There is correspondingly no translation look-aside buffer (TLB) access required on cache hits, thereby reducing energy usage accordingly
 
 With these advantages, why even bother with physically accessed caches at all, then? This is due to the following inherent ***problems*** with (exclusively) virtually accessed caches:
@@ -192,7 +192,7 @@ Correspondingly, the nomenclature "virtually indexed, physically tagged" is now 
 Downstream from these steps, the steps proceed as usual (i.e., a cache hit vs. cache miss is determined, etc.).
 
 So, then, what are the corresponding ***advantages*** of a virtually indexed, physically tagged (VIPT) cache?
-  * Since the respective upstream cache array and translation look-aside buffer (TLB) accesses generally proceed ***in parallel*** in this manner, if the translation look-aside buffer (TLB) access is sufficiently fast (which is typically the case, given its small size), then correspondingly `Hit Time = Cache Hit Time` (i.e., the latency component contributed by the translation look-aside buffer [TLB] to the `Hit Time` is negligible relative to the more prominent/bottlenecking cache hit time).
+  * Since the respective upstream cache array and translation look-aside buffer (TLB) accesses generally proceed ***in parallel*** in this manner, if the translation look-aside buffer (TLB) access is sufficiently fast (which is typically the case, given its small size), then correspondingly $\text{Hit Time} = \text{Cache Hit Time}$ (i.e., the latency component contributed by the translation look-aside buffer [TLB] to the `Hit Time` is negligible relative to the more prominent/bottlenecking cache hit time).
     * This is reminiscent of the **virtually indexed, virtually tagged (VIVT) cache**.
   * Additionally, in a virtually indexed, physically tagged (VIPT) cache, it is ***not*** necessary to flush on context switch, because if the process is switched (i.e., with virtual addressed correspondingly mapping to ***different*** physical addresses), then the cache content is effectively being checked against the actual ***physical*** addresses. Therefore, even if another process maps to the ***same*** cache set (i.e., via virtual address), it will still otherwise map to another set of corresponding physical addresses by virtue of the different/distinct tags.
     * This is reminiscent of the **physically indexed, physically tagged (PIPT) cache**.
@@ -237,7 +237,7 @@ A: 0x1234|500|0
 B: 0xABCD|E00|0
 ```
 
-***N.B.*** `64 KB / 16 bytes = 4 KB` entries in the cache, requiring `log_2(4 KB) = log_2(2^12) = 12 bits` index bits to identify the index uniquely. Also note that with respect to the offset bits, `0x0` (hex) is equivalent to `0000` (binary).
+***N.B.*** $\frac{64\,\mathrm{KB}}{16\,\text{bytes}} = 4\,\mathrm{KB}$ entries in the cache, requiring $\log_2(4\,\mathrm{KB}) = \log_2(2^{12}) = 12\,\text{bits}$ index bits to identify the index uniquely. Also note that with respect to the offset bits, `0x0` (hex) is equivalent to `0000` (binary).
 
 <center>
 <img src="./assets/14-016.png" width="350">
@@ -286,7 +286,7 @@ Conversely, in a **virtually indexed, physically tagged (VIPT) cache**, the phys
 To recap, in a virtually indexed, physically tagged (VIPT) cache, there is ***no aliasing*** if all of the index bits derive from the virtual address's page offset (i.e., these are effectively the same index bits that would otherwise derive from the least-significant bits of the physical address in a corresponding physically indexed cache).
   * This is a very desirable property, with the ***caveat*** that is requires the cache to be sufficiently small to allow this uniqueness property to exist in the first place (i.e., unique addressability via the virtual address's page-offset index bits).
 
-For example, given a cache characterized by a `4 KB` page size, this yields a page offset of `12 bits` (`log_2(4 * 2^10) = log_2(2^12) = 12`). Furthermore, given a `32 bytes` block size for this cache, this correspondingly yields a block offset of `5 bits` (`log_2(32) = log_2(2^5) = 5`). Given these constraints, this yields a `7 bits` index region (i.e., `12 - 5`), thereby limiting the size of the corresponding cache sets to `128` (i.e., `2^7`).
+For example, given a cache characterized by a `4 KB` page size, this yields a page offset of `12 bits` ($\log_2(4 \times 2^{10}) = \log_2(2^{12}) = 12$). Furthermore, given a `32 bytes` block size for this cache, this correspondingly yields a block offset of `5 bits` ($\log_2(32) = \log_2(2^{5}) = 5$). Given these constraints, this yields a `7 bits` index region (i.e., $12 - 5$), thereby limiting the size of the corresponding cache sets to `128` (i.e., $2^{7}$).
   * If the number of cache sets were to exceed `128`, then the index bits would necessarily "spill over" into the least-significant-bits region of the page number, which correspondingly would impact the unique mapping to the frame number itself (thereby re-introducing potential aliasing, which was intended to be eliminated in the first place).
 
 ## 10. Virtually Indexed, Physically Tagged (VIPT) Aliasing Avoidance Quiz and Answers
@@ -305,17 +305,21 @@ To avoid aliasing, what is the maximum possible size of the cache?
 
 ***Explanation***:
 
-Recall (cf. Section 9) that in order to prevent aliasing, the index bits must derive solely from the page offset. Given a page size of `8 KB = 8 * 2^10 bytes = 2 ^ 13 bytes`, this implies a page offset of `13 bits`. In the decomposition of the virtual address with respect to cache access, this implies that the index and offset bits must fit within these constituent `13 bits`. 
+Recall (cf. Section 9) that in order to prevent aliasing, the index bits must derive solely from the page offset. Given a page size of $8\,\mathrm{KB} = 8 \times 2^{10}\,\text{bytes} = 2^{13}\,\text{bytes}$, this implies a page offset of `13 bits`. In the decomposition of the virtual address with respect to cache access, this implies that the index and offset bits must fit within these constituent `13 bits`.
 
-For a block size of `16 bytes`, this implies an offset of `4 bits` (i.e., `log_2(16) = log_2(2^4) = 4`), and correspondingly the index bits are comprised of the remaining `13 - 4 = 9 bits`.
+For a block size of `16 bytes`, this implies an offset of `4 bits` (i.e., $\log_2(16) = \log_2(2^{4}) = 4$), and correspondingly the index bits are comprised of the remaining $13 - 4 = 9\,\text{bits}$.
 
-Therefore, the maximum possible size of the cache is determined as follows (note that there are `4 = 2^2` cache blocks in a 4-way set-associative cache):
+Therefore, the maximum possible size of the cache is determined as follows (note that there are $4 = 2^{2}$ cache blocks in a 4-way set-associative cache):
 
-```
-(2^9 cache sets) × (2^4 bytes per cache block) × (2^2 cache blocks per cache set) = 2^15 bytes = 32 KB
-```
+$$
+\begin{aligned}
+&(2^{9}\,\text{cache sets}) \times (2^{4}\,\text{bytes per cache block}) \\
+&\quad {}\times (2^{2}\,\text{cache blocks per cache set}) \\
+&= 2^{15}\,\text{bytes} = 32\,\mathrm{KB}
+\end{aligned}
+$$
 
-***N.B.*** The factor `(2^9 cache sets) × (2^4 bytes per cache block)` here must be equal to the page size (i.e., `2^13` via corresponding least-significant `13 bits` of the virtual address's page offset); therefore, effectively, the maximum size of the cache is the page size itself multiplied by the cache associativity. Correspondingly, all else equal, the only way to avoid aliasing in a cache while increasing its size is to increase its set-associativity.
+***N.B.*** The factor $(2^{9}\,\text{cache sets}) \times (2^{4}\,\text{bytes per cache block})$ here must be equal to the page size (i.e., $2^{13}$ via corresponding least-significant `13 bits` of the virtual address's page offset); therefore, effectively, the maximum size of the cache is the page size itself multiplied by the cache associativity. Correspondingly, all else equal, the only way to avoid aliasing in a cache while increasing its size is to increase its set-associativity.
 
 ## 11. Real Virtually Indexed, Physically Tagged (VIPT) Caches
 
@@ -327,9 +331,9 @@ Now, consider the sizes of some *actual* virtually indexed, physically tagged (V
 
 Recall (cf. Section 10 quiz) that the cache size is effectively limited as follows:
 
-```
-cache size ≤ associativity × page size
-```
+$$
+\text{cache size} \le \text{associativity} \times \text{page size}
+$$
 
 Correspondingly, observe the following characteristics of actual Intel processors series and their respective caches (ordered from oldest to most recent processors series from top to bottom, respectively):
 
@@ -404,8 +408,8 @@ Correspondingly, the `Hit Rate`, `Hit Latency`, etc. can be examined in the cont
 | `Hit Rate` | `90%` | `70%` (lower than set-associative) | `90%`** |
 | `Hit Latency` | `2 cycles`| `1 cycle` (faster than set-associative) | `1 cycle` (direct-mapped for correctly guessed) or `2 cycles` (set-associative for incorrectly guessed)  |
 | `Miss Penalty` | `20 cycles` | `20 cycles` (same as set-associative) | `20 cycles` |
-| `AMAT` (average memory access time) | `4` (`= 2 + (1 - 0.90) × 20`) | `7` (`= 2 + (1 - 0.70) × 20`) | `3.3` (`= [(0.70 × 1) + (0.30 × 2)] + (1 - 0.90) × 20]`) |
-  * ****N.B.*** With respect to the `4 KB` direct-mapped cache, this is the equivalent of a way-prediction-like cache (i.e., accessing one of the cache lines, which is effectively a `32 KB / 8 = 4 KB` subset for a corresponding 8-way set-associative cache). Furthermore, with correspondingly added way prediction, there is an attempt to guess *which* particular cache line will contain the block in question.
+| `AMAT` (average memory access time) | `4` ($= 2 + (1 - 0.90) \times 20$) | `7` ($= 2 + (1 - 0.70) \times 20$) | `3.3` ($= [(0.70 \times 1) + (0.30 \times 2)] + (1 - 0.90) \times 20$) |
+  * ****N.B.*** With respect to the `4 KB` direct-mapped cache, this is the equivalent of a way-prediction-like cache (i.e., accessing one of the cache lines, which is effectively a $\frac{32\,\mathrm{KB}}{8} = 4\,\mathrm{KB}$ subset for a corresponding 8-way set-associative cache). Furthermore, with correspondingly added way prediction, there is an attempt to guess *which* particular cache line will contain the block in question.
   * *****N.B.*** With respect to the `Hit Rate` of the `32 KB`, 8-way set-associative with way prediction cache, `70%` of the time the data will be found in the (effectively) direct-mapped cache (i.e., `4 KB` subset) with corresponding `1 cycle` of `Hit Latency`; however, in the remaining `30%` of the time, the rest of the cache will be checked in a set-associative manner, thereby giving an overall (i.e., effective) `Hit Rate` of `90%` (i.e., any incorrect guesses will ultimately be resolved via the full `32 KB` set-associative cache).
 
 Comparing the `32 KB`, 8-way set-associative cache ***without*** way prediction to the `4 KB` direct-mapped cache, overall the `AMAT` is better with respect to the former (i.e., set-associative), however, there is an additional-cycle penalty (i.e., higher `Hit Latency`) in order to achieve the correspondingly lower `Miss Penalty`.
@@ -459,7 +463,7 @@ To further illustrate a cache hit occurring in a least recently used (LRU) repla
 <img src="./assets/14-030.png" width="250">
 </center>
 
-If the processor accesses the block initialized to `0` and there is a cache hit (as in the figure shown above), then the counters will update accordingly. Correspondingly, all of these counter updates occur even when such a cache hit occurs, thereby incurring overhead accordingly (whereby a cache hit generally incurs a cost of updating up to `n` counters per cache hit, where `n` is the level of associativity in the cache, e.g., `4` in this particular case).
+If the processor accesses the block initialized to `0` and there is a cache hit (as in the figure shown above), then the counters will update accordingly. Correspondingly, all of these counter updates occur even when such a cache hit occurs, thereby incurring overhead accordingly (whereby a cache hit generally incurs a cost of updating up to $n$ counters per cache hit, where $n$ is the level of associativity in the cache, e.g., `4` in this particular case).
 
 <center>
 <img src="./assets/14-031.png" width="400">
@@ -489,8 +493,8 @@ The not most recently used (NMRU) replacement policy attempts to *approximate* t
   * Track which particular block in the cache set is the most recently used block at any given time
   * Subsequently, when a replacement is necessary, select a block for ejection which is another block (i.e., one which is ***not*** the most recently used block), e.g., via random selection or other policy
 
-In order to track the not most recently used block in this manner, given an ***n*-way set-associative cache**, a corresponding not most recently used (NMRU) replacement policy tracks the most recently used block for each cache set via a ***single*** most recently used **pointer** per cache set (e.g., in a 2-way set-associative cache, only one bit is necessary to uniquely identify which of the two sets is the most recently accessed; in a 4-way set-associative cache, a two-bit pointer is necessary to uniquely identify which of the four sets is the most recently accessed; and so on).
-  * cf. In an *n*-way set-associative cache using a "naive" least recently used (LRU) replacement policy, the full ***n***-sized counters per cache set are required to track ***all*** of the cache sets at any given time (cf. Section 16) (e.g., a 4-way set-associative cache requires *four* two-bit counters). Therefore, a not most recently used (NMRU) replacement policy correspondingly reduces the overhead to `log_2(n)` such counters, relative to `n` counters in an equivalent least recently used (LRU) replacement policy.
+In order to track the not most recently used block in this manner, given an **$n$-way set-associative cache**, a corresponding not most recently used (NMRU) replacement policy tracks the most recently used block for each cache set via a ***single*** most recently used **pointer** per cache set (e.g., in a 2-way set-associative cache, only one bit is necessary to uniquely identify which of the two sets is the most recently accessed; in a 4-way set-associative cache, a two-bit pointer is necessary to uniquely identify which of the four sets is the most recently accessed; and so on).
+  * cf. In an $n$-way set-associative cache using a "naive" least recently used (LRU) replacement policy, the full **$n$**-sized counters per cache set are required to track ***all*** of the cache sets at any given time (cf. Section 16) (e.g., a 4-way set-associative cache requires *four* two-bit counters). Therefore, a not most recently used (NMRU) replacement policy correspondingly reduces the overhead to $\log_2(n)$ such counters, relative to $n$ counters in an equivalent least recently used (LRU) replacement policy.
 
 It turns out that the not most recently used (NMRU) replacement policy works reasonably well.
   * The not most recently used (NMRU) replacement policy has a `Hit Rate` that is slightly lower than an equivalent least recently used (LRU) replacement policy, however, this small concession otherwise provides a reduction in the `Hit Time` (i.e., reduction from `2` cycles to `1` cycle).
@@ -515,7 +519,7 @@ The **pseudo least recently used (PLRU)** replacement policy is one such replace
 <img src="./assets/14-035.png" width="100">
 </center>
 
-Consider an 8-way set-associative cache (as in the figure shown above), which has one bit per line (cf. `log_2(8) = log_2(2^3) = 3 bits` required for a comparable least recently used [LRU] replacement policy), with each bit initialized to `0`.
+Consider an 8-way set-associative cache (as in the figure shown above), which has one bit per line (cf. $\log_2(8) = \log_2(2^{3}) = 3\,\text{bits}$ required for a comparable least recently used [LRU] replacement policy), with each bit initialized to `0`.
 
 <center>
 <img src="./assets/14-036.png" width="100">
@@ -925,13 +929,13 @@ And similarly, with respect to the ***inner*** loop, should a prefetch instructi
 
 ***Explanation***:
 
-Examining the ***inner*** loop first, note that each iteration requires `10` cycles if there are ***no*** cache misses, and furthermore there is a `200` cycles `Miss Penalty` in the event of a cache miss. Therefore, in order to prefetch optimally, the corresponding "upstream offset" should be `200 cycles per penalty / 10 cycles per iteration = 20 cycles`. At this critical point, the prefetch will arrive "just in time" for `b` to receive its value (i.e., immediately prior to its use).
+Examining the ***inner*** loop first, note that each iteration requires `10` cycles if there are ***no*** cache misses, and furthermore there is a `200` cycles `Miss Penalty` in the event of a cache miss. Therefore, in order to prefetch optimally, the corresponding "upstream offset" should be $\frac{200\,\text{cycles per penalty}}{10\,\text{cycles per iteration}} = 20\,\text{cycles}$. At this critical point, the prefetch will arrive "just in time" for `b` to receive its value (i.e., immediately prior to its use).
 
 To determine prefetching with respect to the ***outer*** loop (if applicable at all), it should first be noted that prefetching should ***not*** be done if by the time access of `a` is reached, it is already ejected from the cache (i.e., due to prefetching of `b`). Therefore, the pertinent question is: How much data is brought in per outer-loop iteration?
-  * The answer to this is `1000` eight-byte elements of `b` and `1` eight-byte element of `a` per outer-loop iteration. Correspondingly, if prefetching with a distance of `1`, then this yields a prefetch which concludes after `200` cycles (cf. `10 cycles per instruction × 1000 instructions = 10000` cycles performed with respect to cache-hit `b` accesses), which is "in time" for the next iteration of the outer loop.
-  * Furthermore, in assessing whether this element (i.e., `a[i + 1]`) would be ejected prior to its use, this would ***not*** be the case, because there is `8 bytes per element × 1000 elements = 8000 bytes` worth of data per inner-loop iteration (cf. cache size of `16 KB = 16000 bytes`), and therefore, on subsequent iteration of the outer loop, the prefetched data will still be present in the cache for its subsequent use.
+  * The answer to this is `1000` eight-byte elements of `b` and `1` eight-byte element of `a` per outer-loop iteration. Correspondingly, if prefetching with a distance of `1`, then this yields a prefetch which concludes after `200` cycles (cf. $10\,\text{cycles per instruction} \times 1000\,\text{instructions} = 10000$ cycles performed with respect to cache-hit `b` accesses), which is "in time" for the next iteration of the outer loop.
+  * Furthermore, in assessing whether this element (i.e., `a[i + 1]`) would be ejected prior to its use, this would ***not*** be the case, because there is $8\,\text{bytes per element} \times 1000\,\text{elements} = 8000\,\text{bytes}$ worth of data per inner-loop iteration (cf. cache size of $16\,\mathrm{KB} = 16000\,\text{bytes}$), and therefore, on subsequent iteration of the outer loop, the prefetched data will still be present in the cache for its subsequent use.
 
-***N.B.*** A prefetch of `a[i + 20]` is ***not*** appropriate for the outer loop. Since this entails `20` loops in between the prefetch and actual usage with respect to the outer loop, relative to the cache data with respect to `b` (i.e., `8000 bytes`), then this prefetch would exceed the size of the cache accordingly (i.e., `20 iterations × 8000 bytes per iteration = 160000 bytes`, relative to `16000 bytes` cache size), and correspondingly would likely result in "premature ejection" of the pertinent data prior to its actual use in the program.
+***N.B.*** A prefetch of `a[i + 20]` is ***not*** appropriate for the outer loop. Since this entails `20` loops in between the prefetch and actual usage with respect to the outer loop, relative to the cache data with respect to `b` (i.e., `8000 bytes`), then this prefetch would exceed the size of the cache accordingly (i.e., $20\,\text{iterations} \times 8000\,\text{bytes per iteration} = 160000\,\text{bytes}$, relative to `16000 bytes` cache size), and correspondingly would likely result in "premature ejection" of the pertinent data prior to its actual use in the program.
 
 ### 26. Hardware Prefetching
 
@@ -1137,7 +1141,7 @@ In order to handle miss-under-miss memory-access operations, this requires **mis
 ***N.B.*** Note that the (true) miss and half-miss with respect to a given cache block need ***not*** necessarily be with respect to the ***same*** word; in fact, it is rather common to access a given word initially, and then subsequently thereafter accessing the second word in the block, in which case the first word will yield a (true) miss while the second word will yield a half-miss.
 
 This begs the question: How many such miss status handling registers (MHSRs) are appropriate for optimal performance?
-  * It turns out that there is a massive benefit to having only ***two*** such miss status handling registers (MSHRs) (i.e., to handle two different in-progress cache blocks at any given time), while ***four*** yields even better results. There is also an additional benefit gained by incorporating as many as ***sixteen*** or even ***thirty-two*** (i.e., on the order of `O(10)` is still considered "optimally performant"). The reason for this is that memory latencies are relatively long, and therefore it is desirable to keep sending requests to memory over this time span accordingly to achieve a corresponding level of memory parallelism.
+  * It turns out that there is a massive benefit to having only ***two*** such miss status handling registers (MSHRs) (i.e., to handle two different in-progress cache blocks at any given time), while ***four*** yields even better results. There is also an additional benefit gained by incorporating as many as ***sixteen*** or even ***thirty-two*** (i.e., on the order of $O(10)$ is still considered "optimally performant"). The reason for this is that memory latencies are relatively long, and therefore it is desirable to keep sending requests to memory over this time span accordingly to achieve a corresponding level of memory parallelism.
 
 ## 30. Miss-Under-Miss Quiz and Answers
 
@@ -1169,9 +1173,9 @@ Additionally, we will now consider another technique for reducing `Miss Penalty`
 
 Consequently, the `Miss Penalty` incurred from the level 1 (L1) cache miss is not equal to the *full* main-memory-access latency, but rather the level 1 (L1) cache `Miss Penalty` is defined as follows:
 
-```
-L1 Miss Penalty = L2 Hit Time + (L2 Miss Rate × L2 Miss Penalty)
-```
+$$
+\mathrm{L1}\,\text{Miss Penalty} = \mathrm{L2}\,\text{Hit Time} + (\mathrm{L2}\,\text{Miss Rate} \times \mathrm{L2}\,\text{Miss Penalty})
+$$
 
 In particular, the `L2 Miss Penalty` can correspond to the actual main-memory-access latency ***or*** it can correspond to another cache level (e.g., level 3 [L3], level 4 [L4], etc.).
 
@@ -1185,25 +1189,25 @@ Now, consider the equation for **average memory access time (`AMAT`)** in the co
 
 With respect to the level 1 (L1) cache, **average memory access time (`AMAT`)** is defined as follows:
 
-```
-AMAT = L1 Hit Time + (L1 Miss Rate × L1 Miss Penalty)
-```
+$$
+\mathrm{AMAT} = \mathrm{L1}\,\text{Hit Time} + (\mathrm{L1}\,\text{Miss Rate} \times \mathrm{L1}\,\text{Miss Penalty})
+$$
 
 When introduced initially (cf. Section 2), this was the "terminal form" of the equation, with the `L1 Miss Penalty` corresponding to the main-memory access time.
 
 However, in a cache hierarchy, `L1 Miss Penalty` is defined as follows:
 
-```
-L1 Miss Penalty = L2 Hit Time + (L2 Miss Rate × L2 Miss Penalty)
-```
+$$
+\mathrm{L1}\,\text{Miss Penalty} = \mathrm{L2}\,\text{Hit Time} + (\mathrm{L2}\,\text{Miss Rate} \times \mathrm{L2}\,\text{Miss Penalty})
+$$
 
 And similarly, `L2 Miss Penalty` is defined as follows:
 
-```
-L2 Miss Penalty = L3 Hit Time + (L3 Miss Rate × L3 Miss Penalty)
-```
+$$
+\mathrm{L2}\,\text{Miss Penalty} = \mathrm{L3}\,\text{Hit Time} + (\mathrm{L3}\,\text{Miss Rate} \times \mathrm{L3}\,\text{Miss Penalty})
+$$
 
-These definitions proceed similarly in this manner, until ultimately reaching the definition of the **last level cache (LLC)** (i.e., level `N` [L`N`] cache), which corresponds directly to the main-memory access time itself (i.e., the hierarchy correspondingly is comprised of `N` cache levels, where the level `N` cache is that which ultimately performs the main-memory access operation).
+These definitions proceed similarly in this manner, until ultimately reaching the definition of the **last level cache (LLC)** (i.e., level $N$ [$\mathrm{L}_{N}$] cache), which corresponds directly to the main-memory access time itself (i.e., the hierarchy correspondingly is comprised of $N$ cache levels, where the level $N$ cache is that which ultimately performs the main-memory access operation).
 
 ## 33. Level 1 (L1) vs. Level 2 (L2) Quiz and Answers
 
@@ -1212,13 +1216,13 @@ These definitions proceed similarly in this manner, until ultimately reaching th
 </center>
 
 With respect to level 1 (L1) vs. level 2 (L2) caches, which of the following are true? (Select all that apply.)
-  * L1 capacity < L2 capacity
+  * $\mathrm{L1}\,\text{capacity} < \mathrm{L2}\,\text{capacity}$
     * `APPLIES` - In general, the level 2 (L2) cache must contain "reserve capacity" to cover cache hits which were correspondingly cache misses in the level 1 (L1) cache (i.e., if proceeding onto the L2 cache, the intended purpose is to cover with cache hits there, rather than to further propagate cache misses).
-  * L1 latency < L2 latency
+  * $\mathrm{L1}\,\operatorname{latency} < \mathrm{L2}\,\operatorname{latency}$
     * `APPLIES` - The level 1 (L1) cache is the first level of caching within the hierarchy not because it has a higher chance of a cache hit, but rather precisely because it has a relatively lower latency in the first place (i.e., all else equal, an L1 cache hit will be faster than an L2 cache hit relative to initiation of a memory-access operation).
-  * L1 number of accesses < L2 number of accesses
+  * $\mathrm{L1}\,\text{number of accesses} < \mathrm{L2}\,\text{number of accesses}$
     * `DOES NOT APPLY` - All of the access operations (i.e., loads and stores) proceed via the level 1 (L1) cache, however, only those which result in cache misses consequently proceed onto the level 2 (L2) cache (i.e., in general, the L1 cache will experience the highest number of accesses for a given program).
-  * L1 associativity = L2 associativity
+  * $\mathrm{L1}\,\text{associativity} = \mathrm{L2}\,\text{associativity}$
     * `DOES NOT APPLY` - While this may potentially be the case, it is not necessarily true, and typically is not. The reason for this is because the level 1 (L1) cache must have a low latency (i.e., short `Hit Time`), which necessarily comes at the expense of capacity (and corresponding associativity); correspondingly, the level 2 (L2) cache provides increased capacity (and correspondingly higher level of associativity) at the expense of a relatively higher `Hit Time`.
 
 ## 34-39. Multi-Level Cache Performance
@@ -1235,14 +1239,14 @@ To assess performance of a multi-level cache, consider the following comparisons
 |:--:|:--:|:--:|:--:|:--:|
 | `Hit Time` (cycles) | `2` | `10` | `100` | `2` for L1, `12` for `L2` |
 | `Hit Rate` (percent) | `90%` | `97.5%` | `100%` | `90%` for L1, `75%` for L2 |
-| Average Memory Access Time (`AMAT`) (cycles)* | `12` (`= 2 + (1 - 0.90) × 100`) | `12.5` (`= 10 + (1 - 0.975) × 100`) | `100` (`= 100 + (1 - 1) × 100`) | `5.5` (`= 2 + (1 - 0.90) × [10 + (1 - 0.75) × 100]`) |
+| Average Memory Access Time (`AMAT`) (cycles)* | `12` ($= 2 + (1 - 0.90) \times 100$) | `12.5` ($= 10 + (1 - 0.975) \times 100$) | `100` ($= 100 + (1 - 1) \times 100$) | `5.5` ($= 2 + (1 - 0.90) \times [10 + (1 - 0.75) \times 100]$) |
 * ****N.B.*** Assume a memory latency of `100` cycles for purposes of comparison
 * *****N.B.*** With respect to the multi-level cache, the `Hit Time` for the L2 cache is comprised of the `2` cycles `Hit Time` to first check via the L1 cache, followed by the `10` cycles `Hit Time` imposed by the L2 cache itself. Similarly, with respect to the `Hit Rate`, the *cache hits* are generally "mutually shared" between the L1 and L2 caches, however, it is the *cache misses* which are effectively "filtered down" into the L2 cache (i.e., the L2 cache only "sees" the "worst" 10-15% or so of the memory-access operations), for which the L2 itself has a lower `Hit Rate` (`75%`) relative to its intrinsic hit rate (`97.5%`), the latter of which would otherwise apply if it were the *only* cache being used here.
 
 Note the following ***observations***:
   * Comparing the `16 KB` cache to the `128 KB` cache, in the latter, increasing the cache capacity correspondingly increases both the `Hit Time` and the `Hit Rate`, but does not otherwise improve the average memory access time (`AMAT`).
   * Nevertheless, having a cache is still substantially better than not having a cache at all.
-  * In the multi-level cache, with respect to the average memory access time (`AMAT`), the factor `[10 + (1 - 0.75) × 100] = 35` cycles is the overall `Miss Penalty` for the L1 cache misses, which is a substantial improvement over the `100` cycles `Miss Penalty` incurred by the L1 cache (i.e., via the main-memory access) working alone. Correspondingly, the overall average memory access time (`AMAT`) of `5.5` cycles in the multi-level cache is substantially better than either of the caches working alone. This is because most of the accesses hit via the `Hit Latency` of the faster (L1) cache, with only the residual cache misses hitting with the relatively higher `Hit Latency` of the slower (L2) cache, and from there even fewer incur the full main-memory-access `Hit Latency`.
+  * In the multi-level cache, with respect to the average memory access time (`AMAT`), the factor $[10 + (1 - 0.75) \times 100] = 35$ cycles is the overall `Miss Penalty` for the L1 cache misses, which is a substantial improvement over the `100` cycles `Miss Penalty` incurred by the L1 cache (i.e., via the main-memory access) working alone. Correspondingly, the overall average memory access time (`AMAT`) of `5.5` cycles in the multi-level cache is substantially better than either of the caches working alone. This is because most of the accesses hit via the `Hit Latency` of the faster (L1) cache, with only the residual cache misses hitting with the relatively higher `Hit Latency` of the slower (L2) cache, and from there even fewer incur the full main-memory-access `Hit Latency`.
     * Correspondingly, it is not sufficient to simply have a large cache, if it is otherwise still relatively slow. Instead, it is more effective to combine the caches in such a manner which exploits their complementary properties (fast `Hit Time` of the L1 with the high `Hit Rate` of the L2) more favorably (i.e., *"the whole is greater than the sum of its parts"*).
 
 ### 35. `Hit Rate` in L2, L3, etc.
@@ -1267,18 +1271,20 @@ Therefore, when characterizing a cache with respect to its size/capacity and the
 
 Let us now define these `Hit Rate`s as follows.
 
-```
-Global Hit Rate = 1 - Global Miss Rate
-```
+$$
+\text{Global Hit Rate} = 1 - \text{Global Miss Rate}
+$$
 
-```
-Global Miss Rate = (# misses in this cache) / (# all memory references)
-```
+$$
+\text{Global Miss Rate} = \frac{\text{\# misses in this cache}}{\text{\# all memory references}}
+$$
+
 * ***N.B.*** Here, "all" memory references includes all memory references performed by the processor in its entirety, ***not*** just those which reach its cache.
 
-```
-Local Hit Rate = (# hits) / (# accesses to this particular cache)
-```
+$$
+\text{Local Hit Rate} = \frac{\text{\# hits}}{\text{\# accesses to this particular cache}}
+$$
+
 * ***N.B.*** Here, ***only*** those memory accesses pertaining to this particular cache are counted, rather than all memory accesses.
 
 Another popular metric for quantifying how often the cache hits in a non-level-1 (non-L1) cache is called **misses per 1000 instructions (MPKI)**. This is reminiscent of the global `Miss Rate` except that rather than normalizing the cache misses with respect to "raw" number of memory-access instructions/operations, but rather with respect to general instructions (including non-memory-access instructions) encountered by the processor during program execution.
@@ -1299,7 +1305,7 @@ Similarly, given a level 2 (L2) cache which hits for `50%` of the aforementioned
 
 ***Explanation***:
 
-In this particular multi-level cache configuration, with respect to the level 1 (L1) cache, there is no distinction between the local vs. global `Miss Rate`s; in either case, it is simply (by definition) `100% - 90% = 10%`.
+In this particular multi-level cache configuration, with respect to the level 1 (L1) cache, there is no distinction between the local vs. global `Miss Rate`s; in either case, it is simply (by definition) $100\% - 90\% = 10\%$.
 
 Conversely, with respect to the level 2 (L2) cache, since it hits for `50%` of the L1 misses, this correspondingly implies that it also misses for `50%` of these L1 misses (i.e., the only thing reaching the L2 cache are the L1 misses), which characterizes its local `Miss Rate` accordingly. Furthermore, the global `Miss Rate` for the L2 cache is `5%`, because only `10%` of the L1 accesses (i.e., the L1 cache misses) reach the L2 cache, for which the latter has an intrinsic/global `Hit Rate` of `50%`.
 

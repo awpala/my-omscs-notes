@@ -68,7 +68,7 @@ The time to perform these successive steps may total around `20 ns` (i.e., per i
 | C4 | I4 | I3 | I2 | I1 | |
 | C5 | I5 | I4 | I3 | I2 | I1 |
 
-Therefore, immediately following cycle C5, instruction I1 is completed, and then each successive cycle yields an additionally complete instruction (i.e., I2, I3, etc.). Assuming that each stage takes the same time to complete, this gives `(20 ns)/(5 stages) = 4 ns/stage`, and therefore after the initial **latency** of `20 ns` to "fill" the pipeline with one complete instruction, subsequent instructions will be completed at this rate of `4 ns` per cycle, i.e., a **throughput** of `(1 instruction)/(4 ns) = 0.25 instructions/ns`.
+Therefore, immediately following cycle C5, instruction I1 is completed, and then each successive cycle yields an additionally complete instruction (i.e., I2, I3, etc.). Assuming that each stage takes the same time to complete, this gives $\frac{20\,\mathrm{ns}}{5\,\text{stages}} = 4\,\mathrm{ns}/\text{stage}$, and therefore after the initial **latency** of `20 ns` to "fill" the pipeline with one complete instruction, subsequent instructions will be completed at this rate of `4 ns` per cycle, i.e., a **throughput** of $\frac{1\,\text{instruction}}{4\,\mathrm{ns}} = 0.25\,\text{instructions}/\mathrm{ns}$.
 
 ## 4. Laundry Pipelining Quiz and Answers
 
@@ -86,9 +86,9 @@ Assume the following devices are available for doing laundry:
 
 For `10` loads of laundry, what is the total completion time required:
   * Without pipelining?
-    * `1*10 + 1*10 + 1*10 = 30 hr`
+    * $1 \times 10 + 1 \times 10 + 1 \times 10 = 30\,\mathrm{hr}$
   * With pipelining?
-    * `3*1 + 1*(10-1) = 12 hr`
+    * $3 \times 1 + 1 \times (10-1) = 12\,\mathrm{hr}$
 
 Therefore, pipelining reduces the total completion time dramatically, by minimizing idle time on any particular device.
 
@@ -98,9 +98,9 @@ Consider a `5`-stage processor pipeline (with `1` clock cycle per stage) executi
 
 What is the total program execution time (in cycles):
   * Without pipelining?
-    * `(5 stages/instruction)*(1 cycle/stage)*(10 instructions/program) = 50 cycles/program`
+    * $(5\,\text{stages}/\text{instruction}) \times (1\,\text{cycle}/\text{stage}) \times (10\,\text{instructions}/\text{program}) = 50\,\text{cycles}/\text{program}$
   * With pipelining?
-    * `5*1*1 + 1*1*(10-1) = 14 cycles/program`
+    * $5 \times 1 \times 1 + 1 \times 1 \times (10-1) = 14\,\text{cycles}/\text{program}$
 
 ***N.B.*** As before, with pipelining, it takes a full instruction (i.e., there is latency) to fill the pipeline first.
 
@@ -128,7 +128,7 @@ Now, consider the sequential assembly of a black car, purple car, green car, and
   * Because the purple car was unable to proceed in this stage cycle, the worker who installs the rear wheels is ***idle*** for the next cycle, awaiting arrival of the purple car. Furthermore, the subsequent green car is unable to proceed onto the next stage (install front wheels) pending correction of the issue with the purple car.
   * Once the issue is corrected for the purple car, the pipeline can proceed as before (including commencing assembly on the most recently begun blue car), however, there is now an "idle gap" that propagates through the pipeline.
 
-Therefore, a pipeline stall introduces inefficiency into pipelining. If such stalls occur regularly over the course of program execution, this can result in a steady-state `CPI > 1` (e.g., `(6 cycles)/(5 cars) = 1.2 cycles/car`), which is inefficient.
+Therefore, a pipeline stall introduces inefficiency into pipelining. If such stalls occur regularly over the course of program execution, this can result in a steady-state $\mathrm{CPI} > 1$ (e.g., $\frac{6\,\text{cycles}}{5\,\text{cars}} = 1.2\,\text{cycles}/\text{car}$), which is inefficient.
 
 How, then, can stalling occur in a *processor pipeline* (i.e., as opposed to the car assembly analogy)? This is discussed in the next section.
 
@@ -170,7 +170,7 @@ Assuming `R1` can be read (`D`) and written (`W`) in the same cycle, the pipelin
 | C3 | `ADD R3, R2, 1` | `ADD R2, R1, 1` | (*gap*) | (*gap*) | `LW R1, ...` |
 | C4 | `MUL ...` | `ADD R3, R2, 1` | `ADD R2, R1, 1` | (*gap*) | (*gap*) |
 
-Therefore, this pipeline results in a CPI of `(5 cycles)/(3 instructions) = 1.67 > 1`.
+Therefore, this pipeline results in a CPI of $\frac{5\,\text{cycles}}{3\,\text{instructions}} = 1.67 > 1$.
 
 ***N.B.*** Generally, processor stalls are detected by the hardware itself.
 
@@ -235,7 +235,7 @@ Consequently, in the subsequent cycle C7, the appropriate corresponding instruct
 | C6 | (*flushed*) | (*flushed*) | `JUMP` | `ADD R3, R2, 1` | `ADD R2, R1, 1` |
 | C7 | `SHIFT ...` | (*flushed*) | (*flushed*) | `JUMP` | `ADD R3, R2, 1` |
 
-This results in a CPI of `(4 cycles)/(2 instructions) = 2 > 1`.
+This results in a CPI of $\frac{4\,\text{cycles}}{2\,\text{instructions}} = 2 > 1$.
 
 ## 9. Control Dependencies
 
@@ -264,7 +264,7 @@ Consider now the effect of such control dependencies on the five-stage pipeline'
   * On average, about 20% of all instructions are branches and jumps.
   * Slightly more than 50% of branch/jump instructions are actually taken (i.e., they proceed to `Label` or similar, rather than executing the immediately succeeding instructions).
 
-Therefore, based on these facts, the expected CPI is `1 + (0.20*0.50)*2 = 1.2` (assuming the error is caught in the third stage, resulting in `2` subsequent flushes generated by the pipeline).
+Therefore, based on these facts, the expected CPI is $1 + (0.20 \times 0.50) \times 2 = 1.2$ (assuming the error is caught in the third stage, resulting in `2` subsequent flushes generated by the pipeline).
 
 With a deeper pipeline (i.e., more than five stages), this "guessing penalty" is larger, because the error will be caught in a later stage, thereby generating more upstream flushes. In fact, such a deep pipeline is typical in modern architectures.
 
@@ -279,7 +279,7 @@ Consider the following pipeline:
   * Everything else flows "smoothly"
 
 What is the actual CPI for this pipeline?
-  * `1 + 0.25*5 = 2.25`
+  * $1 + 0.25 \times 5 = 2.25$
 
 The result of this suggests that branching more than *halves* the throughput of the pipeline!
 
@@ -604,16 +604,17 @@ For each group of instructions, should we flush, stall, and/or forward?
 
 Now that we have seen how pipelines work and how they are affected by hazards and dependencies, let us now consider how many stages a pipeline should have.
 
-In a pipeline, as we have seen so far, ideally `CPI = 1`. (Later in this course, we will see that it is possible to achieve `CPI < 1`.)
+In a pipeline, as we have seen so far, ideally $\mathrm{CPI} = 1$. (Later in this course, we will see that it is possible to achieve $\mathrm{CPI} < 1$.)
 
 However, in general, adding more stages:
   * Potentially introduces more hazards, thereby generally increasing `CPI`
   * There is less work per stage, thereby shortening/improving cycle time
 
 Recall the Iron Law (cf. Lecture 2):
-```
-execution time = number of instructions × CPI × cycle time
-```
+
+$$
+\text{execution time} = \text{number of instructions} \times \mathrm{CPI} \times \text{cycle time}
+$$
 
 Therefore, for the same number of instructions in a given program:
   * Increasing the CPI increases the execution time

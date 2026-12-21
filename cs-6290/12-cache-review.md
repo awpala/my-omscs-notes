@@ -192,9 +192,9 @@ Let us now consider the properties of a ***good*** (i.e., ***performant***) cach
 
 We want our system to have a good **average memory access time (AMAT)**, which is the access time to memory as seen from the perspective of the **processor**. The `AMAT` is defined as follows:
 
-```
-AMAT = Hit Time + Miss Rate × Miss Penalty
-```
+$$
+\mathrm{AMAT} = \text{Hit Time} + \text{Miss Rate} \times \text{Miss Penalty}
+$$
 
 where:
   * `Hit Time` is how quickly the cache can return the data when a **cache hit** occurs
@@ -216,9 +216,9 @@ Therefore, when designing caches, this entails a ***balance*** between the `Hit 
 
 Additionally, `Miss Time` is another characteristic of caches, which is the overall time it takes for a **cache miss** occurs. `Miss Time` is defined as follows:
 
-```
-Miss Time = Hit Time + Miss Penalty
-```
+$$
+\text{Miss Time} = \text{Hit Time} + \text{Miss Penalty}
+$$
 
 If a cache miss occurs, resulting in an incurred `Miss Penalty`, which contributes to an effective increase in the `Hit Time`.
 
@@ -226,13 +226,13 @@ If a cache miss occurs, resulting in an incurred `Miss Penalty`, which contribut
 
 ### `AMAT`: Alternately Expressed
 
-Lastly, `AMAT` can also be alternately expressed only in terms of the `Hit Time` and `Miss Rate` (i.e., eliminating `Miss Penalty` from the previous/original equation via `Miss Penalty = Miss Time - Hit Time`) as follows:
+Lastly, `AMAT` can also be alternately expressed only in terms of the `Hit Time` and `Miss Rate` (i.e., eliminating `Miss Penalty` from the previous/original equation via $\text{Miss Penalty} = \text{Miss Time} - \text{Hit Time}$) as follows:
 
-```
-AMAT = (1 - Miss Rate) × Hit Time + Miss Rate × Miss Time
-```
+$$
+\mathrm{AMAT} = (1 - \text{Miss Rate}) \times \text{Hit Time} + \text{Miss Rate} \times \text{Miss Time}
+$$
 
-Here, `(1 - Miss Rate)` is how often cache hits occur.
+Here, $(1 - \text{Miss Rate})$ is how often cache hits occur.
 
 Typically, we use the ***original form*** of the `AMAT` definition, simply because checking the `Miss Time` usually includes checking whether there is a cache hit (`Hit Time`) followed by what must be performed in the event of a cache miss (`Miss Penalty`). Furthermore, it will ***always*** be necessary to have the `Hit Time` on hand, and ***occasionally*** it will also be necessary to have the `Miss Penalty`.
 
@@ -242,23 +242,23 @@ Typically, we use the ***original form*** of the `AMAT` definition, simply becau
 <img src="./assets/12-016A.png" width="450">
 </center>
 
-Having now seen the relationship between `Hit Time`, `Miss Time`, and cache performance (cf. Section 10), Recalling (cf. Section 10) that `Miss Time = Hit Time + Miss Penalty`, now consider the following.
+Having now seen the relationship between `Hit Time`, `Miss Time`, and cache performance (cf. Section 10), Recalling (cf. Section 10) that $\text{Miss Time} = \text{Hit Time} + \text{Miss Penalty}$, now consider the following.
 
 Which of the following properties characterize a ***well-designed*** cache? (Select all that apply.)
-  * `Hit Time < Miss Time`
+  * $\text{Hit Time} < \text{Miss Time}$
     * `APPLIES`
       * In a well-designed cache, `Hit Time` is significantly lower than `Miss Time` (which encompasses both the `Hit Time` itself as well as the `Miss Penalty`). In fact, this will also generally be true for a poorly designed cache as well (i.e., once a cache miss occurs, the `Miss Penalty` component of the `Miss Time` will predominate).
-  * `Hit Time > Miss Penalty`
+  * $\text{Hit Time} > \text{Miss Penalty}$
     * `DOES NOT APPLY`
       * If the `Hit Time` exceeds the `Miss Penalty`, the cache is effectively useless as it is now even slower than the just fetching from main memory directly at that point.
-  * `Hit Time == Miss Penalty`
+  * $\text{Hit Time} = \text{Miss Penalty}$
     * `DOES NOT APPLY`
-      * For similar rationale to the case of `Hit Time > Miss Penalty`, this is essentially the critical point at which the cache is effectively just equivalent to the main memory itself.
-  * `Miss Time > Miss Penalty`
+      * For similar rationale to the case of $\text{Hit Time} > \text{Miss Penalty}$, this is essentially the critical point at which the cache is effectively just equivalent to the main memory itself.
+  * $\text{Miss Time} > \text{Miss Penalty}$
     * `APPLIES`
-      * Per definition of `Miss Time`, this is inherently true (regardless of how well or poorly the cache is designed), i.e., `Miss Time - Miss Penalty > 0 ` implies some positive, finite `Hit Time` constituting this difference.
+      * Per definition of `Miss Time`, this is inherently true (regardless of how well or poorly the cache is designed), i.e., $\text{Miss Time} - \text{Miss Penalty} > 0$ implies some positive, finite `Hit Time` constituting this difference.
 
-***N.B.*** Essentially, in a well-designed cache, necessarily `Hit Time < Miss Time`. What's more, ideally `Hit Time << Miss Time`, thereby moving performance closer to `Miss Time == Miss Penalty` (which would be the case if `Hit Time` were `0`).
+***N.B.*** Essentially, in a well-designed cache, necessarily $\text{Hit Time} < \text{Miss Time}$. What's more, ideally $\text{Hit Time} \ll \text{Miss Time}$, thereby moving performance closer to $\text{Miss Time} = \text{Miss Penalty}$ (which would be the case if `Hit Time` were `0`).
 
 ## 12. Miss Rate Quiz and Answers
 
@@ -266,12 +266,12 @@ Which of the following properties characterize a ***well-designed*** cache? (Sel
 <img src="./assets/12-018A.png" width="650">
 </center>
 
-Recall (cf. Section 10) that `Hit Rate` can be expressed as `Hit Rate = 1 - Miss Rate`. Given this, which of the following is/are true regarding a ***well-designed*** cache? (Select all that apply.)
-  * `Hit Rate > Miss Rate`
+Recall (cf. Section 10) that `Hit Rate` can be expressed as $\text{Hit Rate} = 1 - \text{Miss Rate}$. Given this, which of the following is/are true regarding a ***well-designed*** cache? (Select all that apply.)
+  * $\text{Hit Rate} > \text{Miss Rate}$
     * `APPLIES`
-  * `Hit Rate < Miss Rate`
+  * $\text{Hit Rate} < \text{Miss Rate}$
     * `DOES NOT APPLY`
-  * `Hit Rate == Miss Rate`
+  * $\text{Hit Rate} = \text{Miss Rate}$
     * `DOES NOT APPLY`
   * `Hit Rate` is almost `1`
     * `APPLIES`
@@ -362,7 +362,7 @@ Consider a program which accesses variables `x1`, `x2`, ..., `xN` which are scal
   * Lots of temporal locality
   * No spatial locality
 
-Per these specifications, what is the largest `N` (i.e., total count of such variables) that still results in a ***high*** cache hit rate?
+Per these specifications, what is the largest $N$ (i.e., total count of such variables) that still results in a ***high*** cache hit rate?
 
 ***Answer and Explanation***:
 
@@ -370,9 +370,9 @@ When `x1` is brought into the cache, it will be brought in along with an entire 
 
 Therefore, every time any given variable is accessed, this will require retrieving the full `64 bytes` worth of data into the cache (i.e., the full line). Furthermore, in order to achieve a high cache-hit rate, because each variable (i.e., individually) has a lot of temporal locality, ideally they should *all* remain in the cache. To achieve this, this implies filling the entire cache, i.e.,:
 
-```
-32 KB / 64 bytes = 512
-```
+$$
+\frac{32\,\mathrm{KB}}{64\,\text{bytes}} = 512
+$$
 
 So, this cache can accommodate up to `512` such variables (i.e., with each occupying its own cache block, despite each variable itself only occupying perhaps `4` to `8` or so of those bytes, depending on the particular data type of the variables in question).
 
@@ -475,7 +475,7 @@ As before, the cache can be seen as an array of lines, each of a block size in s
 
 As in the figure shown above, some bits of the address indicate the block, while others indicate in which particular block the data resides.
 
-With a block size of `16 bytes`, the processors must first determine how many bits indicate the location within the block. Since `16 = 2^4` (i.e., `log_2(16) = 4`), this requires `4 bits` to specify this accordingly.
+With a block size of `16 bytes`, the processors must first determine how many bits indicate the location within the block. Since $16 = 2^{4}$ (i.e., $\log_2(16) = 4$), this requires `4 bits` to specify this accordingly.
   * Correspondingly, bits `0` through `3` designate the **block offset** to indicate this information (i.e., once the particular block is found in the cache, which part of this block should be read).
   * The remaining bits `4` through `31` indicate which particular block is being sought, i.e., the **block number**.
 
@@ -501,14 +501,14 @@ What is the corresponding block number and block offset for this address? (Speci
 
 ***Answer and Explanation***:
 
-For a `32 bytes` block, the block offset will determine the location within the `32 bytes`. This requires `5 bits` to specify (i.e., `2^5 = 32`, or equivalently `log_2(32) = 5`). Given this, the `5` least significant bits indicate the following:
+For a `32 bytes` block, the block offset will determine the location within the `32 bytes`. This requires `5 bits` to specify (i.e., $2^{5} = 32$, or equivalently $\log_2(32) = 5$). Given this, the `5` least significant bits indicate the following:
 
 ```
              |    |
 1111 0000 1010 0101
 ```
 
-Therefore, the block offset is `00101` (i.e., the `5` least significant bits), and the block number is `11110000101` (i.e., the remaining `32 - 5` most significant bits).
+Therefore, the block offset is `00101` (i.e., the `5` least significant bits), and the block number is `11110000101` (i.e., the remaining $32 - 5$ most significant bits).
 
 ## 21. Cache Tags
 
@@ -604,8 +604,8 @@ There are several ***types*** of caches when it comes to which blocks can be pla
     * In this type of cache, for a given block, there is ***exactly one*** location in the cache where the block can reside (i.e., only one line in the cache must be checked to determine if the cache contains that particular block)
     * In this arrangement, different blocks will still map to different lines, however, a particular block can only go into one particular location in the cache
   * The **set-associative cache** is a "middle ground" between the two aforementioned types
-    * In this type of cache, there are `N` lines where a given block may be present within the cache, where `N` is typically greater than `1` but less than the total number of lines in the cache
-    * Effectively, the direct-mapped cache is a special case of this set-associative cache with `N == 1`, and correspondingly the fully associative cache is the case of `N == total lines in the cache`; however, what is conventionally referred to as a "set-associative cache" typically refers to such a cache wherein `N` is relatively small compared to the total lines in the cache (typically, and `N` of `2`, `4`, or `8`)
+    * In this type of cache, there are $N$ lines where a given block may be present within the cache, where $N$ is typically greater than `1` but less than the total number of lines in the cache
+    * Effectively, the direct-mapped cache is a special case of this set-associative cache with $N = 1$, and correspondingly the fully associative cache is the case of $N = \text{total lines in the cache}$; however, what is conventionally referred to as a "set-associative cache" typically refers to such a cache wherein $N$ is relatively small compared to the total lines in the cache (typically, and $N$ of `2`, `4`, or `8`)
 
 The subsequent several sections will examine these various types of caches in turn.
 
@@ -687,9 +687,9 @@ Consider a `16 KB` direct-mapped cache with `256-byte` blocks. Given this, which
 
 The key to solving these types of problems is to determine the breakdown of the address in question into its constituent offset, index, and tag regions.
 
-With a `256-byte` block size, this means that there are `8 bits` (i.e., `log_2(256) = log_2(2^8) = 8`) constituting the block offset, as depicted in the figure shown above. In hexadecimal notation, this corresponds to the two least-significant digits. These can be conveniently ignored, with additional focus then placed on the directly index bits.
+With a `256-byte` block size, this means that there are `8 bits` (i.e., $\log_2(256) = \log_2(2^{8}) = 8$) constituting the block offset, as depicted in the figure shown above. In hexadecimal notation, this corresponds to the two least-significant digits. These can be conveniently ignored, with additional focus then placed on the directly index bits.
 
-Conflicts occur where different blocks have the ***same*** index bits. To determine the number of bits in the index region, this can be determined via the number of blocks in the cache as per `16 KB / 256 bytes = 64 blocks`, and correspondingly `64 = 2^6` or equivalently `log_2(64) = 6` bits required to specify the index bits (as in the figure shown above).
+Conflicts occur where different blocks have the ***same*** index bits. To determine the number of bits in the index region, this can be determined via the number of blocks in the cache as per $\frac{16\,\mathrm{KB}}{256\,\text{bytes}} = 64\,\text{blocks}$, and correspondingly $64 = 2^{6}$ or equivalently $\log_2(64) = 6$ bits required to specify the index bits (as in the figure shown above).
 
 Therefore, for the target address `0x12345678`, the corresponding index bits are as follows (via `0x...56...`, with `|...|` denoting the six particular index bits in question):
 
@@ -743,11 +743,11 @@ What is the content of the cache ***after*** these four sequential accesses?
 ***Answer and Explanation***:
 
 The address breakdown will be as follows (as depicted in green in the figure shown above), in respective least-to-most significant bits order (i.e., right-to-left in the corresponding figure):
-  * `5 bits` offset region (via `32 = 2^5` or equivalently `log_2(32) = 5`)
-  * `3 bits` index bits region (to uniquely identify each cache line, via `8 = 2^3` or equivalently `log_2(8) = 3`)
+  * `5 bits` offset region (via $32 = 2^{5}$ or equivalently $\log_2(32) = 5$)
+  * `3 bits` index bits region (to uniquely identify each cache line, via $8 = 2^{3}$ or equivalently $\log_2(8) = 3$)
   * The remaining bits constitute the tag region
 
-Now, consider the mapping of the sequential accesses into the cache, as per the least-significant `8 = 3 + 5 bits`, or equivalently the two least-significant hex digits (i.e., the least-significant byte), as follows:
+Now, consider the mapping of the sequential accesses into the cache, as per the least-significant $8 = 3 + 5\,\text{bits}$, or equivalently the two least-significant hex digits (i.e., the least-significant byte), as follows:
 
 | Hex Address (`\|` delimits least-significant byte) | Eight Least-Significant Bits (`\|` delimits offset vs. index bits) | Assigned Cache Line per Index Bits |
 |:--:|:--:|:--:|
@@ -777,9 +777,9 @@ Now, consider **set-associative caches**.
 <img src="./assets/12-057.png" width="650">
 </center>
 
-A cache is said to be **N-way set-associative** when a particular block can reside in one of `N` possible candidate lines. The overall cache is divided into regions called **sets** (as in the figure shown above, which has four such sets), and a given block can reside in one of the sets (i.e., as designated by the corresponding bits denoting the block's address).
+A cache is said to be **$N$-way set-associative** when a particular block can reside in one of $N$ possible candidate lines. The overall cache is divided into regions called **sets** (as in the figure shown above, which has four such sets), and a given block can reside in one of the sets (i.e., as designated by the corresponding bits denoting the block's address).
 
-Furthermore, *within* a set, there could be a number of lines that contain a block. In this particular case (as in the figure shown above), there is a **2-way set-associative** cache (i.e., `N = 2`), corresponding to the two possible candidate cache lines within a given set (the block can reside in either of these lines for a given set). Therefore, different blocks may be mapped to different sets, but within a particular set, the block will select among the two lines in that set.
+Furthermore, *within* a set, there could be a number of lines that contain a block. In this particular case (as in the figure shown above), there is a **2-way set-associative** cache (i.e., $N = 2$), corresponding to the two possible candidate cache lines within a given set (the block can reside in either of these lines for a given set). Therefore, different blocks may be mapped to different sets, but within a particular set, the block will select among the two lines in that set.
   * ***N.B.*** Here, "2-way" associative is therefore referring to the two blocks within a given set, rather than referring to the number of sets (i.e., four total in this particular case, as per the figure shown above).
 
 ### 30. Offset, Index, Tag for Set-Associative Caches
@@ -824,11 +824,11 @@ What is the content of the cache ***after*** these four sequential accesses?
 As before (cf. Section 28), this will require determining which bits in the address correspond to the content in the cache.
 
 The address breakdown will be as follows (as depicted in magenta in the figure shown above), in respective least-to-most significant bits order (i.e., right-to-left in the corresponding figure):
-  * `5 bits` offset region (via `32 = 2^5` or equivalently `log_2(32) = 5`)
-  * `2 bits` index bits region (to uniquely identify each set, via `4 = 2^2` or equivalently `log_2(4) = 2`)
+  * `5 bits` offset region (via $32 = 2^{5}$ or equivalently $\log_2(32) = 5$)
+  * `2 bits` index bits region (to uniquely identify each set, via $4 = 2^{2}$ or equivalently $\log_2(4) = 2$)
   * The remaining bits constitute the tag region
 
-Now, consider the mapping of the sequential accesses into the cache, as per the least-significant `7 = 2 + 5 bits`, or equivalently the two least-significant hex digits (i.e., the least-significant byte), as follows:
+Now, consider the mapping of the sequential accesses into the cache, as per the least-significant $7 = 2 + 5\,\text{bits}$, or equivalently the two least-significant hex digits (i.e., the least-significant byte), as follows:
 
 | Hex Address (`\|` delimits the least-significant byte) | Eight Least-Significant Bits (`\|` delimits offset vs. index bits) | Assigned Set:Line per Index Bits (where Line is `0` or `1` for a given Set) |
 |:--:|:--:|:--:|
@@ -837,7 +837,7 @@ Now, consider the mapping of the sequential accesses into the cache, as per the 
 | `0xF5\|63` | `... 0\|11\|0 0011` | `3`:`0` |
 | `0xEF\|63` | `... 0\|11\|0 0011` | `3`:`1`, same set as `0xF563`, but placed in the other line within the set |
 
-Therefore, with the 2-way set-associative cache, it is possible to place more than one block mapping to given location (i.e., set) within the cache, without otherwise yielding conflicts as a result. Indeed, this **conflicts reduction** is a key ***desirable property*** of an N-way set-associative cache. However, using this approach also complicates the tag-region checks, because now there are `N` corresponding locations for the processor to search within a given set before locating the data (or otherwise determining that a cache miss has occurred).
+Therefore, with the 2-way set-associative cache, it is possible to place more than one block mapping to given location (i.e., set) within the cache, without otherwise yielding conflicts as a result. Indeed, this **conflicts reduction** is a key ***desirable property*** of an $N$-way set-associative cache. However, using this approach also complicates the tag-region checks, because now there are $N$ corresponding locations for the processor to search within a given set before locating the data (or otherwise determining that a cache miss has occurred).
 
 ### 32. Fully Associative Cache
 
@@ -848,7 +848,7 @@ Finally, now consider the **fully associative cache**.
 </center>
 
 Given an eight-entry cache (as in the figure shown above), a fully associative cache is one in which ***any*** block can map to ***any*** of the available cache lines. In this case, the address is simply composed of the following:
-  * The least-significant bits **offset** region, of size corresponding to the number of bits required to uniquely specify each cache line (e.g., `3` bits in the case of an eight-entry cache, via `8 = 2^3` or equivalently `log_2(8) = 3`)
+  * The least-significant bits **offset** region, of size corresponding to the number of bits required to uniquely specify each cache line (e.g., `3` bits in the case of an eight-entry cache, via $8 = 2^{3}$ or equivalently $\log_2(8) = 3$)
   * Correspondingly, there are ***no*** index bits, since the offset already uniquely specifies the cache line in question
   * The remaining most-significant bits consequently correspond to the **tag** region
 
@@ -860,13 +860,13 @@ Given an eight-entry cache (as in the figure shown above), a fully associative c
 
 As mentioned previously (cf. Section 24), direct-mapped and fully associative caches can be considered ***special cases*** of set-associative caches.
   * A direct-mapped cache is essentially a one-way set-associative cache
-  * A fully associative cache is an `N`-way set-associative cache, where `N` corresponds to the number of cache lines
+  * A fully associative cache is an $N$-way set-associative cache, where $N$ corresponds to the number of cache lines
 
 Correspondingly, for all of these caches, the address that the processor supplies (as in the figure shown above) is broken down into the following components:
-  * **offset** → the number of bits are specified by `log_2(block size)`, indicating the location within the block (of size `block size`)
-  * **index** → the number of bits are specified by `log_2(number of sets)`
+  * **offset** → the number of bits are specified by $\log_2(\text{block size})$, indicating the location within the block (of size `block size`)
+  * **index** → the number of bits are specified by $\log_2(\text{number of sets})$
     * In a direct-mapped cache, `number of sets` corresponds directly to the number of blocks
-    * In a fully associative cache, `number of sets` is simply `1` (i.e., `log_2(1) = 0`), and therefore no resulting index bits
+    * In a fully associative cache, `number of sets` is simply `1` (i.e., $\log_2(1) = 0$), and therefore no resulting index bits
   * **tag** → the remaining most-significant bits
 
 Therefore, when attempting to determine which bits are the index bits, it is also necessary to determine the offset bits as well, in order to determine the corresponding specifications of these respective bits regions (i.e., among the least significant bits of a given address).
@@ -1059,9 +1059,9 @@ As another example of this scenario, a subsequent re-access of "intermediately u
 
 Here, `B` is incremented, `D` is correspondingly decremented, but `E` and `C` remain unchanged.
 
-As is evident, maintaining the LRU cache replacement policy is fairly complicated. For an `N`-way set-associative cache, it requires `N` LRU counters of size `log_2(N)` (e.g., with `N == 4`, this requires `log_2(4) = 2 bit` counters). Therefore, for a highly associative cache (e.g., `N == 32`), this will require a corresponding number of bits (e.g., `log_2(32) = 5 bit` counters, with `32` such counters per set). This adds a corresponding ***cost***.
+As is evident, maintaining the LRU cache replacement policy is fairly complicated. For an $N$-way set-associative cache, it requires $N$ LRU counters of size $\log_2(N)$ (e.g., with $N = 4$, this requires $\log_2(4) = 2\,\text{bit}$ counters). Therefore, for a highly associative cache (e.g., $N = 32$), this will require a corresponding number of bits (e.g., $\log_2(32) = 5\,\text{bit}$ counters, with `32` such counters per set). This adds a corresponding ***cost***.
 
-Furthermore, with respect to ***energy*** consumption, this adds an additional problem: There is a necessary modification of up to `N` counters ***on each access*** (even for frequently occurring ***cache hits***).
+Furthermore, with respect to ***energy*** consumption, this adds an additional problem: There is a necessary modification of up to $N$ counters ***on each access*** (even for frequently occurring ***cache hits***).
 
 Therefore, LRU approximations attempt to minimize the number of counters used, as well as perform fewer per-access updates (particularly on cache hits) in order to reduce energy consumption.
 
@@ -1473,10 +1473,10 @@ Consider a cache characterized as follows (as in the figure shown above):
 
 When accessing this cache, the `64 bit` address will be divided into the following regions (from least- to most-significant bits):
   * **offset** (bits `0` through `5`, `6 bits` total)
-    * For a `64 byte` line, this requires `log_2(64) = 6` bits to specify uniquely the location within the cache block
+    * For a `64 byte` line, this requires $\log_2(64) = 6$ bits to specify uniquely the location within the cache block
   * **index** (bits `6` through `9`, `4 bits` total)
-    *  For a `4 KB` cache (`2^12` bytes total), the total number of blocks (given `64 byte` line size, or `2^6`) is therefore `2^12 / 2^6 = 2^6` blocks in the cache, correspondingly uniquely specified by `6` bits.
-    * Furthermore, for a four-way set-associative cache (with each line specified uniquely via `4 = 2^2` bits within a given set, thereby constituting the **index** bits region of the address), this gives `2^6 / 2^2 = 2^4 = 16` total sets. 
+    *  For a `4 KB` cache ($2^{12}$ bytes total), the total number of blocks (given `64 byte` line size, or $2^{6}$) is therefore $\frac{2^{12}}{2^{6}} = 2^{6}$ blocks in the cache, correspondingly uniquely specified by `6` bits.
+    * Furthermore, for a four-way set-associative cache (with each line specified uniquely via $4 = 2^{2}$ bits within a given set, thereby constituting the **index** bits region of the address), this gives $\frac{2^{6}}{2^{2}} = 2^{4} = 16$ total sets.
   * **tag** (bits `10` through `63`, `54` bits total)
     * These are the remaining most significant bits after the offset and index bits are specified.
 
@@ -1487,10 +1487,10 @@ In the cache, for each given block, it is specified as follows:
 | Valid Bit | 1 bit | (N/A) |
 | Dirty Bit | 1 bit | Required for a write-back cache |
 | Tag | 54 bits |  (N/A) |
-| Least Recently Used (LRU) Counter | 2 bits | In a set-associative cache, a replacement policy is required, therefore, here we are using LRU accordingly (and in the case of a four-way set associative cache, this requires `log_2(4) = 2 bits` to uniquely specify each cache line) |
+| Least Recently Used (LRU) Counter | 2 bits | In a set-associative cache, a replacement policy is required, therefore, here we are using LRU accordingly (and in the case of a four-way set associative cache, this requires $\log_2(4) = 2\,\text{bits}$ to uniquely specify each cache line) |
 | Data | 64 bytes | The remaining area contains the data itself | 
 
-As per the table above, there are `58 bits` (1 + 1 + 54 + 2) in addition to the `64 bytes` of data, thereby adding some ***overhead***. Furthermore, note that the cache size is usually expressed in terms of how much ***data*** it contains, whereas the ***actual*** cache size (i.e., in terms of the cache lines themselves) is typically larger than this, in order to accommodate this extra information on a per-cache-line basis.
+As per the table above, there are `58 bits` $(1 + 1 + 54 + 2)$ in addition to the `64 bytes` of data, thereby adding some ***overhead***. Furthermore, note that the cache size is usually expressed in terms of how much ***data*** it contains, whereas the ***actual*** cache size (i.e., in terms of the cache lines themselves) is typically larger than this, in order to accommodate this extra information on a per-cache-line basis.
 
 ### 42. Part 2
 
@@ -1557,9 +1557,9 @@ What are the corresponding bits regions of the address for this cache (in order 
 
 ***Explanation***:
 
-Considering the bits regions in least to most significant bits, starting with the **offset**, this can be determined as `32 = 2^5` or equivalently `log_2(32)  = 5`, thereby requiring `5 bits` to specify the offset (via corresponding bits `0` through `4`).
+Considering the bits regions in least to most significant bits, starting with the **offset**, this can be determined as $32 = 2^{5}$ or equivalently $\log_2(32) = 5$, thereby requiring `5 bits` to specify the offset (via corresponding bits `0` through `4`).
 
-Next, the **index** bits can be determined via `256 bytes total / 32 bytes per line = 8 lines`. Furthermore, for a two-way set-associative cache, there are `8 lines / 2 lines per set  = 4 sets`, which can be correspondingly uniquely specified by `4 = 2^2` or equivalently `log_2(4) = 2`, thereby requiring `2` bits to specify the index (via corresponding bits `5` through `6`).
+Next, the **index** bits can be determined via $\frac{256\,\text{bytes total}}{32\,\text{bytes per line}} = 8\,\text{lines}$. Furthermore, for a two-way set-associative cache, there are $\frac{8\,\text{lines}}{2\,\text{lines per set}} = 4\,\text{sets}$, which can be correspondingly uniquely specified by $4 = 2^{2}$ or equivalently $\log_2(4) = 2$, thereby requiring `2` bits to specify the index (via corresponding bits `5` through `6`).
 
 The remaining bits are therefore used for the **tag** bits (i.e., bits `7` through `31`).
 

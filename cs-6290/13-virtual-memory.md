@@ -14,7 +14,7 @@ First, consider the purpose of **virtual memory** in the first place. Briefly, t
 
 In the ***hardware view***, the machine is composed of some **memory modules** with some finite amount of memory (e.g., two `2 GB` modules for a total of `4 GB` of main memory, addressed as locations `0 GB` through `4 GB`, as in the figure shown above), that is accessible by the (real) **processor** itself.
 
-Conversely, in the ***programmer's view***, the memory is a ***large array***, addressed from locations `0` to a very large number (e.g., `2^64` in the case of a `64 bit` machine), as in the figure shown above. In general, the size of this memory is much larger than that available on the physical hardware itself (e.g., `2^64 >> 4 GB`). Furthermore, this memory is typically composed of various ***regions***, such as:
+Conversely, in the ***programmer's view***, the memory is a ***large array***, addressed from locations `0` to a very large number (e.g., $2^{64}$ in the case of a `64 bit` machine), as in the figure shown above. In general, the size of this memory is much larger than that available on the physical hardware itself (e.g., $2^{64} \gg 4\,\mathrm{GB}$). Furthermore, this memory is typically composed of various ***regions***, such as:
   * **system** → reserved for the system itself
   * **code** → the actual program instructions
   * **data** → static data
@@ -26,7 +26,7 @@ However, in general, the programmer does not bother by matters such as the remai
   * Nevertheless, there is still the ***fundamental issue*** of the actual (i.e., physical) memory (on which the program is running) being substantially smaller than this "large-array" address space (or for a small program, the physical memory may also *exceed* the memory requirements substantially as well).
 
 The matter complicates even more when considering the fact that in general, a given machine does not only run ***one*** program, but rather also runs ***multiple*** programs simultaneously (e.g., browsing files, a media player, a word processing application, etc. all running simultaneously), thereby exacerbating this problem.
-  * From the perspective of any given *one* of these running applications/processes, ***each*** sees the address space spanning from `0` to `2^64` (in the case of a `64 bit` architecture).
+  * From the perspective of any given *one* of these running applications/processes, ***each*** sees the address space spanning from `0` to $2^{64}$ (in the case of a `64 bit` architecture).
   * Along these lines, it is ***not*** desirable to necessarily have to run these programs in a specific order (i.e., as opposed to on an ad hoc basis, which is a more typical usage), but rather it is desirable for each given program's own "view" of this large address space to be effectively ***isolated***/***independent*** of any other given program's view. However, this begets the ***problem*** of any one of these programs assuming it alone has ***full*** ownership of the ***entire*** address space (e.g., they all may regard the `code` region as belonging to them, despite having disparate/program-specific instructions for this particular region).
 
 Therefore, **virtual memory** is a way to ***reconcile*** these differences between the programmer's view vs. the physical hardware's view; this topic will be further elaborated upon in this lesson accordingly.
@@ -37,7 +37,7 @@ Therefore, **virtual memory** is a way to ***reconcile*** these differences betw
 <img src="./assets/13-003A.png" width="650">
 </center>
 
-Consider a computer with `16` active applications, with each application having a `32 bit` address space (i.e., the application generates `32 bit` addresses, giving rise to a potential `2^32 = 4 GB` of memory).
+Consider a computer with `16` active applications, with each application having a `32 bit` address space (i.e., the application generates `32 bit` addresses, giving rise to a potential $2^{32} = 4\,\mathrm{GB}$ of memory).
 
 Which of the following actual/physical memory configurations does the system have? (Select all that apply.)
   * Two `2 GB` memory modules
@@ -64,7 +64,7 @@ Now, consider how the **processor** views the memory.
 The processor sees what is called **physical memory**, which is the memory (i.e., address space) contained in the ***actual*** memory modules physically present in the system itself.
   * The amount of this memory is sometimes even less than `4 GB`.
   * It is almost never a full `4 GB` ***per process*** that is dedicated in the system, because there tens or even hundreds of other processes running at any given time in a modern operating system.
-  * It is also virtually never `16 exabytes` (i.e., `2^64` address locations via `64 bit` addresses) ***per process***, as this would require an overwhelmingly large amount of physical memory to accommodate.
+  * It is also virtually never `16 exabytes` (i.e., $2^{64}$ address locations via `64 bit` addresses) ***per process***, as this would require an overwhelmingly large amount of physical memory to accommodate.
 
 Therefore, in general, it can be concluded from these observations that the amount of **physical memory** present in the system is generally ***less*** than what a given program(s) can access (i.e., if all of the programs could access *all* of the possible memory intended, then this would far exceed the amount of physical memory available).
 
@@ -78,7 +78,7 @@ Now, consider how the **program** views the memory.
 <img src="./assets/13-005.png" width="650">
 </center>
 
-The program sees a large amount of memory (as in the figure shown above), and usually some contiguous regions of this memory are actually used by the program. Furthermore, there is a large region in the middle, between the heap and the stack (as denoted by oppositely directed green arrows in the figure shown above), that the program will generally not access unless the heap incidentally grows in that manner during run-time (however, in practice, the heap is usually small relative to the corresponding `2^64` address space, i.e., the program "thinks" it has a lot of this memory available but ultimately does not access most of it). This large (e.g., `2^64`) address space is what is correspondingly called **virtual memory** (i.e., the program "virtually" has "a lot" of memory available, but in practice only a small fraction of this exists as actual, physical memory).
+The program sees a large amount of memory (as in the figure shown above), and usually some contiguous regions of this memory are actually used by the program. Furthermore, there is a large region in the middle, between the heap and the stack (as denoted by oppositely directed green arrows in the figure shown above), that the program will generally not access unless the heap incidentally grows in that manner during run-time (however, in practice, the heap is usually small relative to the corresponding $2^{64}$ address space, i.e., the program "thinks" it has a lot of this memory available but ultimately does not access most of it). This large (e.g., $2^{64}$) address space is what is correspondingly called **virtual memory** (i.e., the program "virtually" has "a lot" of memory available, but in practice only a small fraction of this exists as actual, physical memory).
 
 Correspondingly, a separate smaller program also has its own virtual-memory address space (as depicted on the right side of the figure shown above, with relatively more memory in the heap region, which it similarly "under-utilizes" relative to the "full virtual-memory size"). Similarly, the "idea" that this program has about the corresponding virtual memory is that it "can always use more."
 
@@ -147,17 +147,17 @@ Consider a system with the following specifications:
   * Page size is `4 KB`
 
 How many page frames are available in this system?
-  * `2^19`
+  * $2^{19}$
 
 How many entries are present in each page table? (Recall that a page-table entry maintains the mapping for the virtual-memory page to the corresponding physical-memory frame.)
-  * `2^20`
+  * $2^{20}$
 
 ***Explanation***:
 
-To determine the number of page frames, this follows directly from `2 GB physical memory / 4 KB per page = [2*(2^30)] / [4*(2^10)] = 2^19`.
+To determine the number of page frames, this follows directly from $\frac{2\,\text{GB physical memory}}{4\,\text{KB per page}} = \frac{2 \times (2^{30})}{4 \times (2^{10})} = 2^{19}$.
 
-To determine the number of entries present in each table, this follows directly from `4 GB virtual memory / 4 KB per entry = [4*(2^30)] / [4*(2^10)] = 2^20` (i.e., one "mega/M entry").
-  * ***N.B.*** Recall (cf. Section 6) that a ***separate*** page table is necessary for ***each*** `4 GB` process. Therefore, ***each*** process running on the system will require a corresponding `2^20` entry page table (i.e., of approximately `1 MB` in size).
+To determine the number of entries present in each table, this follows directly from $\frac{4\,\text{GB virtual memory}}{4\,\text{KB per entry}} = \frac{4 \times (2^{30})}{4 \times (2^{10})} = 2^{20}$ (i.e., one "mega/M entry").
+  * ***N.B.*** Recall (cf. Section 6) that a ***separate*** page table is necessary for ***each*** `4 GB` process. Therefore, ***each*** process running on the system will require a corresponding $2^{20}$ entry page table (i.e., of approximately `1 MB` in size).
 
 ## 8. Where Is the "Missing" Memory?
 
@@ -191,7 +191,7 @@ When the program generates a **virtual address** (e.g., via load operation), as 
   * **page offset** → indicates the location within the page
   * **virtual page number** → identifies the specific page of the program/process in question
 
-Given a `4 KB` page size, the `12` least significant bits will correspond to the page offset (via `4*(2^10) = 2^12` or equivalently `log_2(4*(2^10)) = log_2(2^12) = 12`), while the remaining bits indicate the virtual page number.
+Given a `4 KB` page size, the `12` least significant bits will correspond to the page offset (via $4 \times (2^{10}) = 2^{12}$ or equivalently $\log_2(4 \times (2^{10})) = \log_2(2^{12}) = 12$), while the remaining bits indicate the virtual page number.
 
 <center>
 <img src="./assets/13-017.png" width="650">
@@ -280,18 +280,18 @@ Up to this point, discussion has revolved around so-called **flat page tables**,
 
 Thus, the **overall size** of a page table is defined as:
 
-```
-(virtual memory of the process / page size) × size of a single entry
-```
+$$
+\left(\frac{\text{virtual memory of the process}}{\text{page size}}\right) \times \text{size of a single entry}
+$$
 
-Where the factor `(virtual memory of the process / page size)` constitutes the number of entries in the page table.
+Where the factor $\left(\frac{\text{virtual memory of the process}}{\text{page size}}\right)$ constitutes the number of entries in the page table.
 
-For example, given a virtual memory of `4 GB`, a page size of `4 KB`, and a single-entry size of `4 bytes`, the corresponding overall size of the page table is `(4 GB / 4 KB) × 4 bytes = 4 MB` per process.
+For example, given a virtual memory of `4 GB`, a page size of `4 KB`, and a single-entry size of `4 bytes`, the corresponding overall size of the page table is $\left(\frac{4\,\mathrm{GB}}{4\,\mathrm{KB}}\right) \times 4\,\text{bytes} = 4\,\mathrm{MB}$ per process.
   * ***N.B.*** A given process might actually use ***less*** than `4 MB` of virtual memory (because most of the pages are unused in such a process), however, the page table must still nevertheless have size `4 MB` in such a flat-page-table configuration.
 
 Therefore, an apparent ***problem*** with flat page tables is that the corresponding page table is considerably large relative to a given process's actual usage of its available virtual memory.
 
-Another ***problem*** with flat page tables is that if the virtual memory is a `64 bit` address space (i.e., the corresponding virtual memory is `2^64 bytes`), then the corresponding page table size now ***explodes*** to `4 MB * 2^32` per process (which is ***much larger*** than the available memory)!
+Another ***problem*** with flat page tables is that if the virtual memory is a `64 bit` address space (i.e., the corresponding virtual memory is $2^{64}\,\text{bytes}$), then the corresponding page table size now ***explodes*** to $4\,\mathrm{MB} \times 2^{32}$ per process (which is ***much larger*** than the available memory)!
   * Correspondingly, such a page table cannot fit in memory at all to begin with (i.e., for a *single* process, let alone *multiple* processes running simultaneously).
 
 Nevertheless, modern processors *do* in fact operate on such a large virtual address space. To reconcile this problem, the page table must be reorganized to accommodate this accordingly, which will be discussed shortly.
@@ -316,7 +316,7 @@ What is the total size of the page tables for the two processes in the system?
 
 ***Explanation***:
 
-The overall size of the page table per process is `[2^32 virtual addresses / 4*(2^10) page size] × 8 bytes per entry = 8 * 2^20`. Furthermore, there are two processes, and thus the total size of the page tables is `2 * 8 * 2^20 = 16 MB`.
+The overall size of the page table per process is $\left[\frac{2^{32}\,\text{virtual addresses}}{4 \times (2^{10})\,\text{page size}}\right] \times 8\,\text{bytes per entry} = 8 \times 2^{20}$. Furthermore, there are two processes, and thus the total size of the page tables is $2 \times 8 \times 2^{20} = 16\,\mathrm{MB}$.
 
 ***N.B.*** The respective virtual-memory address space usages of the processes (i.e., `1 MB` and `1 GB`) is inconsequential here, because a flat page table will have an entry for ***every*** possible page irrespectively of a given process's ***actual*** memory usage. Furthermore, the available **physical memory** is similarly inconsequential here (since anything in excess of this will simply be stored on hard disk). Instead, the ***critical factor*** here is the **per-entry size** (i.e., `8 bytes` in this case), as this dictates the size of the physical address which can be accommodated by the system (i.e., up to a `64 bit` physical addresses in this case). Such an arrangement in turn allows to expand its memory as necessary (e.g., by adding additional physical memory modules).
 
@@ -339,7 +339,7 @@ The fundamental **problem** with flat page tables is that their ***size*** is di
   * The overall size of the page table should be proportional to the amount of memory used at run-time
   * The page table should be amenable to working with `64 bit` virtual addresses, as long as the `64 bit` program in question is not actually using *all* of this virtual address space during run-time (which in practice is virtually impossible/impractical)
 
-The ***premise*** behind the operation of multi-level pages has to do with how the **virtual address space** is actually used by the applications. Recall (cf. Section 5) that from the application's perspective, it "perceives" an addressable (virtual) address memory space of `2^64` addresses (as in the figure shown above).
+The ***premise*** behind the operation of multi-level pages has to do with how the **virtual address space** is actually used by the applications. Recall (cf. Section 5) that from the application's perspective, it "perceives" an addressable (virtual) address memory space of $2^{64}$ addresses (as in the figure shown above).
 
 However, in reality, the running application only allocates a small subset of this address space with corresponding regions (e.g., `code`, `data`, `heap`, `stack`, etc.). What's more is that even if these regions are several GB apiece, in a `64 bit` virtual address space, there will still be many, many TB worth of ***unused*** addresses within the virtual address space itself. In a flat page table, there is still a page table entry for ***each*** of these addresses, including the (many) unused ones.
 
@@ -389,13 +389,13 @@ To understand the net benefit of multi-level page tables with respect to "saving
 <img src="./assets/13-028.png" width="650">
 </center>
 
-Consider an example consisting of a small virtual address (as in the figure shown above), comprised of `4 bits` for the page number and `4 bits` for the offset. In a corresponding flat page table, `2^4 = 16` entries (numbered `0` through `15`, inclusive) are required to address the page table. Indexing in this manner will yield a frame number from the flat page table, as before.
+Consider an example consisting of a small virtual address (as in the figure shown above), comprised of `4 bits` for the page number and `4 bits` for the offset. In a corresponding flat page table, $2^{4} = 16$ entries (numbered `0` through `15`, inclusive) are required to address the page table. Indexing in this manner will yield a frame number from the flat page table, as before.
 
 <center>
 <img src="./assets/13-029.png" width="650">
 </center>
 
-In a **two-level page table** (as in the figure shown above), the `4 bit` page number is split into two `2 bit` sections. Correspondingly, the same/equivalent virtual address is still comprised of `4 bit` page numbers, however, the `2 bit` outer region of the page number indexes into a `2^2 = 4` entries **outer page table**, with each entry pointing to a `2^2 = 4` entry **inner page table**.
+In a **two-level page table** (as in the figure shown above), the `4 bit` page number is split into two `2 bit` sections. Correspondingly, the same/equivalent virtual address is still comprised of `4 bit` page numbers, however, the `2 bit` outer region of the page number indexes into a $2^{2} = 4$ entries **outer page table**, with each entry pointing to a $2^{2} = 4$ entry **inner page table**.
 
 <center>
 <img src="./assets/13-030.png" width="650">
@@ -435,30 +435,30 @@ Given these characteristics, let us now compare/contrast the flat page table siz
 
 In the flat page table, there is one entry for each possible page. Accordingly, this gives:
 
-```
-(2^32 pages) / (4 * 2^10 bytes per page table entry) = 2^20 entries
-```
+$$
+\frac{2^{32}\,\text{pages}}{4 \times 2^{10}\,\text{bytes per page table entry}} = 2^{20}\,\text{entries}
+$$
 
 Therefore, the ***total size*** of the flat page table is:
 
-```
-(2^20 entries) × (8 bytes per page table entry) = 8 MB
-```
+$$
+(2^{20}\,\text{entries}) \times (8\,\text{bytes per page table entry}) = 8\,\mathrm{MB}
+$$
 
 Conversely, in the two-level page table, first we must determine the total number of inner page tables there are across the two aforementioned address-space regions.
 
 Note that the virtual address is composed of the following regions (as in the figure shown above):
-  * `10 bit` outer page number region to index into the `1024` entry outer page table (i.e., `log_2(1024) = 10`)
-  * `10 bit` inner page number region to index into the `1024` entry inner page tables (i.e., `log_2(1024) = 10`)
+  * `10 bit` outer page number region to index into the `1024` entry outer page table (i.e., $\log_2(1024) = 10$)
+  * `10 bit` inner page number region to index into the `1024` entry inner page tables (i.e., $\log_2(1024) = 10$)
   * `12 bit` offset to index into the `4 KB` page
 
-***N.B.*** This correspondingly comprises a `32 bit` address (i.e., `10 + 10 + 12`), as per the original specification.
+***N.B.*** This correspondingly comprises a `32 bit` address (i.e., $10 + 10 + 12$), as per the original specification.
 
 Given these virtual address bits regions, the outer page table will be ***sized*** as follows:
 
-```
-(2^10 entries) × (8 bytes per page table entry) = 8 KB
-```
+$$
+(2^{10}\,\text{entries}) \times (8\,\text{bytes per page table entry}) = 8\,\mathrm{KB}
+$$
 
 Now, the question is: Which of these outer page table entries need to point to actual inner page table entries, with the other remaining entries indicating no inner page table?
 
@@ -485,15 +485,19 @@ For the respective page number regions (i.e., highest `10` least significant bit
   * bottom region → `1111 1111 11...` (last outer page table entry)
 
 Correspondingly, this will require two distinct entries in the outer page table, representing each respective region (and corresponding inner page table), while the remaining outer page table entries will be empty/unused.
-  * ***N.B.*** There are `1024` entries in the outer page table, thus these require only `2` of these outer page table entries to be used (i.e., the remaining `1024 - 2 = 1022` are empty/unused).
+  * ***N.B.*** There are `1024` entries in the outer page table, thus these require only `2` of these outer page table entries to be used (i.e., the remaining $1024 - 2 = 1022$ are empty/unused).
 
 With respect to sizing of the inner page tables, this gives:
 
-```
-(2 inner page tables) × (2^10 entries) × (8 bytes per page table entry) = 16 KB
-```
+$$
+\begin{aligned}
+&(2\,\text{inner page tables}) \times (2^{10}\,\text{entries}) \\
+&\quad {}\times (8\,\text{bytes per page table entry}) \\
+&= 16\,\mathrm{KB}
+\end{aligned}
+$$
 
-Combining this with the outer page table size (`8 KB`), this gives a cumulative size of `16 KB + 8 KB = 24 KB` for the two-level page table (cf. `8 MB` for the equivalent flat page table). Given this substantial reduction in size (i.e., relative to the equivalent flat page table), multi-level page tables are almost exclusively used in modern processors, especially when dealing with a `64 bit` virtual address space (for which an equivalent flat page table is much larger than what can actually fit in physical memory).
+Combining this with the outer page table size (`8 KB`), this gives a cumulative size of $16\,\mathrm{KB} + 8\,\mathrm{KB} = 24\,\mathrm{KB}$ for the two-level page table (cf. `8 MB` for the equivalent flat page table). Given this substantial reduction in size (i.e., relative to the equivalent flat page table), multi-level page tables are almost exclusively used in modern processors, especially when dealing with a `64 bit` virtual address space (for which an equivalent flat page table is much larger than what can actually fit in physical memory).
 
 ## 17. Four-Level Page Table Quiz and Answers
 
@@ -505,11 +509,11 @@ Consider a four-level page table characterized as follows:
   * `64 bit` virtual address space
   * `64 KB` page size
   * `8 bytes` per page table entry
-  * the program uses virtual memory addressed in address-space regions `0` through `4 GB` (`4 * 2^30 = 2^32`) only
+  * the program uses virtual memory addressed in address-space regions `0` through `4 GB` ($4 \times 2^{30} = 2^{32}$) only
   * the page number is split equally (i.e., the bits of the page-number region of the virtual address are divided into four equal groups for accessing the constituent page tables)
 
 What is the equivalent flat page table size?
-  * `2^51` entries
+  * $2^{51}$ entries
 
 What is the size of the four-level page table?
   * `608 KB`
@@ -517,51 +521,57 @@ What is the size of the four-level page table?
 ***Answer and Explanation***:
 
 Per the table characteristics, there are:
-  * `2^64` addresses/entries in the virtual address space
-  * `64 * 2^10 = 2^16 bytes` per page
+  * $2^{64}$ addresses/entries in the virtual address space
+  * $64 \times 2^{10} = 2^{16}\,\text{bytes}$ per page
 
 Therefore, in the virtual address space, there are:
 
-```
-(2^64 entries) / (2^16 bytes per page) = 2^48 pages
-```
+$$
+\frac{2^{64}\,\text{entries}}{2^{16}\,\text{bytes per page}} = 2^{48}\,\text{pages}
+$$
 
-Correspondingly, for the ***flat*** page table, the size is (via `8 = 2^3 bytes` per page table entry):
+Correspondingly, for the ***flat*** page table, the size is (via $8 = 2^{3}\,\text{bytes}$ per page table entry):
 
-```
-(2^48 pages) × (2^3 bytes per page table entry) = 2^51 bytes
-```
-* ***N.B.*** This is an enormously sized page table (i.e., `2048 TB = 2 PB`).
+$$
+(2^{48}\,\text{pages}) \times (2^{3}\,\text{bytes per page table entry}) = 2^{51}\,\text{bytes}
+$$
 
-As for the ***four-level*** page table, the `64 bit` is split into four equally sized constituent regions of `(48 pages)/4 = 12 bits` apiece, to correspondingly index into the four levels of page tables.
+* ***N.B.*** This is an enormously sized page table (i.e., $2048\,\mathrm{TB} = 2\,\mathrm{PB}$).
 
-To determine the overall page table size, the easiest way to accomplish this is to first determine the number of innermost page tables required for the program in question. Accordingly, `4 GB = 2^32 bytes` worth of memory is required for the program itself, corresponding to:
+As for the ***four-level*** page table, the `64 bit` is split into four equally sized constituent regions of $\frac{48\,\text{pages}}{4} = 12\,\text{bits}$ apiece, to correspondingly index into the four levels of page tables.
 
-```
-(2^32 entries) / (2^16 bytes per page) = 2^16 pages
-```
+To determine the overall page table size, the easiest way to accomplish this is to first determine the number of innermost page tables required for the program in question. Accordingly, $4\,\mathrm{GB} = 2^{32}\,\text{bytes}$ worth of memory is required for the program itself, corresponding to:
 
-One innermost page table comprises `2^12` entries. Consequently, the total number of these innermost page tables is therefore:
+$$
+\frac{2^{32}\,\text{entries}}{2^{16}\,\text{bytes per page}} = 2^{16}\,\text{pages}
+$$
 
-```
-(2^16 pages) / (2^12 entries per page) = 2^4 = 16 innermost page tables
-```
+One innermost page table comprises $2^{12}$ entries. Consequently, the total number of these innermost page tables is therefore:
 
-At the next page table level, the corresponding number of page table entries pointing to these `16` innermost page tables is simply `1` by inspection, since the available sizing is up to `2^12` entries (per aforementioned "equally sized" `12 bit` regions of the virtual address), which is plentifully sufficient to address only `16 = 2^4` of these innermost page tables. 
+$$
+\frac{2^{16}\,\text{pages}}{2^{12}\,\text{entries per page}} = 2^{4} = 16\,\text{innermost page tables}
+$$
+
+At the next page table level, the corresponding number of page table entries pointing to these `16` innermost page tables is simply `1` by inspection, since the available sizing is up to $2^{12}$ entries (per aforementioned "equally sized" `12 bit` regions of the virtual address), which is plentifully sufficient to address only $16 = 2^{4}$ of these innermost page tables.
 
 Generalizing in this manner, the page table sizes (from *outermost* to *innermost*, respectively) are as follows (as in the figure shown above):
-  * (*outermost*) `1` entry used of `2^12 = 1024` available
-  * `1` entry used of `2^12 = 1024` available
-  * `16` entries used of `2^12 = 1024` available
-  * (*innermost*) `16 * 2^12 = 2^16` entries used of `16 * 2^12 = 2^16` available
+  * (*outermost*) `1` entry used of $2^{12} = 1024$ available
+  * `1` entry used of $2^{12} = 1024$ available
+  * `16` entries used of $2^{12} = 1024$ available
+  * (*innermost*) $16 \times 2^{12} = 2^{16}$ entries used of $16 \times 2^{12} = 2^{16}$ available
 
 Accordingly, the cumulative size of this four-level page table configuration is:
 
-```
-[1 + 1 + 1 + 16 page tables] × [(2^12 page table entries) * (2^3 bytes per page table entry)] = [19 page tables] × [2^15 bytes per page table] = 608 KB
-```
+$$
+\begin{aligned}
+&[1 + 1 + 1 + 16\,\text{page tables}] \\
+&\quad {}\times [(2^{12}\,\text{page table entries}) \times (2^{3}\,\text{bytes per page table entry})] \\
+&= [19\,\text{page tables}] \times [2^{15}\,\text{bytes per page table}] \\
+&= 608\,\mathrm{KB}
+\end{aligned}
+$$
 
-***N.B.*** This is substantially less than the corresponding flat page table (cf. `2^51 bytes`). Correspondingly, this is why practically all modern processors use multi-level page tables accordingly (typically, at least `3` levels of paging).
+***N.B.*** This is substantially less than the corresponding flat page table (cf. $2^{51}\,\text{bytes}$). Correspondingly, this is why practically all modern processors use multi-level page tables accordingly (typically, at least `3` levels of paging).
 
 ## 18. Choosing the Page Size
 
@@ -652,9 +662,9 @@ How many cycles are required for a load operation (e.g., `LW R1, 4(R2)`) if usin
 
 Note that in a three-level page table, the `10` cycles requirement for memory access applies to *each* of these levels. Given this, the overall cycles requirement is as follows:
 
-```
-1 + 3×10 + 1 + (1 - 0.90)×10 = 33
-```
+$$
+1 + 3 \times 10 + 1 + (1 - 0.90) \times 10 = 33
+$$
 
 Of these `33` cycles, `30` are required just to access the page table!
 
@@ -673,10 +683,11 @@ Given this change, how many cycles are required for a load operation (e.g., `LW 
 
 With cached page tables, the per-level access is reduced, and thus the overall cycles requirement is now updated as follows:
 
-```
-1 + 3×[1 + (1 - 0.90)×10] + 1 + (1 - 0.90)×10 = 9
-```
-  * ***N.B.*** cf. factor `3×[1 + (1 - 0.90)×10] = 6` (cached) vs. `3×10 = 30` (not cached, from previous quiz in Section 20). This factor accounts for the virtual-to-physical address translation.
+$$
+1 + 3 \times [1 + (1 - 0.90) \times 10] + 1 + (1 - 0.90) \times 10 = 9
+$$
+
+  * ***N.B.*** cf. factor $3 \times [1 + (1 - 0.90) \times 10] = 6$ (cached) vs. $3 \times 10 = 30$ (not cached, from previous quiz in Section 20). This factor accounts for the virtual-to-physical address translation.
 
 As this example demonstrates, virtual-to-physical address translation is still relatively expensive with cached page tables.
 
@@ -762,16 +773,16 @@ How many translation look-aside buffer (TLB) entries should be used to achieve s
     * `CORRECT`
   * `64` to `32768`
     * `INCORRECT`
-  * `< 64`
+  * $< 64$
     * `INCORRECT`
-  * `> 256`
+  * $> 256$
     * `INCORRECT`
 
 ***Explanation***:
 
-If the processor is only accessing up to `32 KB` of memory via the cache, then the translation look-aside buffer (TLB) must cover this same amount of memory as the cache, i.e., correspondingly `8` pages (via `32 KB cache / 4 KB per page = 8 pages`).
+If the processor is only accessing up to `32 KB` of memory via the cache, then the translation look-aside buffer (TLB) must cover this same amount of memory as the cache, i.e., correspondingly `8` pages (via $\frac{32\,\text{KB cache}}{4\,\text{KB per page}} = 8\,\text{pages}$).
 
-Correspondingly, `< 64` entries seems like the most appropriate choice, however, if the processor is not accessing *all* of the data in *each* of the pages, then this will require *more* pages to otherwise cover the *same* amount of `32 KB` cache memory, because in the cache (with a block size of `64 bytes`) this will fit `512` different blocks (i.e., `32 KB cache / 64 bytes per block = 512 blocks`, via `32 KB = 2^15 bytes = 32768 bytes`), which in turn can be spread across the entire cache memory. Conversely, with `8` entries in the translation look-aside buffer (TLB), only *eight* different pages can be accessed at any given time, while these `512` blocks in question could in principle be located in `512` different/distinct pages.
+Correspondingly, $< 64$ entries seems like the most appropriate choice, however, if the processor is not accessing *all* of the data in *each* of the pages, then this will require *more* pages to otherwise cover the *same* amount of `32 KB` cache memory, because in the cache (with a block size of `64 bytes`) this will fit `512` different blocks (i.e., $\frac{32\,\text{KB cache}}{64\,\text{bytes per block}} = 512\,\text{blocks}$, via $32\,\mathrm{KB} = 2^{15}\,\text{bytes} = 32768\,\text{bytes}$), which in turn can be spread across the entire cache memory. Conversely, with `8` entries in the translation look-aside buffer (TLB), only *eight* different pages can be accessed at any given time, while these `512` blocks in question could in principle be located in `512` different/distinct pages.
 
 Therefore, in this case, the translation look-aside buffer (TLB) must have up to `512` different entries in order to ensure a hit rate on par with the cache.
   * In reality, the number of entries required for a parity hit rate with the cache will be somewhere in this range, i.e., between `8` and `512` entries.
@@ -822,16 +833,16 @@ And in the L2 TLB, how many TLB hits and misses occur?
 
 ***Explanation***:
 
-Firstly, the amount of pages can be determined as follows (via `1 MB = 2^20 bytes` for the array in question):
+Firstly, the amount of pages can be determined as follows (via $1\,\mathrm{MB} = 2^{20}\,\text{bytes}$ for the array in question):
 
-```
-2^20 bytes / (4 * 2^10 bytes per page) = 2^8 pages = 256 pages
-```
+$$
+\frac{2^{20}\,\text{bytes}}{4 \times 2^{10}\,\text{bytes per page}} = 2^{8}\,\text{pages} = 256\,\text{pages}
+$$
 
 Once the first-byte array access occurs, there is both an L1 TLB miss and an L2 TLB miss, since the TLBs are initially empty. Consequently, a translation will be generated and subsequently placed in both TLBs.
 
 Next, when accessing the second byte of the array, there is a TLB hit because that byte is in the *same* page as the previous byte. Therefore, after the initial (i.e., first-byte) TLB miss, there will be subsequent TLB hits for the remainder of the same corresponding `4 KB` page.
-  * Correspondingly, in the initial sweep-through of the array, there will be `256` L1 TLB misses (i.e., one per page) and `(4096 - 1)*256 = 1,048,320` L1 TLB hits.
+  * Correspondingly, in the initial sweep-through of the array, there will be `256` L1 TLB misses (i.e., one per page) and $(4096 - 1) \times 256 = 1{,}048{,}320$ L1 TLB hits.
 
 After this initial sweep-through, the L1 TLB contains the entries for the second half of the array, because the full array requires `256` pages, but the L1 TLB only contains `128` entries. However, the L2 TLB contains the mappings for the *entire* array, since it has sufficient size (i.e., `1024` entries) to hold entries for these `256` pages.
 
@@ -841,10 +852,10 @@ In summary:
 
 | Array sweep-through iteration | L1 TLB hits | L1 TLB misses | L2 TLB hits* | L2 TLB misses |
 |:--:|:--:|:--:|:--:|:--:|
-| Initial Iteration | `(4096 - 1)*256 = 1,048,320` | `256` | `0` | `256` |
-| Cumulative (Iterations 1-10) | `10*(4096 - 1)*256 = 10,483,200` | `10*256 = 2560` | `(10 - 1)*256 = 2304` | `256 + 9*0 = 256` |
+| Initial Iteration | $(4096 - 1) \times 256 = 1{,}048{,}320$ | `256` | `0` | `256` |
+| Cumulative (Iterations 1-10) | $10 \times (4096 - 1) \times 256 = 10{,}483{,}200$ | $10 \times 256 = 2560$ | $(10 - 1) \times 256 = 2304$ | $256 + 9 \times 0 = 256$ |
 
-  * ****N.B.*** With respect to the L2 TLB hits, in the initial iteration of array sweep-through, there are no hits because this is covered by the L1 TLB's hits (i.e., in this first iteration, the L2 TLB is simply populated), however, in the subsequent (i.e., `10 - 1 = 9`) iterations, the L2 TLB covers for the corresponding L1 TLB's per-iterative-sweep-through misses.
+  * ****N.B.*** With respect to the L2 TLB hits, in the initial iteration of array sweep-through, there are no hits because this is covered by the L1 TLB's hits (i.e., in this first iteration, the L2 TLB is simply populated), however, in the subsequent (i.e., $10 - 1 = 9$) iterations, the L2 TLB covers for the corresponding L1 TLB's per-iterative-sweep-through misses.
 
 ## 27. Lesson Outro
 

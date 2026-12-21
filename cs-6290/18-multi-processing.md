@@ -16,9 +16,9 @@ This lesson will describe what occurs when more than one thread (or process) is 
 | Parallel machine classification | Quantity of instruction streams | Quantity of data streams | Comment |
 |:--:|:--:|:--:|:--:|
 | single instruction, single data (SISD) | `1` | `1` | This is a conventional **uni-processor** (i.e., single-core machine), as described previously in this course |
-| single instruction, multiple data (SIMD) | `1` | `>1` | This involves only a single program counter executing the single instruction stream, however, it operates on multiple data streams. A typical example is so called **vector processors**, which executes on simultaneous vector values (rather than single scalar values) in a single program involving corresponding vector operations (e.g., vector addition). Modern processors also have **multimedia extensions** (e.g., SSE, MMX, etc.) which fall under this classification.  |
-| multiple instruction, single data (MISD) | `>1` | `1` | This involves several program executing simultaneously, all operating on the *same* data stream. This is a relatively rare configuration, however, a relevant example is a **stream processor** (which performs step-wise/stage-wise processing of the data stream). |
-| multiple instruction, multiple data (MIMD) | `>1` | `>1` | This is a bona fide **multi-processor**, whereby each processor has its own independent program counter, etc., with each independently operating on its own data stream. |
+| single instruction, multiple data (SIMD) | `1` | $>1$ | This involves only a single program counter executing the single instruction stream, however, it operates on multiple data streams. A typical example is so called **vector processors**, which executes on simultaneous vector values (rather than single scalar values) in a single program involving corresponding vector operations (e.g., vector addition). Modern processors also have **multimedia extensions** (e.g., SSE, MMX, etc.) which fall under this classification.  |
+| multiple instruction, single data (MISD) | $>1$ | `1` | This involves several program executing simultaneously, all operating on the *same* data stream. This is a relatively rare configuration, however, a relevant example is a **stream processor** (which performs step-wise/stage-wise processing of the data stream). |
+| multiple instruction, multiple data (MIMD) | $>1$ | $>1$ | This is a bona fide **multi-processor**, whereby each processor has its own independent program counter, etc., with each independently operating on its own data stream. |
 
 Most processors today are classified as multiple instruction, multiple data (MIMD), corresponding to the commonly used **multi-core processors**. Correspondingly, these multi-core processors are the focus of this lesson accordingly.
 
@@ -33,7 +33,7 @@ So, then, why use multi-processors at all, rather than simply using uni-processo
 Firstly, note that modern uni-processors are already approximately 4-wide to 6-wide. By this point, it is advantageous to switch to multi-processors, because beyond this point, there are diminishing returns in making a uni-processor even wider (i.e., executing 6 to 8 instructions per cycle or so will not be as dramatic of a performance improvement as previously increasing from 2 to 4 or so).
   * The diminishing returns are a direct consequence of Amdahl's law (cf. Lesson 2), where there is more improvement in programs which benefit from this increase in width (e.g., those which are inherently parallel) but not otherwise in those which do not (e.g., those which have a lot of dependencies which effectively "serialize" the overall program).
 
-Additionally, another issue with uni-processors is that if they are designed to be faster by increasing the frequency, this requires a corresponding raise in voltage, which in turn increases the power consumption dramatically (proportionally to `f×V^2`, cf. Lesson 1). Beyond a certain level, this increased power consumption will preclude an practical usage of the processor, as it will overheat from this overloaded power consumption.
+Additionally, another issue with uni-processors is that if they are designed to be faster by increasing the frequency, this requires a corresponding raise in voltage, which in turn increases the power consumption dramatically (proportionally to $f \times V^{2}$, cf. Lesson 1). Beyond a certain level, this increased power consumption will preclude an practical usage of the processor, as it will overheat from this overloaded power consumption.
 
 Nevertheless, despite these drawbacks with uni-processors, Moore's law has persisted into the modern day, with a doubling of transistors every 18 months, for the same cost and area as previously. In order to achieve this continued improvement, the number of cores have been doubled every 18 months accordingly, which allows to have cores which are not individually wider or individually faster, but rather still provide an overall increase in the transistor density (and correspondingly improved computational performance of the processor chip).
   * However, a key **caveat** here is that this assumes that ***all*** of the cores can be used. Conversely, if a program only uses a single thread of a single core, then this doubling is inconsequential. Therefore it is necessary to design programs to exploit this parallelism in order to maximize the potential performance of these multi-core processors.
@@ -48,42 +48,52 @@ Put another way, multi-processors exist today not necessarily because a doubling
 
 Suppose that the following improvement is made in a single processor core:
 
-| Generation | Area (cm<sup>2</sup>) | Instructions per cycle | Power consumption (W, at 2 GHz) |
+| Generation | Area ($\mathrm{cm}^2$) | Instructions per cycle | Power consumption (W, at 2 GHz) |
 |:--:|:--:|:--:|:--:|
 | Old | `2` | `2.5` | `100` |
 | New | `1` | `2.5` | `50` |
 
 Given this newer-generation processor, analyze the following two alternatives for a subsequent processor design.
 
-In the first alternative, create a better *single* core, characterized by `2 cm^2` total area, `3.5` instructions per cycle, and `75 W` power consumption (at 2 GHz). For this alternative:
+In the first alternative, create a better *single* core, characterized by $2\,\mathrm{cm}^{2}$ total area, `3.5` instructions per cycle, and `75 W` power consumption (at 2 GHz). For this alternative:
   * At 100 W power consumption, what speed/frequency can it achieve?
     * `2.2 GHz`
   * And what is the speedup relative to the older-generation processor?
     * `1.54`
   
-In the second alternative, assemble the processor chip from two of these newer-generation cores, characterized by `2 cm^2` total area, `2.5` instructions per cycle on each core, and `50 W` power consumption (at 2 GHz) on each core (i.e., `100 W` total).
+In the second alternative, assemble the processor chip from two of these newer-generation cores, characterized by $2\,\mathrm{cm}^{2}$ total area, `2.5` instructions per cycle on each core, and `50 W` power consumption (at 2 GHz) on each core (i.e., `100 W` total).
   * What is the speedup relative to the older-generation processor, assuming that the same/equivalent "old work" can be divided equally among the two constituent "new" cores?
     * `2`
 
 ***Explanation***:
 
-With respect to the first alternative, since the dynamic power is proportional to `f×V^2` (cf. Lesson 1), and furthermore the voltage is proportional to `f` (i.e., `f×V^2 = f×(f)^2 = f^3`), then this implies:
+With respect to the first alternative, since the dynamic power is proportional to $f \times V^{2}$ (cf. Lesson 1), and furthermore the voltage is proportional to $f$ (i.e., $f \times V^{2} = f \times (f)^{2} = f^{3}$), then this implies:
 
-```
-f_new = (P_new / P_old)^(1/3) × f_old = (100 W / 75 W)^(1/3) × (2 GHz) = (1.1) × (2 GHz) = 2.2 GHz
-```
+$$
+\begin{aligned}
+f_{\text{new}} &= \left(\frac{P_{\text{new}}}{P_{\text{old}}}\right)^{1/3} \times f_{\text{old}} \\
+&= \left(\frac{100\,\mathrm{W}}{75\,\mathrm{W}}\right)^{1/3} \times (2\,\mathrm{GHz}) \\
+&= (1.1) \times (2\,\mathrm{GHz}) = 2.2\,\mathrm{GHz}
+\end{aligned}
+$$
 
 Furthermore, the speedup of the first alternative relative to the older-generation processor is determined as follows:
 
-```
-(2.2 GHz / 2.0 GHz) × (3.5 IPC / 2.5 IPC) × (1 # new instructions / 1 # old instructions) = (1.1) × (1.4) × (1) = 1.54
-```
+$$
+\begin{aligned}
+&\left(\frac{2.2\,\mathrm{GHz}}{2.0\,\mathrm{GHz}}\right) \times \left(\frac{3.5\,\mathrm{IPC}}{2.5\,\mathrm{IPC}}\right) \times \left(\frac{1\,\text{\# new instructions}}{1\,\text{\# old instructions}}\right) \\
+&= (1.1) \times (1.4) \times (1) = 1.54
+\end{aligned}
+$$
 
 Conversely, with respect to the second alternative, the speedup relative to the older-generation processor is determined as follows:
 
-```
-(2.0 GHz / 2.0 GHz) × [(2.5 + 2.5 IPC) / 2.5 IPC] × (1 # new instructions / 1 # old instructions) = (1.0) × (2.0) × (1) = 2.0
-```
+$$
+\begin{aligned}
+&\left(\frac{2.0\,\mathrm{GHz}}{2.0\,\mathrm{GHz}}\right) \times \left[\frac{2.5 + 2.5\,\mathrm{IPC}}{2.5\,\mathrm{IPC}}\right] \times \left(\frac{1\,\text{\# new instructions}}{1\,\text{\# old instructions}}\right) \\
+&= (1.0) \times (2.0) \times (1) = 2.0
+\end{aligned}
+$$
 
 As this demonstrates, two cores are achieving a higher speedup relatively to a single-core "additionally improved" single-core processor.
   * ***N.B.*** A strong ***caveat*** here is that in order to achieve this "enhanced" speedup, the programs running on this dual-core processor must be amenable to parallelization in order to "divide up" this work appropriately to effectively leverage this parallelization.
@@ -426,10 +436,10 @@ With respect to ***hardware cost***, this can be summarized as follows (on a rel
 
 | Configuration | Cost | Comment |
 |:--:|:--:|:--:|
-| No multi-threading | `1×` | (N/A) |
-| Chip multi-core processor (CMP) | `2×` | Requires a separate dedicated (physical) core |
-| Fine-grain multi-threading | `1.05×` | The incremental/additional hardware cost is relatively small, requiring a slightly more complicated fetch stage (for selection among the thread-dedicated program counters) and a slightly more complicated register file (to maintain thread-dedicated architecture register files) |
-| Simultaneous multi-threading (SMT) | `1.1×` | The incremental/additional hardware cost is relatively small, as while the processor scheduler is similar to a no-multi-threading equivalent (after register renaming, etc.), but with additional overhead introduced in order to select instructions from among the multiple threads for subsequent scheduling in the per-cycle scheduling window. Additionally, in order to commit, the corresponding instruction must be determined accordingly. |
+| No multi-threading | $1 \times$ | (N/A) |
+| Chip multi-core processor (CMP) | $2 \times$ | Requires a separate dedicated (physical) core |
+| Fine-grain multi-threading | $1.05 \times$ | The incremental/additional hardware cost is relatively small, requiring a slightly more complicated fetch stage (for selection among the thread-dedicated program counters) and a slightly more complicated register file (to maintain thread-dedicated architecture register files) |
+| Simultaneous multi-threading (SMT) | $1.1 \times$ | The incremental/additional hardware cost is relatively small, as while the processor scheduler is similar to a no-multi-threading equivalent (after register renaming, etc.), but with additional overhead introduced in order to select instructions from among the multiple threads for subsequent scheduling in the per-cycle scheduling window. Additionally, in order to commit, the corresponding instruction must be determined accordingly. |
 
 ### 17. Simultaneous Multi-Threading vs. Dual-Core Quiz and Answers
 
@@ -533,8 +543,8 @@ A key ***benefit*** of a shared cache is that there is ***fast*** data sharing a
   * For example, when thread `0` stores data (i.e., `SW A`) which is subsequently loaded by thread `1` (i.e., `LD A`), this can be performed with respect to the shared cache (i.e., in a direct manner), which is generally conducive to cache hits, etc.
 
 Conversely, a key ***drawback*** of a shared cache is that the cache capacity (and cache associativity) is shared by ***all*** of the threads.
-  * Correspondingly, if the relationship between the working sets (`WS`) among the threads is `WS(T0) + WS(T1) - WS(T0, T1) > size(cache)` (i.e., the cache size is exceeded by the respecting working sets' collective usage), then **cache thrashing** can result, whereby this thread-wise data exceeds the capacity of the shared cache, resulting in consequent sustained cache misses.
-  * Furthermore, if individually `WS(T0) < size(cache)` (while not otherwise performing multi-threaded operations), then this results in a corresponding ***under-utilization*** of the cache capacity relative to an otherwise non-multi-threaded single-thread equivalent, resulting in comparatively ***significantly worse*** performance accordingly.
+  * Correspondingly, if the relationship between the working sets (`WS`) among the threads is $\operatorname{WS}(T_0) + \operatorname{WS}(T_1) - \operatorname{WS}(T_0, T_1) > \operatorname{size}(\text{cache})$ (i.e., the cache size is exceeded by the respecting working sets' collective usage), then **cache thrashing** can result, whereby this thread-wise data exceeds the capacity of the shared cache, resulting in consequent sustained cache misses.
+  * Furthermore, if individually $\operatorname{WS}(T_0) < \operatorname{size}(\text{cache})$ (while not otherwise performing multi-threaded operations), then this results in a corresponding ***under-utilization*** of the cache capacity relative to an otherwise non-multi-threaded single-thread equivalent, resulting in comparatively ***significantly worse*** performance accordingly.
 
 Therefore, a ***key assumption*** of using simultaneous multi-threading effectively in the first place is that the resource utilization is maximized across the threads, particularly with respect to the capacity of the cache itself (i.e., the benefit of interleaved/overlapped execution must exceed the risk of potential cache thrashing and under-utilization).
 

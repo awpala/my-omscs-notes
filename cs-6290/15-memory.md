@@ -227,14 +227,14 @@ Therefore, **destructive reads** from dynamic random access memory (DRAM) amount
 
 Subsequently to this read-then-write approach, the memory cells contain the original/correct values (i.e., `1 0 1 1`) and have been correspondingly **refreshed** (i.e., even if they have been reduced to 90% or so of their original value, they are subsequently restored to the "full" original value on refresh in this manner, thereby permitting subsequent "leak tolerance" prior to a subsequent read-then-write operation).
 
-In this manner, refresh ensures that each row is read periodically. Given a time `T` (denoting the time for the memory cell to lose the value sufficiently to preclude its subsequent recoverability), then each row must be read-and-written within this time period. Furthermore, we cannot rely on the processor to access ***every*** row of memory in this manner simply for this purpose.
+In this manner, refresh ensures that each row is read periodically. Given a time $T$ (denoting the time for the memory cell to lose the value sufficiently to preclude its subsequent recoverability), then each row must be read-and-written within this time period. Furthermore, we cannot rely on the processor to access ***every*** row of memory in this manner simply for this purpose.
   * In fact, with caches, oftentimes certain rows are accessed more frequently than others by the processor, in which case these particular rows are not refreshed in this manner, but rather they occur as cache hits which are subsequently stored in the cache itself instead (and correspondingly "lapsing" in access time with respect to the memory itself).
 
-To resolve this matter, there is a corresponding **refresh row counter**, which is initialized to `0` and subsequently periodically refreshes the respective rows in turn. Correspondingly, if a given row must be refreshed within some **refresh period** `T`, and given `N` such rows, then this refresh operation will occur at a ***frequency*** of:
+To resolve this matter, there is a corresponding **refresh row counter**, which is initialized to `0` and subsequently periodically refreshes the respective rows in turn. Correspondingly, if a given row must be refreshed within some **refresh period** $T$, and given $N$ such rows, then this refresh operation will occur at a ***frequency*** of:
 
-```
-T / N
-```
+$$
+\frac{T}{N}
+$$
 
 Modern dynamic random access memory (DRAM) memory cells are composed of many such rows, but nevertheless have a refresh period of well under `1 second` (i.e., many such refreshes occur on a per-second basis). In fact, this significantly interferes with what can actually be read-and-written, as during a given refresh, an effective read operation cannot be performed during this time.
 
@@ -261,19 +261,19 @@ How many data (non-refresh) reads per second can this memory-array system suppor
 
 ***Explanation***:
 
-One read operation effectively requires `(4 + 10 + 11) ns = 25 ns` (where the `11 ns` interval overlaps with the corresponding `(2 + 4) ns = 6 ns`). In principle, this would allow for up to `(1 read / 25 ns) × (10^9 ns / 1 s) = 4 * 10^10 reads/s`, if ***only*** reads were the necessary operation.
+One read operation effectively requires $(4 + 10 + 11)\,\mathrm{ns} = 25\,\mathrm{ns}$ (where the `11 ns` interval overlaps with the corresponding $(2 + 4)\,\mathrm{ns} = 6\,\mathrm{ns}$). In principle, this would allow for up to $\left(\frac{1\,\text{read}}{25\,\mathrm{ns}}\right) \times \left(\frac{10^{9}\,\mathrm{ns}}{1\,\mathrm{s}}\right) = 4 \times 10^{10}\,\text{reads}/\mathrm{s}$, if ***only*** reads were the necessary operation.
 
-However, there is an additional ***complication*** here: Recall (cf. Section 8) that **refreshes** are also a relevant factor here. Correspondingly, this requires `(1 refresh / 500 μs) × (10^6 μs / 1 s) = 2000 refreshes/s`, and each such refresh must be performed on a per-row basis, which in turn requires a corresponding `25 ns` interval (i.e., the same amount for the refresh as for the read operation, since these cannot occur simultaneously). This correspondingly amounts to:
+However, there is an additional ***complication*** here: Recall (cf. Section 8) that **refreshes** are also a relevant factor here. Correspondingly, this requires $\left(\frac{1\,\text{refresh}}{500\,\mu\mathrm{s}}\right) \times \left(\frac{10^{6}\,\mu\mathrm{s}}{1\,\mathrm{s}}\right) = 2000\,\text{refreshes}/\mathrm{s}$, and each such refresh must be performed on a per-row basis, which in turn requires a corresponding `25 ns` interval (i.e., the same amount for the refresh as for the read operation, since these cannot occur simultaneously). This correspondingly amounts to:
 
-```
-(2000 refreshes/s/row) × (4096 rows) = 8.192 * 10^9 refreshes/s
-```
+$$
+\left(2000\,\text{refreshes}/\mathrm{s}/\text{row}\right) \times (4096\,\text{rows}) = 8.192 \times 10^{9}\,\text{refreshes}/\mathrm{s}
+$$
 
 Therefore, this leaves effectively:
 
-```
-40,000,000 reads/s - 8,192,000 refreshes/s = 31,808,000 non-refresh reads/s
-```
+$$
+40{,}000{,}000\,\text{reads}/\mathrm{s} - 8{,}192{,}000\,\text{refreshes}/\mathrm{s} = 31{,}808{,}000\,\text{non-refresh reads}/\mathrm{s}
+$$
 
 ### 10. Part 3
 
@@ -337,7 +337,7 @@ While a *single* (destructive) read and/or write operation entails all of these 
 <img src="./assets/15-031A.png" width="650">
 </center>
 
-Consider a dynamic random access memory (DRAM) characterized by `32` 1-bit arrays, with each array having a size of `16M` bits (i.e., `2^12 rows × 2^12 bits/row`).
+Consider a dynamic random access memory (DRAM) characterized by `32` 1-bit arrays, with each array having a size of `16M` bits (i.e., $2^{12}\,\text{rows} \times 2^{12}\,\text{bits}/\text{row}$).
 
 Furthermore, the `24-bit` address is evenly divided into `12` bits apiece for the row address and the column address (as in the figure shown above).
   * ***N.B.*** When processor issues a `24-bit` physical address to access the corresponding `32-bit` memory location, each dynamic random access memory (DRAM) chip is fed the corresponding `24-bit` physical address, with the `32` memory chips collectively constituting a `32-bit` memory. For example, one chip might hold bit number `7` from *all* of the words in the `16M` "megaword" memory.
@@ -371,7 +371,7 @@ Note that each array sees the "same" input address, while providing a different 
 
 With respect to the first input address (`F00 F00`), this requires a `10 ns` page open operation, followed by a `2 ns` read operation, and then finally a `5 ns` page close operation.
 
-Since the subsequent input address (`E00 F00`) is on a *different* page, the row address differs. By inspection, this will require an additional `(10 + 2 + 5) ns = 17 ns`.
+Since the subsequent input address (`E00 F00`) is on a *different* page, the row address differs. By inspection, this will require an additional $(10 + 2 + 5)\,\mathrm{ns} = 17\,\mathrm{ns}$.
 
 <center>
 <img src="./assets/15-032A.png" width="150">
@@ -379,9 +379,9 @@ Since the subsequent input address (`E00 F00`) is on a *different* page, the row
 
 Proceeding in this manner (as in the figure shown above), it is readily apparent that the total in-order operation time is therefore:
 
-```
-7 × (17 ns) = 119 ns 
-```
+$$
+7 \times (17\,\mathrm{ns}) = 119\,\mathrm{ns}
+$$
 
 However, observe that there is an inefficiency here imposed by the order due to the occurrence of the rows. This can be improved by grouping common pages together in order to facilitate better fast-page mode accesses with respect to a given page.
 
@@ -405,9 +405,9 @@ By inspection, the remaining two rows (`E04` and `123`, as in the figure shown a
 
 Therefore, with this reordering, the overall operation time is:
 
-```
-[10 + (3 × 2) + 5] + [10 + (2 × 2) + 5] + [17] + [17] ns = 74 ns
-```
+$$
+[10 + (3 \times 2) + 5] + [10 + (2 \times 2) + 5] + [17] + [17]\,\mathrm{ns} = 74\,\mathrm{ns}
+$$
 
 As demonstrated here, such reordering is indeed advantageous when cache misses are sent to memory for retrieval, in order to minimize overall operation time.
 
@@ -433,7 +433,7 @@ Accordingly, the memory latency observed by the cache (i.e., `L3`) entails all o
   * ***N.B.*** There is also additional variation imposed by the channel-wise speeds/frequencies on both ends of the memory controller, which in general may not be uniform.
 
 More recent processor chips integrate the memory controller into a ***single*** chip with the processor chip itself (as denoted by red box in the figure shown above), thereby obviating the need for the front-side bus (which is instead replaced by corresponding on-chip direct wiring) and reducing the bandwidth accordingly.
-  * ***N.B.*** Impressively, the total size of such a chip is on the order of 2×2 cm<sup>2</sup>.
+  * ***N.B.*** Impressively, the total size of such a chip is on the order of $2 \times 2\,\mathrm{cm}^2$.
 
 With such an "integrated chip," the requests can be sent directly through the memory channels to the corresponding dynamic random access memory (DRAM) modules, thereby reducing overall latency accordingly (a corresponding improvement of around 10-30% in practice). However, the corresponding ***cost*** with this configuration is that now the processor chip itself is more tightly coupled to a specific type of dynamic random access memory (DRAM) module, thereby necessitating a relatively high degree of ***standardization*** among these memory modules. Accordingly, the corresponding protocols have indeed increasingly standardized accordingly in tandem with this trend, ultimately a "useful concession" (i.e., at the expense of relatively higher interoperability/flexibility) to improve memory access time.
 

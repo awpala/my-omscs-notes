@@ -75,9 +75,9 @@ SUB R10, R10, R7 # I6
 
 Observe that a dependency chain forms in this program via `R10`. Correspondingly, the instruction-level parallelism (ILP) of this program is as follows:
 
-```
-6 instructions / 6 cycles = 1 instruction/cycle
-```
+$$
+\frac{6\,\text{instructions}}{6\,\text{cycles}} = 1\,\text{instruction}/\text{cycle}
+$$
 
 Perform a tree height reduction on this program, in order to improve instruction-level parallelism (ILP), and compute the correspondingly improved ILP.
 
@@ -115,11 +115,11 @@ Correspondingly, these instructions can be executed as follows:
 
 Therefore, the resulting ILP from this tree height reduction is:
 
-```
-6 instructions / 3 cycles = 2 instructions/cycle
-```
+$$
+\frac{6\,\text{instructions}}{3\,\text{cycles}} = 2\,\text{instructions}/\text{cycle}
+$$
 
-Which is a 2× improvement over the original single-instruction-per-cycle (i.e., dependency-chain-limited) version of the program.
+Which is a $2\times$ improvement over the original single-instruction-per-cycle (i.e., dependency-chain-limited) version of the program.
 
 ## 5. Make Independent Instructions Easier to Find
 
@@ -556,7 +556,7 @@ Loop:
   BNE  R1, R5, Loop # I8
 ```
 
-Therefore, the net change for a once-unrolled loop is to duplicate the looping instructions, and then make corresponding updates to the loop-iterating indexing logic; collectively, this is what is meant by "***unroll once***. By generalization, unrolling `n` times has a corresponding `n + 1` repetition of per-loop work (e.g., unrolling ***twice*** performs ***triple*** per-loop work, unrolling ***thrice*** performs ***quadruple*** per-loop work, etc.).
+Therefore, the net change for a once-unrolled loop is to duplicate the looping instructions, and then make corresponding updates to the loop-iterating indexing logic; collectively, this is what is meant by "***unroll once***. By generalization, unrolling $n$ times has a corresponding $n + 1$ repetition of per-loop work (e.g., unrolling ***twice*** performs ***triple*** per-loop work, unrolling ***thrice*** performs ***quadruple*** per-loop work, etc.).
   * ***N.B.*** By corollary, the "baseline loop" is effectively ***not unrolled*** (i.e., unrolled "***zero***" times, but ***not*** unrolled *once*, i.e., beware not to mix up the concepts of the loop logic itself vs. the corresponding level of unrolling!).
 
 ## 11-13. Loop Unrolling Benefits
@@ -572,22 +572,28 @@ Now, let's consider the ***benefits*** of loop unrolling, as discussed in turn i
 The first benefit of loop unrolling is a **reduction** in the overall number of program instructions.
 
 Recall from the previous section (cf. Section 9) that the corresponding unrolled-once loop (as in the figure shown above) yielded a reduction from:
- ```
- 5 instructions per iteration × 1000 loop iterations = 5000 instructions
- ```
+
+$$
+5\,\text{instructions per iteration} \times 1000\,\text{loop iterations} = 5000\,\text{instructions}
+$$
 
 to:
-```
-8 instructions per iteration × 500 loop iterations = 4000 instructions
-```
+
+$$
+8\,\text{instructions per iteration} \times 500\,\text{loop iterations} = 4000\,\text{instructions}
+$$
 
 This is a considerable reduction in the number of instructions required to perform this loop. This is accomplished here by reducing the **looping overhead** (i.e., trailing instructions `ADDI` and `BNE` to iterate to the next loop, which are only applied to half as many iterations with the once-unrolled modification).
 
 Recall the iron law (cf. Lesson 2) as follows:
 
-```
-CPU Execution Time = # instructions in the program × cycles per instruction × clock cycle time
-```
+$$
+\begin{aligned}
+\text{CPU Execution Time} &= \text{\# instructions in the program} \\
+&\quad {}\times \text{cycles per instruction} \\
+&\quad {}\times \text{clock cycle time}
+\end{aligned}
+$$
 
 Applying this formalism to the present example, the `clock cycle time` remains unchanged for a given processor, and the CPI (`cycles per instruction`) may or may not have changed. However, the most direct impact here from loop unrolling is with respect to the `# instructions in the program`, i.e., its ***reduction*** yields a corresponding overall reduction in the `CPU Execution Time`.
 
@@ -642,7 +648,7 @@ Because of perfect branch prediction, the operation `LW` in instruction `I1` can
 
 For the subsequent per-loop instructions (i.e., `I2` through `I4`) the corresponding analysis from the previous loop holds as well, yielding a corresponding additional two cycles (i.e., cycles `C5` and `C6`).
 
-Therefore, generalizing across cycles, after the initial load (i.e., instruction `I1`), which occurs in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `3` cycle requirement ***per loop*** to perform all `5` of the loop instructions. Correspondingly, on a per-loop basis, there is a CPI of `3/5`.
+Therefore, generalizing across cycles, after the initial load (i.e., instruction `I1`), which occurs in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `3` cycle requirement ***per loop*** to perform all `5` of the loop instructions. Correspondingly, on a per-loop basis, there is a CPI of $\frac{3}{5}$.
 
 <center>
 <img src="./assets/10-024.png" width="450">
@@ -685,7 +691,7 @@ Similarly, instruction `I4′` cannot commence execution until cycle `C3` due to
 
 In the subsequent loop iteration, as previously (i.e., in the not-unrolled baseline case), due to perfect branch prediction, the branching *can* proceed to the next iteration as the first/previous iteration is in progress, and therefore instruction `I1` commences execution in cycle `C3`. Furthermore, since there is no modification of common/mutual operand `R1`, instruction `I2′` can also commence execution in cycle `C3` as well.
 
-Therefore, generalizing across cycles, after the initial load (i.e., instruction `I1`), which occurs in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `2` cycle requirement ***per loop*** to perform all `5` of the loop instructions. Correspondingly, on a per-loop basis, there is a(n improved) CPI of `2/5 = 0.4` via compiler-facilitated instruction scheduling (cf. CPI of `3/5 = 0.6` in the baseline case).
+Therefore, generalizing across cycles, after the initial load (i.e., instruction `I1`), which occurs in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `2` cycle requirement ***per loop*** to perform all `5` of the loop instructions. Correspondingly, on a per-loop basis, there is a(n improved) CPI of $\frac{2}{5} = 0.4$ via compiler-facilitated instruction scheduling (cf. CPI of $\frac{3}{5} = 0.6$ in the baseline case).
 
 Now, let's additionally consider the **compound** effects of compiler-facilitated instruction scheduling ***and*** loop unrolling on cycles per instruction.
 
@@ -724,7 +730,7 @@ Instruction `I7` can also commence in cycle `C5`, as it has no upstream dependen
 
 In the subsequent loop iteration, as before, due to perfect branch prediction, instruction `I1` can also commence execution in cycle `C6` (i.e., proceed onto the next cycle as the first/current cycle finishes execution).
 
-Therefore, generalizing across cycles, after the initial load (i.e., instruction `I1`), which occurs in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `5` cycle requirement ***per loop*** to perform all `8` of the loop instructions. Correspondingly, on a per-loop basis, there is a (comparable) CPI of `5/8 = 0.625` via once-unrolled loop unrolling (cf. CPI of `3/5 = 0.6` in the baseline case). Here, there is no particular benefit with respect to CPI, however, there is still a net improvement via the aforementioned reduction in overall program instructions (cf. Section 11).
+Therefore, generalizing across cycles, after the initial load (i.e., instruction `I1`), which occurs in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `5` cycle requirement ***per loop*** to perform all `8` of the loop instructions. Correspondingly, on a per-loop basis, there is a (comparable) CPI of $\frac{5}{8} = 0.625$ via once-unrolled loop unrolling (cf. CPI of $\frac{3}{5} = 0.6$ in the baseline case). Here, there is no particular benefit with respect to CPI, however, there is still a net improvement via the aforementioned reduction in overall program instructions (cf. Section 11).
 
 <center>
 <img src="./assets/10-031.png" width="650">
@@ -778,7 +784,7 @@ From this point, the subsequent instructions/analysis generalize from the previo
 <img src="./assets/10-034.png" width="650">
 </center>
 
-Therefore, generalizing across cycles, after the initial loads (i.e., instructions `I1` and `I2′`), which occur in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `3` cycle requirement ***per loop*** to perform all `8` of the loop instructions. Correspondingly, on a per-loop basis, there is a (substantially improved) CPI of `3/8 = 0.375` via once-unrolled loop unrolling with compiler-facilitated instruction scheduling (cf. CPI of `3/5 = 0.6` in the baseline case).
+Therefore, generalizing across cycles, after the initial loads (i.e., instructions `I1` and `I2′`), which occur in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `3` cycle requirement ***per loop*** to perform all `8` of the loop instructions. Correspondingly, on a per-loop basis, there is a (substantially improved) CPI of $\frac{3}{8} = 0.375$ via once-unrolled loop unrolling with compiler-facilitated instruction scheduling (cf. CPI of $\frac{3}{5} = 0.6$ in the baseline case).
 
 The effect on CPI for this loop is thus summarized as follows:
 
@@ -791,9 +797,13 @@ Effectively, when compounded in this manner, loop unrolling provides more prospe
 
 Recalling the iron law (cf. Lesson 2):
 
-```
-CPU Execution Time = # instructions in the program × cycles per instruction × clock cycle time
-```
+$$
+\begin{aligned}
+\text{CPU Execution Time} &= \text{\# instructions in the program} \\
+&\quad {}\times \text{cycles per instruction} \\
+&\quad {}\times \text{clock cycle time}
+\end{aligned}
+$$
 
 The **net effect** is therefore a ***decrease*** in `CPU Execution` by reducing ***both*** `# instructions in the program` (via loop unrolling) ***and*** `cycles per instruction` (via compiler-facilitated instruction scheduling).
 
@@ -837,7 +847,7 @@ In the unmodified code, the per-cycle analysis is as follows:
 
 Note the corresponding dependencies between via mutual/common operands `R1` and `R2`. Furthermore, there are `3` net additional cycles introduced by `stall`s as per the cycle requirements for the corresponding operations. Also, note that this particular processor (as specified) can only execute strictly *one* instruction per cycle.
 
-Therefore, after the initial load (i.e., instruction `I1`), which incurs an initial three-cycle cost, on commencing the first loop iteration, there is a `7` cycle requirement ***per loop*** to perform all `4` of the loop instructions. Correspondingly, for `1000` loop iterations, this requires `7 × 1000 = 7000` total instructions.
+Therefore, after the initial load (i.e., instruction `I1`), which incurs an initial three-cycle cost, on commencing the first loop iteration, there is a `7` cycle requirement ***per loop*** to perform all `4` of the loop instructions. Correspondingly, for `1000` loop iterations, this requires $7 \times 1000 = 7000$ total instructions.
 
 After ***compiler-facilitated instruction scheduling*** (but ***without*** otherwise applying loop unrolling), the modified instructions are as follows:
 
@@ -860,7 +870,7 @@ In this manner, compiler-facilitated instruction scheduling provides an opportun
 
 Based on reordering, there is a net reduction by `2` cycles, however, there is still a dependency via operand `R1` between instructions `I1` and `I3′` which necessitates a "`stall`s-only" cycle `C3`.
 
-Therefore, after the initial load (i.e., instruction `I1`), which incurs an initial one-cycle cost, on commencing the first loop iteration, there is a `5` cycle requirement ***per loop*** to perform all `4` of the loop instructions. Correspondingly, for `1000` loop iterations, this requires `5 × 1000 = 5000` total instructions.
+Therefore, after the initial load (i.e., instruction `I1`), which incurs an initial one-cycle cost, on commencing the first loop iteration, there is a `5` cycle requirement ***per loop*** to perform all `4` of the loop instructions. Correspondingly, for `1000` loop iterations, this requires $5 \times 1000 = 5000$ total instructions.
 
 Next, after ***compiler-facilitated instruction scheduling*** along with applying ***once-unrolled loop unrolling***, the modified instructions are as follows:
 
@@ -887,7 +897,7 @@ In this manner, the "compounded" version of the loop provides an opportunity to 
 
 As before, there is still a dependency via operand `R1` between instructions `I1` and `I3″` which necessitates a "`stall`s-only" cycle `C3`.
 
-Therefore, after the initial load (i.e., instruction `I1`), which incurs an initial one-cycle cost, on commencing the first loop iteration, there is a `7` cycle requirement ***per loop*** to perform all `6` of the loop instructions. Correspondingly, for `1000` loop iterations, this requires `7 × 1000 = 7000` total instructions. However, note that with loop unrolling, the total number of loop iterations with once-unrolled loop unrolling is ***halved*** (i.e., each loop iteration performs ***twice*** the work of an equivalent not-unrolled loop), therefore, the equivalent number of iterations for the *same* program would be correspondingly only `7 × 500 = 3500`.
+Therefore, after the initial load (i.e., instruction `I1`), which incurs an initial one-cycle cost, on commencing the first loop iteration, there is a `7` cycle requirement ***per loop*** to perform all `6` of the loop instructions. Correspondingly, for `1000` loop iterations, this requires $7 \times 1000 = 7000$ total instructions. However, note that with loop unrolling, the total number of loop iterations with once-unrolled loop unrolling is ***halved*** (i.e., each loop iteration performs ***twice*** the work of an equivalent not-unrolled loop), therefore, the equivalent number of iterations for the *same* program would be correspondingly only $7 \times 500 = 3500$.
 
 ## 15. Unrolling Downsides
 

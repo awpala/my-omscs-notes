@@ -12,7 +12,7 @@ This lesson will examine how to improve the instructions per cycle (IPC) using o
 <img src="./assets/07-001.png" width="650">
 </center>
 
-With respect to improving the IPC, we have seen (cf. Lesson 6) that **instruction level parallelism (ILP)** can be good (i.e., `>> 1`, typically larger than `4` or so).
+With respect to improving the IPC, we have seen (cf. Lesson 6) that **instruction level parallelism (ILP)** can be good (i.e., $\gg 1$, typically larger than `4` or so).
 
 However, in order to achieve performance approaching ILP, it is necessary to handle the **control dependencies**. To this end, we have seen (cf. Lesson 6) how branch prediction can help to eliminate control dependencies if **branch prediction** is correct.
   * If the branch prediction is *very good* (which on modern machines, it typically *is*), then insofar as control dependencies are concerned, the IPC will approach ILP.
@@ -594,7 +594,7 @@ In cycle `C1`, there is nothing to dispatch and nothing to write, so only issuin
 
 | Reservation Station Label | RS is busy/occupied? | Operation | Operand `Vj` | Operand `Vk` | Waited-for value `Qj` | Waited-for value `Qk` | Instruction is dispatched? |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| `LD1` | `C1` | `L.D` | `(N/A)` | `134` (`100 + 34`) | `(N/A)`|`(N/A)` | `No` |
+| `LD1` | `C1` | `L.D` | `(N/A)` | `134` ($100 + 34$) | `(N/A)`|`(N/A)` | `No` |
 | `LD2` | | | | | | | |
 | `AD1` | | | | | | | |
 | `AD2` | | | | | | | |
@@ -635,7 +635,7 @@ In cycle `C2`, there is nothing to dispatch and nothing to write, so only issuin
 | Reservation Station Label | RS is busy/occupied? | Operation | Operand `Vj` | Operand `Vk` | Waited-for value `Qj` | Waited-for value `Qk` | Instruction is dispatched? |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | `LD1` | `C2` | `L.D` | `(N/A)` | `134` | `(N/A)`|`(N/A)` | `Yes (C2-C4)` |
-| `LD2` | `C2` | `L.D` | `(N/A)` | `245` (`200 + 45`) | `(N/A)`|`(N/A)` | `No` |
+| `LD2` | `C2` | `L.D` | `(N/A)` | `245` ($200 + 45$) | `(N/A)`|`(N/A)` | `No` |
 | `AD1` | | | | | | | |
 | `AD2` | | | | | | | |
 | `AD3` | | | | | | | |

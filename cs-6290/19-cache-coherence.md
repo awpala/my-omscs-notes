@@ -71,7 +71,7 @@ In the final write to memory location `A` (i.e., as performed by core `2`), what
     * `APPLIES`
   * `4`
     * `DOES NOT APPLY`
-  * `> 4`
+  * $> 4$
     * `DOES NOT APPLY`
 
 ***Explanation***:

@@ -88,7 +88,7 @@ As computer architects, we attempt to ***translate*** this expected technology t
 
 Consider the implications of speed doubling, by comparing the speed of trains and processors, as in the figure shown above.
 
-Therefore, if maximum train speed had doubled at a comparable rate to processors between 1971 and 2007 (i.e., twice every two years, for 18 years), the resulting speed would be an astronomical `2`<sup>`18`</sup> km/h (or `99,614,720` km/h); for comparison/reference, the Voyager-1 probe (the fastest entity built by humans to date) achieved a maximum speed of `62,000` km/h. Furthermore, over that time period (18 years), the maximum train speed has not even doubled (i.e., not even `2`<sup>`1`</sup>)!
+Therefore, if maximum train speed had doubled at a comparable rate to processors between 1971 and 2007 (i.e., twice every two years, for 18 years), the resulting speed would be an astronomical $2^{18}$ km/h (or `99,614,720` km/h); for comparison/reference, the Voyager-1 probe (the fastest entity built by humans to date) achieved a maximum speed of `62,000` km/h. Furthermore, over that time period (18 years), the maximum train speed has not even doubled (i.e., not even $2^{1}$)!
 
 ## 8. Memory Wall
 
@@ -101,7 +101,7 @@ One of the consequences of Moore's Law and the performance improvements that we 
 The memory wall exists for the following reasons:
   * The **processor speed** (in terms of instructions/second) can be expected to roughly double every two years (as per previously discussed Moore's Law)
   * The **memory capacity** (i.e., gigabytes of memory existing in the same-sized module) is also roughly doubling every two years
-  * However, the **memory latency** (i.e., the amount of time required to perform a memory operation) has only been improving at a rate of roughly 1.1× every two years
+  * However, the **memory latency** (i.e., the amount of time required to perform a memory operation) has only been improving at a rate of roughly $1.1\times$ every two years
 
 Therefore, as time elapses, there is an increasing **gap** between the speed/performance of processors vs. that of memory; this problem is the aforementioned memory wall. To compensate for this discrepancy in performance, **caches** have been used as "stairs" to circumvent the memory wall, whereby processors access caches (which are fast), and only those rare memory accesses which are misses end up going to the relatively slower main memory.
   * We will spend several later lessons on how to perform caching, etc.
@@ -120,11 +120,11 @@ When discussing **processor performance**, we typically refer to a processor's *
 Therefore, it is desirable to have the following concurrent performance improvements:
 | Performance Characteristic | Improvement Factor (Baseline) | Improvement Factor (Scaled) |
 |:---:|:---:|:---:|
-| Speed | `2×` | `1.1×` |
-| Cost | `1×` | `0.5×`  |
-| Power | `1×` | `0.5×`  |
+| Speed | $2 \times$ | $1.1 \times$ |
+| Cost | $1 \times$ | $0.5 \times$  |
+| Power | $1 \times$ | $0.5 \times$  |
 
-Even if `2×` speed improvement is not achieved, the same relative improvements are still useful (e.g., scaled relative to `1.1×` improvement in speed). The particular level of performance improvement ultimately depends on the type of computer being designed by the computer architect.
+Even if $2 \times$ speed improvement is not achieved, the same relative improvements are still useful (e.g., scaled relative to $1.1 \times$ improvement in speed). The particular level of performance improvement ultimately depends on the type of computer being designed by the computer architect.
 
 ## 10. Speed vs. Power vs. Weight vs. Cost Quiz and Answers
 
@@ -159,28 +159,28 @@ Both types of power and their relationship--as well as their effect on processor
 <img src="./assets/01-014.png" width="650">
 </center>
 
-The **active power** can be computed as follows: `P = 0.5 × C × V`<sup>`2`</sup>` × f × α`
-  * `C` is the **capacitance**, which is roughly proportional to the chip area
-  * `V` is the **voltage**, as provided by the power supply
-  * `f` is the **clock frequency** (typically rated in GHz)
-  * `α` is the **activity factor**, i.e., a factor describing the fraction of the processor's transistors that are actually active in any given clock cycle
-    * Therefore, `α = 1` is the extreme case that the processor constantly switches *all* of its transistors every clock cycle; `α = 0.1` indicates that only 10% of transistors are active in a given clock cycle; etc. 
+The **active power** can be computed as follows: $P = 0.5 \times C \times V^{2} \times f \times \alpha$
+  * $C$ is the **capacitance**, which is roughly proportional to the chip area
+  * $V$ is the **voltage**, as provided by the power supply
+  * $f$ is the **clock frequency** (typically rated in GHz)
+  * $\alpha$ is the **activity factor**, i.e., a factor describing the fraction of the processor's transistors that are actually active in any given clock cycle
+    * Therefore, $\alpha = 1$ is the extreme case that the processor constantly switches *all* of its transistors every clock cycle; $\alpha = 0.1$ indicates that only 10% of transistors are active in a given clock cycle; etc.
 
 Consider the impact on power when the processor is improved by reducing its size in half after two years:
-  * The new capacitance is `0.5×` of the old for one processor, however, because we are building a more powerful processor, two such processors are placed on the chip (i.e., dual-core); therefore, there is no net reduction in capacitance
+  * The new capacitance is $0.5 \times$ of the old for one processor, however, because we are building a more powerful processor, two such processors are placed on the chip (i.e., dual-core); therefore, there is no net reduction in capacitance
     * Therefore, with no other improvements, the processor consumes the same amount of power, however, is twice as more performant with respect to computation (i.e., due to doubling of the processor cores, each operating at the same frequency as before)
   * In reality, smaller transistors are generally faster, therefore the clock frequency can be increased accordingly
-    * Consider the case of improving clock frequency by a factor of `1.25×`: This proportionally increases the power consumption by a factor `1.25×`
+    * Consider the case of improving clock frequency by a factor of $1.25 \times$: This proportionally increases the power consumption by a factor $1.25 \times$
   * However, smaller transistors also enable a lowering of the power-supply voltage (while maintaining the same speed)
-    * Consider the case of reducing (i.e., improving) the power-supply voltage by a factor `0.8×`: This decreases the power consumption by a factor `0.64×` (i.e., `0.8`<sup>`2`</sup>`×`)
+    * Consider the case of reducing (i.e., improving) the power-supply voltage by a factor $0.8 \times$: This decreases the power consumption by a factor $0.64 \times$ (i.e., $0.8^{2} \times$)
 
-Combining these factors, this yields something along the lines of `V`<sub>`new`</sub>` = 0.9V`<sub>`old`</sub> and `f`<sub>`new`</sub>` = 1.1f`<sub>`old`</sub>, netting a power-consumption improvement of `P`<sub>`new`</sub>` = 0.9P`<sub>`old`</sub> (i.e., 10% reduction)
-  * Here, voltage is lowered slightly less (i.e., `0.9×` rather than `0.8×`) in order to allow for an increase in the frequency (which would be otherwise difficult to achieve with a more drastic reduction in voltage)
-  * Similarly, the frequency is only increased slightly more (i.e., `1.1×` rather than `1.25×`) in order to allow for a decrease in the power-supply voltage (otherwise, a more drastic increase in frequency would require maintaining the original power-supply voltage, or perhaps even increasing it slightly)
+Combining these factors, this yields something along the lines of $V_{\text{new}} = 0.9V_{\text{old}}$ and $f_{\text{new}} = 1.1f_{\text{old}}$, netting a power-consumption improvement of $P_{\text{new}} = 0.9P_{\text{old}}$ (i.e., 10% reduction)
+  * Here, voltage is lowered slightly less (i.e., $0.9 \times$ rather than $0.8 \times$) in order to allow for an increase in the frequency (which would be otherwise difficult to achieve with a more drastic reduction in voltage)
+  * Similarly, the frequency is only increased slightly more (i.e., $1.1 \times$ rather than $1.25 \times$) in order to allow for a decrease in the power-supply voltage (otherwise, a more drastic increase in frequency would require maintaining the original power-supply voltage, or perhaps even increasing it slightly)
 
 Therefore, the net effect of these improvements is a dual-core processor, with each core being faster (by 10%) while consuming (10%) less power!
   * This demonstrates why reduction in transistor size with improved technology is imperative to improvement in active power consumption by the processor.
-  * Furthermore, the voltage is a significant factor on power consumption, due to its squared relationship (i.e., `P` is proportional to `V`<sup>`2`</sup>)
+  * Furthermore, the voltage is a significant factor on power consumption, due to its squared relationship (i.e., $P$ is proportional to $V^{2}$)
 
 ### 13. Static Power
 
@@ -202,7 +202,7 @@ A **transistor** is analogous to a faucet. As water enters:
 
 By increasing static power, the lowering of the voltage yields more "leakage." As this voltage lowering progresses, the corresponding "leakage" becomes a much larger "stream" of leakage.
 
-Therefore, the total power (i.e., `P`<sub>`static`</sub>` + P`<sub>`dynamic`</sub>) is optimized (i.e., minimized) at some intermediate voltage level, as dictated by the relative effects of static vs. dynamic power.
+Therefore, the total power (i.e., $P_{\text{static}} + P_{\text{dynamic}}$) is optimized (i.e., minimized) at some intermediate voltage level, as dictated by the relative effects of static vs. dynamic power.
 
 Consequently, in modern architecture design, it is not simply a matter of arbitrarily lowering the voltage to decrease dynamic power and correspondingly increase static power. The effect of static power is much more pronounced in modern design, inasmuch as the voltage has already been lowered/optimized to a point where the effect of static power begins to dominate.
 
@@ -220,17 +220,17 @@ However, to understand the relationship between static and dynamic power, it is 
 <img src="./assets/01-019A.png" width="650">
 </center>
 
-Consider a processor with the parameters as shown in the figure above, having the given relationships/requirements between frequency `f` and voltage `V` per the table (where `V` is the minimum possible value for given `f`). Furthermore, assume that a power measurement of `30 W` is observed at `1.0 V` and `2 GHz`.
+Consider a processor with the parameters as shown in the figure above, having the given relationships/requirements between frequency $f$ and voltage $V$ per the table (where $V$ is the minimum possible value for given $f$). Furthermore, assume that a power measurement of `30 W` is observed at `1.0 V` and `2 GHz`.
 
 What is the power for the most power-efficient setting?
-  * `30 W × (0.9 V / 1.0 V)`<sup>`2`</sup>` × (1.8 GHz / 2 GHz) = 21.9 W`
-    * This is the setting with the lowest frequency and lowest voltage, due to the relationships `P ~ f` and `P ~ V`<sup>`2`</sup> (respectively)
+  * $30\,\mathrm{W} \times \left(\frac{0.9\,\mathrm{V}}{1.0\,\mathrm{V}}\right)^2 \times \left(\frac{1.8\,\mathrm{GHz}}{2\,\mathrm{GHz}}\right) = 21.9\,\mathrm{W}$
+    * This is the setting with the lowest frequency and lowest voltage, due to the relationships $P \propto f$ and $P \propto V^{2}$ (respectively)
 
 What is the power for the highest-performance (i.e., speed) setting?
-  * `30 W × (1.5 V / 1.0 V)`<sup>`2`</sup>` × (3 GHz / 2 GHz) = 101.3 W`
+  * $30\,\mathrm{W} \times \left(\frac{1.5\,\mathrm{V}}{1.0\,\mathrm{V}}\right)^2 \times \left(\frac{3\,\mathrm{GHz}}{2\,\mathrm{GHz}}\right) = 101.3\,\mathrm{W}$
     * This is the setting with the highest frequency
 
-Therefore, there is a large difference in power consumption between the most power-efficient vs. highest-performance settings, however, the corresponding difference between these two settings is not even a `2×` improvement in performance (i.e., `f`), due to the relatively larger effect of the voltage on performance.
+Therefore, there is a large difference in power consumption between the most power-efficient vs. highest-performance settings, however, the corresponding difference between these two settings is not even a $2 \times$ improvement in performance (i.e., $f$), due to the relatively larger effect of the voltage on performance.
 
 ## 15-17. Fabrication Cost & Yield
 
@@ -263,9 +263,10 @@ Therefore, it appears that the cost of a single chip is linearly proportional to
 </center>
 
 The **fabrication yield** is the percentage of acceptable chips resulting from the fabrication process (i.e., those which *pass* testing). More formally:
-```
-yield = working chips / chips on wafer
-```
+
+$$
+\text{yield} = \frac{\text{working chips}}{\text{chips on wafer}}
+$$
 
 The size of the chip affects the yield. When larger chips are produced, not only is the per-unit cost higher (as discussed previously), but the resulting yield is also lower.
 
@@ -278,24 +279,27 @@ On a typical wafer, there are a few spots called **defects** (denoted by red "`X
 <img src="./assets/01-022.png" width="650">
 </center>
 
-Now consider an example of fabrication costs comparisons. Suppose that the fabrication cost is `$5000` per wafer, including processing into chips. Furthermore, suppose that there are `10` defects per wafer.
-  * ***N.B.*** Per Patterson & Hennessy (3rd edition), "a 30 cm diameter wafter in a leading-edge technology with 4 to 6 metal layers costs between $5000 and $6001 in 2001."
+Now consider an example of fabrication costs comparisons. Suppose that the fabrication cost is \$5000 per wafer, including processing into chips. Furthermore, suppose that there are `10` defects per wafer.
+  * ***N.B.*** Per Patterson & Hennessy (3rd edition), "a 30 cm diameter wafter in a leading-edge technology with 4 to 6 metal layers costs between \$5000 and \$6001 in 2001."
 
 The cost to manufacture each chip is:
-```
-cost = cost per wafer / yield per wafer
-     = cost per wafer / # good chips per wafer
-```
+
+$$
+\begin{aligned}
+\text{cost} &= \frac{\text{cost per wafer}}{\text{yield per wafer}} \\
+&= \frac{\text{cost per wafer}}{\text{\# good chips per wafer}}
+\end{aligned}
+$$
 
 The resulting impact on cost for various chip sizes is therefore as follows:
 
 | Chip Size | Working Chips Quantity* | Cost | Relative Cost |
 |:---:|:---:|:---:|:---:|
-| Small | `400/wafer` | `$5000/(400 - 10 chips) = $12.80/chip` | `$12.80/$12.80 = 1` |
-| Large (4× Small) | `96/wafer` | `$5000/(96 - 10 chips) = $58.20/chip` | `$58.20/$12.80 = 4.55` |
-| Huge (4× Large) | `20/wafer` | `$5000/(20 - 9 chips) = $454.55/chip`** | `$454.55/$12.80 = 35.51` |
+| Small | $\frac{400}{\text{wafer}}$ | $\frac{\$5000}{400 - 10\,\text{chips}} = \frac{\$12.80}{\text{chip}}$ | $\frac{\$12.80}{\$12.80} = 1$ |
+| Large ($4\times$ Small) | $\frac{96}{\text{wafer}}$ | $\frac{\$5000}{96 - 10\,\text{chips}} = \frac{\$58.20}{\text{chip}}$ | $\frac{\$58.20}{\$12.80} = 4.55$ |
+| Huge ($4\times$ Large) | $\frac{20}{\text{wafer}}$ | $\frac{\$5000}{20 - 9\,\text{chips}} = \frac{\$454.55}{\text{chip}}$** | $\frac{\$454.55}{\$12.80} = 35.51$ |
 
-* ****N.B.*** The working chips quantity does not scale proportionally with chip size (e.g., `4×` increase in chip size results in less than `4×` chips per wafer; cf. actual `96/wafer` vs. proportionally `400/4 = 100/wafer`, and actual `20/wafer` vs. proportionally `96/4 = 24/wafer`) due to the effect of non-working chips (e.g., around the wafer edges) as the chip size increases.
+* ****N.B.*** The working chips quantity does not scale proportionally with chip size (e.g., $4 \times$ increase in chip size results in less than $4 \times$ chips per wafer; cf. actual $\frac{96}{\text{wafer}}$ vs. proportionally $\frac{400}{4} = \frac{100}{\text{wafer}}$, and actual $\frac{20}{\text{wafer}}$ vs. proportionally $\frac{96}{4} = \frac{24}{\text{wafer}}$) due to the effect of non-working chips (e.g., around the wafer edges) as the chip size increases.
 * *****N.B.*** With only `20` chips per wafer, the likelihood of defects occurring on the *same* chip increases; therefore, here, it is assumed two defects occur on the same chip among the `10` defects, resulting in `9` total defects.
 
 Per above table, observe that there is a non-linear relationship between chip size and per-chip fabrication cost. Furthermore, combining this with Moore's Law (as discussed previously in this lecture, i.e., fitting more transistors on the same chip), there are effectively two **choices** with which we can design:
@@ -307,15 +311,15 @@ Per above table, observe that there is a non-linear relationship between chip si
 ## 18. Manufacturing Cost Quiz and Answers
 
 Consider the following processors:
-  * `WP` (watch processor) - `1 mm`<sup>`2`</sup> processor for watches
-  * `LP` (laptop processor) - `100 mm`<sup>`2`</sup> processor for laptops
+  * `WP` (watch processor) - $1\,\mathrm{mm}^{2}$ processor for watches
+  * `LP` (laptop processor) - $100\,\mathrm{mm}^{2}$ processor for laptops
 
 Which of the following is true regarding these processors cost? (Select the correct choice.)
-  * cost(LP) = 100 * cost(WP)
-  * cost(LP) > 100 * cost(WP)
+  * $\operatorname{cost}(\mathrm{LP}) = 100 \times \operatorname{cost}(\mathrm{WP})$
+  * $\operatorname{cost}(\mathrm{LP}) > 100 \times \operatorname{cost}(\mathrm{WP})$
     * `CORRECT` - Larger processors generally result in lower yield.
-      * ***N.B.*** cost(LP) = 100 * cost(WP) would only be true if yield were disregarded; however, this is not a practical assumption. Recall the effect of chip size on working chips quantity (cf. Section 17).
-  * cost(LP) < 100 * cost(WP)
+      * ***N.B.*** $\operatorname{cost}(\mathrm{LP}) = 100 \times \operatorname{cost}(\mathrm{WP})$ would only be true if yield were disregarded; however, this is not a practical assumption. Recall the effect of chip size on working chips quantity (cf. Section 17).
+  * $\operatorname{cost}(\mathrm{LP}) < 100 \times \operatorname{cost}(\mathrm{WP})$
 
 ## 19. Lesson Outro
 

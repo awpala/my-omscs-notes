@@ -81,28 +81,29 @@ The first two questions can be combined into a single question: Is this a branch
 Consider now the effect of branch prediction accuracy on performance.
 
 The **cycles per instruction** (**CPI**) can be expressed as follows:
-```
-CPI = 1 + mispredictions/instruction × penalty/misprediction
-```
+
+$$
+\mathrm{CPI} = 1 + \frac{\text{mispredictions}}{\text{instruction}} \times \frac{\text{penalty}}{\text{misprediction}}
+$$
 
 where:
   * `1` represents an ideal pipeline (i.e., no hazards)
   * The second term represents additional cycles added to the pipeline on average due to **branch mispredictions**
-    * The factor `mispredictions/instruction` characterizes the predictor's accuracy (i.e., how often mispredictions occur)
-    * The factor `penalty/misprediction` characterizes the pipeline (i.e., the incurred penalty per missed prediction); in particular, where in the pipeline occurs (i.e., at which stage) determines the severity of this penalty in a given pipeline
+    * The factor $\frac{\text{mispredictions}}{\text{instruction}}$ characterizes the predictor's accuracy (i.e., how often mispredictions occur)
+    * The factor $\frac{\text{penalty}}{\text{misprediction}}$ characterizes the pipeline (i.e., the incurred penalty per missed prediction); in particular, where in the pipeline occurs (i.e., at which stage) determines the severity of this penalty in a given pipeline
 
 Consider a comparison of the following two pipelines (assume that `20%` of all instructions are branches in typical programs running on these pipelines, which is reasonable for common programs):
 
 | Accuracy | Pipeline A - resolves `BR` in stage `3` | Pipeline B - resolves `BR` in stage `10` |
 |:---:|:---:|:---:|
-| `50%` for branches, `100%` for all other instructions | `CPI = 1 + [(1-0.5)*0.2]×(3-1) = 1.2` | `CPI = 1 + [(1-0.5)*0.2]×(10-1) = 1.9` |
-| `90%` for branches, `100%` for all other instructions | `CPI = 1 + [(1-0.9)*0.2]×(3-1) = 1.04` | `CPI = 1 + [(1-0.9)*0.2]×(10-1) = 1.18` |
+| `50%` for branches, `100%` for all other instructions | $\mathrm{CPI} = 1 + [(1-0.5) \times 0.2] \times (3-1) = 1.2$ | $\mathrm{CPI} = 1 + [(1-0.5) \times 0.2] \times (10-1) = 1.9$ |
+| `90%` for branches, `100%` for all other instructions | $\mathrm{CPI} = 1 + [(1-0.9) \times 0.2] \times (3-1) = 1.04$ | $\mathrm{CPI} = 1 + [(1-0.9) \times 0.2] \times (10-1) = 1.18$ |
 
 ***N.B.*** Pipeline B is more representative of a modern processor.
 
 Therefore, as these CPI comparisons suggest, a better branch prediction (e.g., `90%` vs. `50%`) will improve CPI in either a shallow or deep pipeline, but the impact of this improvement depends on the depth of the pipeline (in particular, the improvement is more pronounced for a deeper pipeline):
-  * `speedup for Pipeline A = 1.2/1.04 = 1.15`
-  * `speedup for Pipeline B = 1.9/1.18 = 1.61`
+  * $\text{speedup for Pipeline A} = \frac{1.2}{1.04} = 1.15$
+  * $\text{speedup for Pipeline B} = \frac{1.9}{1.18} = 1.61$
 
 As a corollary: The deeper a pipeline, the more dependent it is on branch-prediction accuracy for good performance.
   * ***N.B.*** Indeed, this is why research into branch predictors continues to this day. Modern branch predictors are in fact quite good: For branching instructions, they are significantly better than even 90%!
@@ -126,7 +127,7 @@ Consider the following pipelined processor system:
     ```
 
 What is the speedup achieved if we have a ***perfect*** predictor (i.e., the next instruction to be fetched is always known correctly)?
-  * `7/3 = 2.33` (i.e., over twice the performance compared to fetching nothing until the correct instruction to fetch can be determined)
+  * $\frac{7}{3} = 2.33$ (i.e., over twice the performance compared to fetching nothing until the correct instruction to fetch can be determined)
 
 ***Explanation***:
 
@@ -138,7 +139,7 @@ LOOP:
   BNEZ R1, LOOP    # 3 -> this instruction's branching behavior is indeterminate until stage 3/`A`
 ```
 
-Therefore, overall, it takes `2 + 2 + 3 = 7` cycles per loop iteration to perform these instructions.
+Therefore, overall, it takes $2 + 2 + 3 = 7$ cycles per loop iteration to perform these instructions.
 
 Furthermore, with a perfect predictor, the number of cycles spent in each instruction to determine the subsequent instruction are as follows:
 ```mips
@@ -148,7 +149,7 @@ LOOP:
   BNEZ R1, LOOP    # 1
 ```
 
-Therefore, overall, it takes `1 + 1 + 1 = 3` cycles per loop iteration to determine the instructions.
+Therefore, overall, it takes $1 + 1 + 1 = 3$ cycles per loop iteration to determine the instructions.
 
 ## 6. Performance with Not-Taken Prediction
 
@@ -229,15 +230,16 @@ But there is still an outstanding question: How accurate is this predictor? A co
   * Slightly more than half (say, `60%`) of branches *are* taken when branching instructions are encountered in the program
 
 Combining this information suggests the following branch prediction via the "not-taken" predictor:
-  * ***correct***: `80% + [(100% - 60%) * 20%] = 88%`
-  * ***incorrect***: `60% * 20% = 12%`
+  * ***correct***: $80\% + [(100\% - 60\%) \times 20\%] = 88\%$
+  * ***incorrect***: $60\% \times 20\% = 12\%$
 
 Therefore, the resulting impact on cycles per instruction (CPI) by the "not-taken" predictor can be expressed as:
-```
-CPI = 1 + 0.12 × penalty
-```
 
-***N.B.*** In the five-stage pipeline, `penalty = 2`, suggesting `CPI = 1.24`.
+$$
+\mathrm{CPI} = 1 + 0.12 \times \text{penalty}
+$$
+
+***N.B.*** In the five-stage pipeline, $\text{penalty} = 2$, suggesting $\mathrm{CPI} = 1.24$.
 
 ## 9. Why Do We Need Better Prediction?
 
@@ -251,13 +253,13 @@ To explore this question, consider the following comparisons:
 
 | Pipeline | Branch Instruction Resolution | Misprediction Penalty | CPI for "Not-Taken" Predictor (88% Accuracy) | CPI for Better Predictor (99% Accuracy) | Speedup |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| 5-Stage | Stage `3` | `2` instructions | `1 + 0.12*2 = 1.24` | `1 + 0.01*2 = 1.02` | `1.24/1.02 = 1.22` |
-| 14-Stage | Stage `11` | `10` instructions | `1 + 0.12*10 = 2.2` | `1 + 0.01*10 = 1.1` | `2.2/1.1 = 2.0` |
-| 14-Stage, executing `4` instructions/cycle* | Stage `11` | `4*10 = 40` instructions | `0.25 + 0.12*10 = 1.45`** | `0.25 + 0.01*10 = 0.35`** | `1.45/0.35 = 4.14` |
+| 5-Stage | Stage `3` | `2` instructions | $1 + 0.12 \times 2 = 1.24$ | $1 + 0.01 \times 2 = 1.02$ | $\frac{1.24}{1.02} = 1.22$ |
+| 14-Stage | Stage `11` | `10` instructions | $1 + 0.12 \times 10 = 2.2$ | $1 + 0.01 \times 10 = 1.1$ | $\frac{2.2}{1.1} = 2.0$ |
+| 14-Stage, executing `4` instructions/cycle* | Stage `11` | $4 \times 10 = 40$ instructions | $0.25 + 0.12 \times 10 = 1.45$** | $0.25 + 0.01 \times 10 = 0.35$** | $\frac{1.45}{0.35} = 4.14$ |
   * ****N.B.*** This pipeline is most representative of a modern processor.
-  * *****N.B.*** The ideal CPI for this pipeline is `1/4 = 0.25`, since it executes `4` (i.e., `> 1`) instructions/cycle.
+  * *****N.B.*** The ideal CPI for this pipeline is $\frac{1}{4} = 0.25$, since it executes `4` (i.e., $> 1$) instructions/cycle.
 
-As these comparisons suggest, the better predictor gives a much better speedup/performance compared to the "not-taken" predictor. Furthermore, this improvement is even more pronounced when using a pipeline that is capable of performing `instructions/cycle > 1`.
+As these comparisons suggest, the better predictor gives a much better speedup/performance compared to the "not-taken" predictor. Furthermore, this improvement is even more pronounced when using a pipeline that is capable of performing $\frac{\text{instructions}}{\text{cycle} > 1}$.
 
 ## 10. Predictor Impact Quiz and Answers
 
@@ -273,19 +275,20 @@ Consider the Intel Pentium 4 "Prescott" processor, which has the following speci
 Furthermore, a program is given with the following attributes:
   * `20%` of the instructions are branches
   * `1%` of branches are mispredicted
-  * `CPI = 0.5`
+  * $\mathrm{CPI} = 0.5$
 
 If a slightly worse predictor is used, which instead mispredicts `2%` of branches, how would this change the CPI?
-  * `0.44 + 0.2*0.02*(31-1) = 0.56`
+  * $0.44 + 0.2 \times 0.02 \times (31-1) = 0.56$
 
 ***Explanation***:
 
-Given an overall CPI of `0.5`, this is comprised of the following components (where `X` is unknown):
-```
-0.5 = X + 0.2*0.01*(31-1)
-```
+Given an overall CPI of `0.5`, this is comprised of the following components (where $X$ is unknown):
 
-Solving for `X`, this suggests an ideal CPI (i.e., with a perfect branch predictor) of `X = 0.5 - 0.06 = 0.44` for this processor pipeline.
+$$
+0.5 = X + 0.2 \times 0.01 \times (31-1)
+$$
+
+Solving for $X$, this suggests an ideal CPI (i.e., with a perfect branch predictor) of $X = 0.5 - 0.06 = 0.44$ for this processor pipeline.
 
 ## 11. Why Do We Need Better Prediction? (Part 2)
 
@@ -301,9 +304,9 @@ Additionally, another consideration for why better prediction is useful is to ex
 |:---:|:---:|:---:|
 | 5-Stage | Stage `3` | `2` instructions | 
 | 14-Stage | Stage `11` | `10` instructions |
-| 14-Stage, executing `4` instructions/cycle | Stage `11` | `4*10 = 40` instructions |
+| 14-Stage, executing `4` instructions/cycle | Stage `11` | $4 \times 10 = 40$ instructions |
 
-In particular, for a parallel processor (executing `instructions/cycle > 1`), this can lead to ***many*** wasted cycles. Therefore, correct branch prediction is even more consequential in such systems.
+In particular, for a parallel processor (executing $\frac{\text{instructions}}{\text{cycle} > 1}$), this can lead to ***many*** wasted cycles. Therefore, correct branch prediction is even more consequential in such systems.
 
 ## 12. Better Prediction: How?
 
@@ -313,15 +316,15 @@ In particular, for a parallel processor (executing `instructions/cycle > 1`), th
 
 So, then, how can such a "better predictor" be achieved?
 
-The "not-taken" predictor determines the next program counter (PC) value based on the current value, i.e., `PC`<sub>`NEXT`</sub>` = f(PC`<sub>`NOW`</sub>`)`. Specifically, this is accomplished by simply incrementing the value `PC`<sub>`NOW`</sub>.
+The "not-taken" predictor determines the next program counter (PC) value based on the current value, i.e., $\mathrm{PC}_{\mathrm{NEXT}} = f(\mathrm{PC}_{\mathrm{NOW}})$. Specifically, this is accomplished by simply incrementing the value $\mathrm{PC}_{\mathrm{NOW}}$.
 
-If all that is known is `PC`<sub>`NOW`</sub>, is there a better function we could use to form a better prediction of `PC`<sub>`NEXT`</sub>? In this case, the answer is no. However, there is some additional information that can assist with this goal, for example:
+If all that is known is $\mathrm{PC}_{\mathrm{NOW}}$, is there a better function we could use to form a better prediction of $\mathrm{PC}_{\mathrm{NEXT}}$? In this case, the answer is no. However, there is some additional information that can assist with this goal, for example:
   * Is the current instruction a branch?
   * If the current instruction *is* a branch, will it be taken?
   * What is the offset field of the instruction? (i.e., for a branch instruction, this can be added to the PC accordingly to determine the appropriate target if the branch is taken)
 
 Unfortunately, none of this information is generally available a priori. 
-However, there is still a way to achieve better prediction: This can be accomplished by examining the past behavior of the branch in `PC`<sub>`NOW`</sub> as a heuristic, i.e., `PC`<sub>`NEXT`</sub>` = f(PC`<sub>`NOW`</sub>`, HISTORY(PC`<sub>`NOW`</sub>`))`. This approach is useful because branches tend to behave in repeated, predictable patterns, which is advantageous for improving the prediction accordingly.
+However, there is still a way to achieve better prediction: This can be accomplished by examining the past behavior of the branch in $\mathrm{PC}_{\mathrm{NOW}}$ as a heuristic, i.e., $\mathrm{PC}_{\mathrm{NEXT}} = f(\mathrm{PC}_{\mathrm{NOW}}, \operatorname{HISTORY}(\mathrm{PC}_{\mathrm{NOW}}))$. This approach is useful because branches tend to behave in repeated, predictable patterns, which is advantageous for improving the prediction accordingly.
 
 ## 13. Branch Target Buffer (BTB)
 
@@ -329,16 +332,16 @@ However, there is still a way to achieve better prediction: This can be accompli
 <img src="./assets/04-015.png" width="650">
 </center>
 
-The simplest predictor that uses branch history information is called the **branch target buffer** (**BTB**). The BTB predictor takes the current program counter (PC) of the branch and uses it to index into a table (appropriately called the BTB), and from this table we read out the best guess for the value of `PC`<sub>`NEW`</sub> (i.e., the predicted next instruction).
+The simplest predictor that uses branch history information is called the **branch target buffer** (**BTB**). The BTB predictor takes the current program counter (PC) of the branch and uses it to index into a table (appropriately called the BTB), and from this table we read out the best guess for the value of $\mathrm{PC}_{\mathrm{NEW}}$ (i.e., the predicted next instruction).
 
-So, then, how do we populate the BTB table? *Both* `PC`<sub>`NOW`</sub> *and* `PC`<sub>`NEW`</sub> are tracked via the BTB table throughout the pipeline. During the operation `FETCH`, the ***predicted*** value of `PC`<sub>`NEW`</sub> is fetched. Then, subsequently in the pipeline, the ***actual***/***correct*** value of `PC`<sub>`NEW`</sub> is fetched, and compared with the predicted value. If the values disagree, this is treated as a misprediction, and correspondingly the branch instruction's own value `PC`<sub>`NOW`</sub> is used again to re-index into the BTB table to update the corresponding value of `PC`<sub>`NEW`</sub> with the actual value, for use in subsequent prediction.
+So, then, how do we populate the BTB table? *Both* $\mathrm{PC}_{\mathrm{NOW}}$ *and* $\mathrm{PC}_{\mathrm{NEW}}$ are tracked via the BTB table throughout the pipeline. During the operation `FETCH`, the ***predicted*** value of $\mathrm{PC}_{\mathrm{NEW}}$ is fetched. Then, subsequently in the pipeline, the ***actual***/***correct*** value of $\mathrm{PC}_{\mathrm{NEW}}$ is fetched, and compared with the predicted value. If the values disagree, this is treated as a misprediction, and correspondingly the branch instruction's own value $\mathrm{PC}_{\mathrm{NOW}}$ is used again to re-index into the BTB table to update the corresponding value of $\mathrm{PC}_{\mathrm{NEW}}$ with the actual value, for use in subsequent prediction.
 
 <center>
 <img src="./assets/04-016.png" width="650">
 </center>
 
 There is still an unresolved matter with respect to the BTB table, however: How large should the table be?
-  * It requires at least a `1` cycle latency to account for the prediction of `PC`<sub>`NEW`</sub> from `PC`<sub>`NOW`</sub>, but ideally no more than this
+  * It requires at least a `1` cycle latency to account for the prediction of $\mathrm{PC}_{\mathrm{NEW}}$ from $\mathrm{PC}_{\mathrm{NOW}}$, but ideally no more than this
     * This requires a ***small*** table size
   * Additionally, it must be wide enough to store an entire instruction address (e.g., with 64-bit addressing, each table entry is `8 bytes` in size), as well as large enough to store at least `1` table entry for each PC address in the program
     * This requires a ***large*** table size (the memory requirements to achieve this for a typical program would be demanding!)
@@ -361,7 +364,7 @@ For example, consider a loop composed of `100` program instructions. To account 
 
 Now that the BTB table is populated, consider the performance of timing experiments, which determine that only `1024` entries can be accessed in one cycle. This gives rise to the following question: Since there are many possible PC address values, how do we map *each* PC address value to an entry in the BTB table in a manner which avoids conflicts among different PC address values mapping to the *same* table entry? Furthermore, note that the mapping function must be relatively simple, because any additional delay/overhead incurred from computing the mapping function will further constrain the possible size for the BTB table (i.e., to ensure that the operation will still complete in one cycle).
 
-To achieve this objective, consider the composition of the 64-bit input address `PC`<sub>`NOW`</sub>. `log_2(1024) = 10` bits are required to index into the BTB table. Therefore, we can dedicate the 10 least-significant bits (LSBs) to store the index into the BTB table. Such a mapping function is very fast, as it involves a simple/direct indexing into the table via the LSBs.
+To achieve this objective, consider the composition of the 64-bit input address $\mathrm{PC}_{\mathrm{NOW}}$. $\log_2(1024) = 10$ bits are required to index into the BTB table. Therefore, we can dedicate the 10 least-significant bits (LSBs) to store the index into the BTB table. Such a mapping function is very fast, as it involves a simple/direct indexing into the table via the LSBs.
   * ***N.B.*** Here, we are using the least-significant bits (LSBs) rather than the most-significant bits (MSBs) because the MSBs typically resemble each other, particularly within the same part of a given program (e.g., within a loop), for example *`0x24`*`AC` (`ADD`), *`0x24`*`B0` (`MUL`), etc. This in turn would give rise to ambiguous inputs with respect to mapping into the BTB table (i.e., resulting in unintended conflicts/overwrites of existing values). Conversely, LSBs will generally be more dissimilar, even among "nearby" instructions within the program.
 
 ## 15. BTB Quiz and Answers
@@ -390,7 +393,7 @@ Therefore, a more general approach would be to use BTB table entry values having
 ```
 ***N.B.*** `^` denotes the padding `0`s.
 
-This gives the value (denoted by `|...|` above) `1011000011`<sub>`2`</sub>, or equivalently `0x2C3` or `707`<sub>`10`</sub>.
+This gives the value (denoted by `|...|` above) $1011000011_2$, or equivalently `0x2C3` or $707_{10}$.
 
 ## 16. Direction Predictor
 
@@ -398,7 +401,7 @@ This gives the value (denoted by `|...|` above) `1011000011`<sub>`2`</sub>, or e
 <img src="./assets/04-021.png" width="650">
 </center>
 
-So, then, how to accomplish **direction prediction**? To do this, we use a table called the **branch history table** (**BHT**), which takes the least significant bits (LSBs) of `PC`<sub>`NOW`</sub> as input indices, similarly to indexing into the branch target buffer (BTB) table.
+So, then, how to accomplish **direction prediction**? To do this, we use a table called the **branch history table** (**BHT**), which takes the least significant bits (LSBs) of $\mathrm{PC}_{\mathrm{NOW}}$ as input indices, similarly to indexing into the branch target buffer (BTB) table.
 
 However, the entry in the BHT is much smaller: The simplest predictor will have a single bit indicating `0` (branch is *not* taken, therefore increment the program counter) vs. `1` (the branch is taken, therefore use the BTB table).
 
@@ -754,7 +757,7 @@ So, then, if adding more bits does not provide additional benefits beyond a cert
 <img src="./assets/04-039.png" width="650">
 </center>
 
-**History-based predictors** attempt to predict patterns with frequent changes in branching behavior, with changes occurring in a repeated pattern (as in the figure shown above), e.g., `N` predicts `T` and `T` predicts `N`. Such patterns are therefore ***predictable***, however, they are ineffectively predicted by *n*-bit predictors.
+**History-based predictors** attempt to predict patterns with frequent changes in branching behavior, with changes occurring in a repeated pattern (as in the figure shown above), e.g., `N` predicts `T` and `T` predicts `N`. Such patterns are therefore ***predictable***, however, they are ineffectively predicted by $n$-bit predictors.
 
 To solve this issue, history-based predictors "learn the pattern" over time. To accomplish this, rather than focusing solely on the "majority" outcome, history-based predictors examine the ***branch history*** as the program executes (as in the figure shown above). This history in turn refines the predictive pattern in response the *current* branching behavior, until the prediction eventually becomes accurate for the inherent underlying branching pattern (which may involve more complex "mappings", e.g., `N N` predicts `T`, `N T` predicts `N`, and `T N` predicts `N` via the preceding *two* decisions).
 
@@ -823,7 +826,7 @@ Since sequence S7 has the same state and prediction behavior as the initial stat
 
 As demonstrated in the previous section, the 1-bit history predictor cannot predict the pattern `(NNT)*` very well. A 2-bit history predictor is better suited for this pattern; the 2-bit history predictor is discussed in this section.
 
-For a 2-bit history predictor, as before, the program counter (PC) indexes into the branch history table (BHT). However, the corresponding BHT entry has five components: `2` bits of history (i.e., the two preceding outcomes), and `4` 2-bit counters (one for each combination of possible history states). Therefore, the 2-bit history requires an entry size of `10` bits (`2 + 4*2`). Here, we shall denote the 2-bit counters as `C0`, `C1`, `C2`, and `C3`.
+For a 2-bit history predictor, as before, the program counter (PC) indexes into the branch history table (BHT). However, the corresponding BHT entry has five components: `2` bits of history (i.e., the two preceding outcomes), and `4` 2-bit counters (one for each combination of possible history states). Therefore, the 2-bit history requires an entry size of `10` bits ($2 + 4 \times 2$). Here, we shall denote the 2-bit counters as `C0`, `C1`, `C2`, and `C3`.
 
 Consider the operation of the 2-bit history predictor as follows (by generalizing the behavior of the 1-bit history predictor from the previous section):
 ```
@@ -859,9 +862,9 @@ N T  N   T   N   T   ⋯
 
 In this case, *two* of its 2-bit counters are "wasted"/unused (i.e., `C0` and `C3`). 
 
-Therefore, in general, an ***n*-bit history predictor** will predict all patterns of length `≤ `*`n`*`+ 1` with 100% accuracy. However, the corresponding cost is *`n`*`+ 2×2`<sup>*`n`*</sup> total bits per BHT entry. Consequently, this will typically generate a lot of waste (i.e., unused bits among the 2-bit counters) in practice.
+Therefore, in general, an **$n$-bit history predictor** will predict all patterns of length $\le n + 1$ with 100% accuracy. However, the corresponding cost is $n + 2 \times 2^{n}$ total bits per BHT entry. Consequently, this will typically generate a lot of waste (i.e., unused bits among the 2-bit counters) in practice.
 
-This leads to another design challenge: How do we predict such *n*-length patterns (which do occur in practice, e.g., loops) while not incurring such a large cost (and corresponding waste) to do so?
+This leads to another design challenge: How do we predict such $n$-length patterns (which do occur in practice, e.g., loops) while not incurring such a large cost (and corresponding waste) to do so?
 
 ## 32. *N*-Bit History Predictor Quiz and Answers
 
@@ -870,25 +873,25 @@ This leads to another design challenge: How do we predict such *n*-length patter
 </center>
 
 Consider the following system:
-  * *n*-bit history
+  * $n$-bit history
   * 2-bit predictor per each history state
   * `1024` entries are required uniquely identify each branch instruction in the branch history table (BHT)
 
-For *`n`* values of `1`, `4`, `8`, and `16`:
+For $n$ values of `1`, `4`, `8`, and `16`:
   * What is the cost in bits?
   * How well does the predictor work on pattern `(NNNT)*`?
   * What is the number of 2-bit counters required for the pattern `(NT)*`?
 
 ***Answer and Explanation***:
 
-| *`n`* | Cost (bits) | Predicts Pattern `(NNNT)*` Accurately? | Number of 2-Bit Counters Required for Pattern `(NT)*` | Usage of Available 2-Bit Counters |
+| $n$ | Cost (bits) | Predicts Pattern `(NNNT)*` Accurately? | Number of 2-Bit Counters Required for Pattern `(NT)*` | Usage of Available 2-Bit Counters |
 |:---:|:---:|:---:|:---:|:---:|
-| `1` | `[(1 + 2*2`<sup>`1`</sup>`)]*1024 = 5*1024 = 5120` | no | `2` | `2/(2`<sup>`1`</sup>`) = 1` (`100%`) |
-| `4` | `[(4 + 2*2`<sup>`4`</sup>`)]*1024 = 36*1024 = 36864` | yes |`2` | `2/(2`<sup>`4`</sup>`) = 0.125` (`12.5%`) |
-| `8` | `[(8 + 2*2`<sup>`8`</sup>`)]*1024 = 520*1024 = 532480` | yes | `2` | `2/(2`<sup>`8`</sup>`) = 7.8125 × 10`<sup>`-3`</sup> (`~0.78%`) |
-| `16` | `[(16 + 2*16`<sup>`16`</sup>`)]*1024 = 131088*1024 = 134234112` | yes | `2` | `2/(2`<sup>`16`</sup>`) ≈ 3.05176 × 10`<sup>`-5`</sup> (`~0.003%`) |
+| `1` | $[(1 + 2 \times 2^{1})] \times 1024 = 5 \times 1024 = 5120$ | no | `2` | $\frac{2}{2^{1}} = 1$ (`100%`) |
+| `4` | $[(4 + 2 \times 2^{4})] \times 1024 = 36 \times 1024 = 36864$ | yes |`2` | $\frac{2}{2^{4}} = 0.125$ (`12.5%`) |
+| `8` | $[(8 + 2 \times 2^{8})] \times 1024 = 520 \times 1024 = 532480$ | yes | `2` | $\frac{2}{2^{8}} = 7.8125 \times 10^{-3}$ ($\approx 0.78\%$) |
+| `16` | $[(16 + 2 \times 16^{16})] \times 1024 = 131088 \times 1024 = 134234112$ | yes | `2` | $\frac{2}{2^{16}} \approx 3.05176 \times 10^{-5}$ ($\approx 0.003\%$) |
 
-By inspection, in general, recall (cf. Section 31) that an `n`-bit history predictor will be accurate for a pattern of length `≤ `*`n`*` + 1`.
+By inspection, in general, recall (cf. Section 31) that an $n$-bit history predictor will be accurate for a pattern of length $\le n + 1$.
 
 With respect to the 2-bit counters requirement:
 
@@ -902,7 +905,7 @@ N T N ⋯
 N T N T N    T    N    ⋯
         0101 1010 0101
 ```
-  * uses patterns `01` and `10` exclusively, thereby requiring ***two*** 2-bit counters (i.e., from the available `2`<sup>`4`</sup>` = 16`)
+  * uses patterns `01` and `10` exclusively, thereby requiring ***two*** 2-bit counters (i.e., from the available $2^{4} = 16$)
 
 (...and similarly for the 8-bit and 16-bit history predictors)
 
@@ -926,21 +929,21 @@ How many history bits should each entry have?
   * At least an `8`-bit history, to account for full traversal of the inner `for` loop
 
 How many 2-bit counters should each entry have?
-  * `2`<sup>`8`</sup>` = 256` 2-bit counters
+  * $2^{8} = 256$ 2-bit counters
 
 ***N.B.*** The pattern of the outer-`for` loop's condition-check branch statement is `(N N N N N N N N T)*`. Therefore, using `256` will result in many unused/wasted bits, since realistically only `9` are required to effectively predict this pattern.
 
 ## 34-36. History with Shared Counters
 
-So, then, how to reduce waste (i.e., how to have fewer than `2`<sup>`n`</sup> counters ***per entry***) while still maintaining a long history? That is the topic of this section.
+So, then, how to reduce waste (i.e., how to have fewer than $2^{n}$ counters ***per entry***) while still maintaining a long history? That is the topic of this section.
 
 <center>
 <img src="./assets/04-049.png" width="650">
 </center>
 
-As demonstrated in the previous section (cf. Section 33), for an `n`-bit history pattern, only *`O`*`(n)` (i.e., `n + 1`) counters are required to capture this effectively.
+As demonstrated in the previous section (cf. Section 33), for an $n$-bit history pattern, only $O(n)$ (i.e., $n + 1$) counters are required to capture this effectively.
 
-Therefore, with `2`<sup>`n`</sup> 2-bit counters available, one idea is to ***share*** these counters between the entries (i.e., rather than dedicating *all* of these counters on a *per-entry* basis). This introduces the possibility of conflict if two counters share the *same* bits, however, with a sufficiently large "pool" of counters (i.e., relative to the size/needs of a particular entry), such conflicts rarely occur in practice.
+Therefore, with $2^{n}$ 2-bit counters available, one idea is to ***share*** these counters between the entries (i.e., rather than dedicating *all* of these counters on a *per-entry* basis). This introduces the possibility of conflict if two counters share the *same* bits, however, with a sufficiently large "pool" of counters (i.e., relative to the size/needs of a particular entry), such conflicts rarely occur in practice.
 
 <center>
 <img src="./assets/04-050.png" width="650">
@@ -953,20 +956,20 @@ The operation of such a 2-bit counter is as shown in the figure above.
 
 ***N.B.*** In principle, the combination of PC index & PHT entry may *not* be unique with respect to the BHT entry, thereby yielding a collision/conflict in the BHT. However, this is typically not a practical issue, provided the size of the BHT is large relative to the PHT.
 
-For example, with a PC index comprised of `11` bits (with corresponding `11`-bit entries in the PHT) and a BHT of size `2`<sup>`11`</sup> entries, this requires an overall cost of `(2`<sup>`11`</sup>` × 11 history entries) + (2`<sup>`11`</sup>` × 2 two-bit counters) = 26 KBi`, which is much lower than the cost using an equivalent PHT of size `2`<sup>`11`</sup> entries (cf. *`O`*`(MBi)` to *`O`*`(GBi)`) instead of `11`-bit sized entries.
-  * ***N.B.*** Here, the unit `Bi` denotes `2`<sup>`10`</sup> based metric prefixes, e.g., `KBi = 2`<sup>`10`</sup>, `MBi = 2`<sup>`20`</sup>, etc. (cf. `KB = 10`<sup>`3`</sup>, `MB = 10`<sup>`6`</sup>, etc.)
+For example, with a PC index comprised of `11` bits (with corresponding `11`-bit entries in the PHT) and a BHT of size $2^{11}$ entries, this requires an overall cost of $(2^{11} \times 11\,\text{history entries}) + (2^{11} \times 2\,\text{two-bit counters}) = 26\,\mathrm{KBi}$, which is much lower than the cost using an equivalent PHT of size $2^{11}$ entries (cf. $O(\mathrm{MBi})$ to $O(\mathrm{GBi})$) instead of `11`-bit sized entries.
+  * ***N.B.*** Here, the unit `Bi` denotes $2^{10}$ based metric prefixes, e.g., $\mathrm{KBi} = 2^{10}$, $\mathrm{MBi} = 2^{20}$, etc. (cf. $\mathrm{KB} = 10^{3}$, $\mathrm{MB} = 10^{6}$, etc.)
 
 <center>
 <img src="./assets/04-051.png" width="650">
 </center>
 
-Consider the pattern `T T T T ...` (i.e., branch always taken). In this case, the corresponding entry in the PHT is `1 1 1 1 ...`, along with a fixed PC index for the branch. Therefore, performing the appropriate combination (i.e., via XOR), this requires only `1` counter (i.e., only `1` entry in the BHT table, using only one of its 2-bit counters). Even so, the total cost for this is the PHT entry (e.g., `11` bits) combined with the size of the 2-bit counter (which is still much less than `2`<sup>`n`</sup> combined with the 2-bit counter).
+Consider the pattern `T T T T ...` (i.e., branch always taken). In this case, the corresponding entry in the PHT is `1 1 1 1 ...`, along with a fixed PC index for the branch. Therefore, performing the appropriate combination (i.e., via XOR), this requires only `1` counter (i.e., only `1` entry in the BHT table, using only one of its 2-bit counters). Even so, the total cost for this is the PHT entry (e.g., `11` bits) combined with the size of the 2-bit counter (which is still much less than $2^{n}$ combined with the 2-bit counter).
 
 By the same reasoning, the pattern `N N N N ...` (with corresponding PHT entry `0 0 0 0 ...`) requires only `1` counter.
 
 The pattern `N T N T ...` generates two possible PHT entries `0 1 0 1 ...` and `1 0 1 0 ...`, and therefore requires `2` counters.
 
-In general, it is evident that many patterns will indeed have a small counter requirement. This leaves many available entries in the BHT for more complex patterns such as `N N N N T`, which may require the full `n` history bits (e.g., `16`), correspondingly using all `n` 2-bit counters. Therefore, this arrangement naturally allocates BHT entries proportionally to the requirements of the PHT. However, to avoid potential conflicts, the BHT should be large relative to the PHT (i.e., to avoid mapping to the *same* entry in the BHT via two different PC indices representing two distinct/different branches); by virtue of using a 2-bit-entry BHT, it is not difficult to have a large BHT in practice.
+In general, it is evident that many patterns will indeed have a small counter requirement. This leaves many available entries in the BHT for more complex patterns such as `N N N N T`, which may require the full $n$ history bits (e.g., `16`), correspondingly using all $n$ 2-bit counters. Therefore, this arrangement naturally allocates BHT entries proportionally to the requirements of the PHT. However, to avoid potential conflicts, the BHT should be large relative to the PHT (i.e., to avoid mapping to the *same* entry in the BHT via two different PC indices representing two distinct/different branches); by virtue of using a 2-bit-entry BHT, it is not difficult to have a large BHT in practice.
 
 ## 37. Pshare
 

@@ -78,33 +78,33 @@ As for the ***mesh***, to determine the overall throughput, it must first be det
 <img src="./assets/22-006A.png" width="250">
 </center>
 
-For a given core (e.g., the top-left, in the figure shown above), the throughput is split such that `1/3` (i.e., `3.33M` messages per second of the per-link total `10M` messages per second) goes to each adjacent core, and among those adjacent cores the remaining `1/3` of the bandwidth is split across the "downstream" links (i.e., `2 × (1/6)`).
+For a given core (e.g., the top-left, in the figure shown above), the throughput is split such that $\frac{1}{3}$ (i.e., `3.33M` messages per second of the per-link total `10M` messages per second) goes to each adjacent core, and among those adjacent cores the remaining $\frac{1}{3}$ of the bandwidth is split across the "downstream" links (i.e., $2 \times \left(\frac{1}{6}\right)$).
 
 <center>
 <img src="./assets/22-007A.png" width="250">
 </center>
 
-Therefore, the overall throughput of the top-left core (as in the figure shown above) is `1/3 + 1/6 = 1/2` to each adjacent core, and `1/6` apiece in the "downstream" links from those cores (i.e., the total "fractional throughput" balances out to `1` across the four links accordingly).
+Therefore, the overall throughput of the top-left core (as in the figure shown above) is $\frac{1}{3} + \frac{1}{6} = \frac{1}{2}$ to each adjacent core, and $\frac{1}{6}$ apiece in the "downstream" links from those cores (i.e., the total "fractional throughput" balances out to `1` across the four links accordingly).
 
 <center>
 <img src="./assets/22-008A.png" width="250">
 </center>
 
-Examining the top-right core, by similar rationale, this adds `1/2` apiece to adjacent links, and `1/6` apiece to the "downstream" links.
+Examining the top-right core, by similar rationale, this adds $\frac{1}{2}$ apiece to adjacent links, and $\frac{1}{6}$ apiece to the "downstream" links.
 
 <center>
 <img src="./assets/22-009A.png" width="350">
 </center>
 
-Examining the bottom-right core, by similar rationale, this adds `1/2` apiece to adjacent links, and `1/6` apiece to the "downstream" links.
+Examining the bottom-right core, by similar rationale, this adds $\frac{1}{2}$ apiece to adjacent links, and $\frac{1}{6}$ apiece to the "downstream" links.
 
 <center>
 <img src="./assets/22-010A.png" width="350">
 </center>
 
-Finally, examining the bottom-left core, by similar rationale, this adds `1/2` apiece to adjacent links, and `1/6` apiece to the "downstream" links.
+Finally, examining the bottom-left core, by similar rationale, this adds $\frac{1}{2}$ apiece to adjacent links, and $\frac{1}{6}$ apiece to the "downstream" links.
 
-In this manner, each link distributes the overall bandwidth evenly, resulting in a total of `4/3` on a per-link basis, or equivalently `(4/3) × 10M = 13.3 M` messages per second per link. Observe that this is still below the saturation limit per link (cf. `20M` messages per second per link).
+In this manner, each link distributes the overall bandwidth evenly, resulting in a total of $\frac{4}{3}$ on a per-link basis, or equivalently $\left(\frac{4}{3}\right) \times 10\,\mathrm{M} = 13.3\,\mathrm{M}$ messages per second per link. Observe that this is still below the saturation limit per link (cf. `20M` messages per second per link).
 
 Therefore, the overall speed up is `2`.
   * The bus-based system effectively throttles the overall throughput by half due reaching to the saturation limit (i.e., requires achieving at least `40M` messages per second to exhibit a "parity" speedup of `1`, but saturates at `20M` messages per second), an effective "speedup" of `0.5`.
@@ -150,7 +150,7 @@ Logically, a **distributed last level cache (LLC)** is a "single" cache (in the 
 However, this distributed last level cache (LLC) is still "sliced up" (i.e., forming a "disjoint set"), such that each tile (i.e., core and associated local cache[s]) receives a fractional part of the overall cache capacity.
 
 Therefore, in such a mesh network (as in the figure shown above), each tile contains the core, local caches (i.e., level 1 [L2] and level 2 [L2] caches), and a "slice" of the last level cache (i.e., level [L3] cache).
-  * For example, if each such "slice" is `1 MB` in size, then the corresponding size of the distributed last level cache (LLC) is `N × 1 MB` (where here `N = 4`). Furthermore, note that this scales accordingly as the number of cores (i.e., `N`) increases.
+  * For example, if each such "slice" is `1 MB` in size, then the corresponding size of the distributed last level cache (LLC) is $N \times 1\,\mathrm{MB}$ (where here $N = 4$). Furthermore, note that this scales accordingly as the number of cores (i.e., $N$) increases.
 
 A ***key advantage*** here is that while the overall capacity increases proportionally to the cores, there is ***no*** longer a single entry point, but rather ***each*** slice of the last level cache (LLC) has its ***own*** entry point. This in turn ***distributes*** the traffic among the caches, thereby avoiding strain on any particular link.
 
@@ -177,7 +177,7 @@ To mitigate this issue, another approach is to distribute the data in a round-ro
 <img src="./assets/22-015A.png" width="650">
 </center>
 
-Consider a system comprised of `16` cores, organized as a `4×4` mesh (as in the figure shown above).
+Consider a system comprised of `16` cores, organized as a $4 \times 4$ mesh (as in the figure shown above).
   * A single ***tile*** in this mesh is comprised of a core, level 1 (L1) and level 2 (L2) caches, and a slice of the level 3 (L3) cache
 
 Furthermore, the level 3 (L3) cache is characterized as follows:
@@ -191,7 +191,7 @@ If the core in tile `0` issues a memory request `LW 0x1234567` (where `0x1234567
 
 ***Explanation***:
 
-Given a `256 bytes` block size, the least-significant `8` bits (i.e., `log_2(256) = 8`) indicate the block offset, whereas the remaining bits comprise the index. Furthermore, the next-least-significant bits in this index portion specify the tile.
+Given a `256 bytes` block size, the least-significant `8` bits (i.e., $\log_2(256) = 8$) indicate the block offset, whereas the remaining bits comprise the index. Furthermore, the next-least-significant bits in this index portion specify the tile.
 
 Therefore, since there are `16` tiles, the corresponding `16` least-significant bits (equivalent to a single hex digit) of the index portion identify the tile, i.e., `0x6`, or tile `6`.
 
@@ -333,20 +333,20 @@ What is the correspondingly achievable frequency and total execution time (accou
 
 ***Explanation***:
 
-With respect to frequency, in the case of `2` cores, each core consumes half of the `100 W` total power, or `50 W` per core. Therefore, the corresponding frequency scaling factor (cf. Section 13) is $\sqrt[3]{{{\textstyle{1 \over 2}}}} = 0.8$ , or `0.8 × 5.0 GHz = 4.0 GHz`.
+With respect to frequency, in the case of `2` cores, each core consumes half of the `100 W` total power, or `50 W` per core. Therefore, the corresponding frequency scaling factor (cf. Section 13) is $\sqrt[3]{{{\textstyle{1 \over 2}}}} = 0.8$ , or $0.8 \times 5.0\,\mathrm{GHz} = 4.0\,\mathrm{GHz}$.
 
-With respect to frequency, in the case of `4` cores, each core consumes a quarter of the `100 W` total power, or `25 W` per core. Therefore, the corresponding frequency scaling factor (cf. Section 13) is $\sqrt[3]{{{\textstyle{1 \over 4}}}} = 0.63$ , or `0.63 × 5.0 GHz = 3.2 GHz`.
+With respect to frequency, in the case of `4` cores, each core consumes a quarter of the `100 W` total power, or `25 W` per core. Therefore, the corresponding frequency scaling factor (cf. Section 13) is $\sqrt[3]{{{\textstyle{1 \over 4}}}} = 0.63$ , or $0.63 \times 5.0\,\mathrm{GHz} = 3.2\,\mathrm{GHz}$.
 
 ***N.B.*** Subsequent determination of the total execution time must account for ***both*** the change in frequency ***and*** the change in level of parallelism. As a reference point, `100%` of execution on the single-core configuration (i.e., parallelism of `1`) takes `100 s` to complete.
 
 With respect to total execution time, in the case of `2` cores:
-  * Parallelism is `[0.20 × 1] + [0.80 × (1/2)] = 0.6` if ignoring frequencies, or equivalently `0.60 × 100 s = 60 s`.
+  * Parallelism is $[0.20 \times 1] + [0.80 \times (1/2)] = 0.6$ if ignoring frequencies, or equivalently $0.60 \times 100\,\mathrm{s} = 60\,\mathrm{s}$.
     * ***N.B.*** Increased parallelism yields a corresponding ***fractional*** execution time.
-  * However, taking frequencies into account, this "unscaled" execution time must account for the corresponding slowdown of the frequency in the case of `2` cores, i.e., `60 s × (5.0 GHz / 4.0 GHz) = 75 s`.
+  * However, taking frequencies into account, this "unscaled" execution time must account for the corresponding slowdown of the frequency in the case of `2` cores, i.e., $60\,\mathrm{s} \times \left(\frac{5.0\,\mathrm{GHz}}{4.0\,\mathrm{GHz}}\right) = 75\,\mathrm{s}$.
 
 Similarly, with respect to total execution, in the case of `4` cores:
-  * Parallelism is `[0.20 × 1] + [0.30 × (1/2)] + [0.40 × (1/3)] + [0.10 × (1/4)] = 0.6` if ignoring frequencies, or equivalently `0.508 × 100 s = 50.8 s`.
-  * Additionally, taking frequencies into account, the corresponding total execution time is `50.8 s × (5.0 GHz / 3.2 GHz) = 79.4 s`.
+  * Parallelism is $[0.20 \times 1] + [0.30 \times (1/2)] + [0.40 \times (1/3)] + [0.10 \times (1/4)] = 0.6$ if ignoring frequencies, or equivalently $0.508 \times 100\,\mathrm{s} = 50.8\,\mathrm{s}$.
+  * Additionally, taking frequencies into account, the corresponding total execution time is $50.8\,\mathrm{s} \times \left(\frac{5.0\,\mathrm{GHz}}{3.2\,\mathrm{GHz}}\right) = 79.4\,\mathrm{s}$.
 
 To summarize:
 
@@ -372,9 +372,9 @@ In fact, modern processors do this, e.g., Intel's Core i7-4702MQ processor (debu
   * The specified design power consumption limit is `37 W`
   * The processor chip is comprised of `4` cores, each operating at a "normal" clock frequency of `2.2 GHz`
 
-However, additionally, the processor has a "turbo" clock frequency of `3.2 GHz` when running on only ***one*** core, corresponding to a factor of `1.45×` the normal frequency, or equivalent to a total power consumption of `3×` relative to "normal." But why is this only `3×`, rather than `4×` (i.e., for a corresponding `4` cores processor)?
+However, additionally, the processor has a "turbo" clock frequency of `3.2 GHz` when running on only ***one*** core, corresponding to a factor of $1.45 \times$ the normal frequency, or equivalent to a total power consumption of $3 \times$ relative to "normal." But why is this only $3 \times$, rather than $4 \times$ (i.e., for a corresponding `4` cores processor)?
 
-The reason for this is that the overall chip power consumption is not the only relevant factor here. Additionally, given a relatively large chip with `4` constituent cores (as in the figure shown above), as one such "turbo-clocked" core proceeds to heat up, this heat will consequently spread into the adjacent cores. At an increased power factor of `3×`, the processor is still capable of distributing this heat evenly across the chip, however, beyond this, performance will degrade accordingly.
+The reason for this is that the overall chip power consumption is not the only relevant factor here. Additionally, given a relatively large chip with `4` constituent cores (as in the figure shown above), as one such "turbo-clocked" core proceeds to heat up, this heat will consequently spread into the adjacent cores. At an increased power factor of $3 \times$, the processor is still capable of distributing this heat evenly across the chip, however, beyond this, performance will degrade accordingly.
 
 <center>
 <img src="./assets/22-026.png" width="650">
@@ -383,7 +383,7 @@ The reason for this is that the overall chip power consumption is not the only r
 Another representative example is Intel's Core i7-4771 processor (debuted in Q3 2013), intended for desktop computers, characterized as follows:
   * The specified design power consumption limit is `84 W`
   * The processor chip is comprised of `4` cores, each operating at a "normal" clock frequency of `3.5 GHz`
-  * The "turbo" clock frequency is `3.9 GHz`, corresponding to a factor of `1.11×` the normal frequency, or equivalent to a total power consumption of only `1.38×` relative to "normal"
+  * The "turbo" clock frequency is `3.9 GHz`, corresponding to a factor of $1.11 \times$ the normal frequency, or equivalent to a total power consumption of only $1.38 \times$ relative to "normal"
     * With this being a more "standard" processor, it has much better cooling (relative to a laptop processor), and is consequently able to operate at a much higher total power consumption level, however, this also implies a higher baseline operating temperature to begin with, so there is a smaller "temperature headroom" (i.e., staying within the operational limits of the chip) to work with in the first place.
 
 ***N.B.*** This trend is fairly typical: Cores designed for relatively low-power devices have more flexibility with respect to "shifting around" (i.e., among cores) this total power budget accordingly, whereas operating closer to the physical limits reduces this "flexibility" accordingly.
@@ -423,7 +423,7 @@ Such a representative device is characterized as follows:
   * `4` cores per chip
   * Each core supports `2`-way simultaneous multi-threading (SMT)
 
-Insofar as both the ***programmer*** and the ***operating system*** are concerned, this device is characterized by effectively `2 × 4 × 2 = 16` available execution threads at any given time (i.e., `16` single-threaded programs, one multi-threaded program using up to all `16` threads, or some combination thereof). A relatively simple operating system treats all `16` of these threads (denoted by magenta in the figure shown above) as equivalent "cores" (denoted by teal boxes/squares in the figure shown above).
+Insofar as both the ***programmer*** and the ***operating system*** are concerned, this device is characterized by effectively $2 \times 4 \times 2 = 16$ available execution threads at any given time (i.e., `16` single-threaded programs, one multi-threaded program using up to all `16` threads, or some combination thereof). A relatively simple operating system treats all `16` of these threads (denoted by magenta in the figure shown above) as equivalent "cores" (denoted by teal boxes/squares in the figure shown above).
 
 However, this can give rise to a ***problem***. Consider the situation whereby `3` threads are currently available (denoted by green in the figure shown above).
   * The operating system simply maps these `3` threads to equivalent "cores," being otherwise oblivious to the distribution of these threads among the two physical chips, as well as among each chips four constituent cores.

@@ -17,9 +17,10 @@ When considering **performance**, we typically associate this with processor spe
   2. **throughput** - the number of operations per-unit time (e.g., `ops/s`)
 
 It may seem intuitive that latency and throughput are inverses of each other; however, this is not necessarily true, i.e., in general:
-```
-throughput ≠ 1/latency
-```
+
+$$
+\text{throughput} \ne \frac{1}{\text{latency}}
+$$
 
 Consider a car assembly line, having the following sequential operations:
   1. begin with a bare chassis
@@ -27,7 +28,7 @@ Consider a car assembly line, having the following sequential operations:
   3. add wheels
   4. install the frame (doors, hood, etc.)
 
-For this assembly process, the latency is the total duration of assembly (e.g., `4` hours). However, this assembly process occurs continuously (e.g., when a chassis is moved from stage 1 to stage 2, another chassis replaces it in stage 1 immediately thereafter; and so on), resulting in a throughput of `5` cars/hour (assuming the four operations comprise 20 sub-steps), i.e., rather than simply `1/(4 hr) = 0.25/hr`.
+For this assembly process, the latency is the total duration of assembly (e.g., `4` hours). However, this assembly process occurs continuously (e.g., when a chassis is moved from stage 1 to stage 2, another chassis replaces it in stage 1 immediately thereafter; and so on), resulting in a throughput of `5` cars/hour (assuming the four operations comprise 20 sub-steps), i.e., rather than simply $\frac{1}{4\,\mathrm{hr}} = \frac{0.25}{\mathrm{hr}}$.
 
 ## 3. Latency and Throughput Quiz and Answers
 
@@ -43,7 +44,7 @@ Consider a website for ordering penguin-shaped USB drives having the following f
 
 What is the throughput and latency for this website?
   * Throughput
-    * `(2 orders)/(1 ms) = 2000 orders/s` - both servers process an order simultaneously over the *same* `1 ms` time interval, thereby achieving a higher throughput relative to a *single* server processing orders by itself
+    * $\frac{2\,\text{orders}}{1\,\mathrm{ms}} = 2000\,\text{orders}/\mathrm{s}$ - both servers process an order simultaneously over the *same* `1 ms` time interval, thereby achieving a higher throughput relative to a *single* server processing orders by itself
   * Latency
     * `1 ms` - as given in the prompt
 
@@ -55,24 +56,29 @@ What is the throughput and latency for this website?
 
 We can therefore measure performance as either latency or throughput. So, then, how do we ***compare*** performance of two (or more) different systems?
 
-For example, consider how to substantiate the claim "*System X is N times faster than System Y.*" Typically, in such a characterization, we define the **speedup** as follows:
-```
-speedup = N
-```
+For example, consider how to substantiate the claim "*System $X$ is $N$ times faster than System $Y$.*" Typically, in such a characterization, we define the **speedup** as follows:
+
+$$
+\text{speedup} = N
+$$
 
 where:
-```
-N = speed(X)/speed(Y)
-```
+
+$$
+N = \frac{\operatorname{speed}(X)}{\operatorname{speed}(Y)}
+$$
 
 With this characterization, there is a distinction between comparing with respect to latency vs. with respect to throughput, i.e.,:
-```
-N = latency(Y)/latency(X)
-```
+
+$$
+N = \frac{\operatorname{latency}(Y)}{\operatorname{latency}(X)}
+$$
+
 vs.
-```
-N = throughput(X)/throughput(Y)
-```
+
+$$
+N = \frac{\operatorname{throughput}(X)}{\operatorname{throughput}(Y)}
+$$
 
 ***N.B.*** For latency, in general, speed(X) is not directly proportional to latency(X), but rather there is an inverse relationship instead (i.e., the longer the latency, the slower the speed).
 
@@ -81,18 +87,18 @@ N = throughput(X)/throughput(Y)
 Assume that an old laptop takes `4 hours` to compress a video, while a new laptop can perform this same task in `10 minutes`.
 
 What is the speedup of the new laptop relative to the old laptop?
-  * `speedup = latency(old)/latency(new) = (4 hr × 60 mins/hr)/(10 min) = 24`
+  * $\text{speedup} = \frac{\operatorname{latency}(\text{old})}{\operatorname{latency}(\text{new})} = \frac{4\,\mathrm{hr} \times 60\,\text{mins}/\mathrm{hr}}{10\,\text{min}} = 24$
 
-***N.B.*** Intuitively, `speedup > 1` indicates that the new system is *faster* than the old system; conversely, `speedup < 1` indicates that the new system is *slower* than the old system. With this intuition, incorrectly calculating speedup in this example via throughputs (i.e., `speedup = 10/240 = 0.04`) yields an unintuitive result.
+***N.B.*** Intuitively, $\text{speedup} > 1$ indicates that the new system is *faster* than the old system; conversely, $\text{speedup} < 1$ indicates that the new system is *slower* than the old system. With this intuition, incorrectly calculating speedup in this example via throughputs (i.e., $\text{speedup} = \frac{10}{240} = 0.04$) yields an unintuitive result.
 
 ## 6. Performance Comparison 2 Quiz and Answers
 
 Consider again the laptop which can compress a video in `10 minutes`. Now, assume that it falls down the storm drain, and we are forced to use the old laptop instead, which can compress the same video in `4 hours`.
 
 What is the speedup of the old laptop relative to the new laptop?
-  * `speedup = latency(new)/latency(old) = (10 min)/(4 hr × 60 mins/hr) = 0.04`
+  * $\text{speedup} = \frac{\operatorname{latency}(\text{new})}{\operatorname{latency}(\text{old})} = \frac{10\,\text{min}}{4\,\mathrm{hr} \times 60\,\text{mins}/\mathrm{hr}} = 0.04$
 
-***N.B.*** As before, intuition can help with interpreting the result. In this case, it is sensible that indeed the older system has a "slow speedup" (i.e., `speedup < 1`).
+***N.B.*** As before, intuition can help with interpreting the result. In this case, it is sensible that indeed the older system has a "slow speedup" (i.e., $\text{speedup} < 1$).
 
 ## 7. Speedup
 
@@ -101,14 +107,14 @@ What is the speedup of the old laptop relative to the new laptop?
 </center>
 
 As demonstrated in the preceding quizzes, the value of `speedup` can have various ranges:
-  * `speedup > 1` suggests ***improved*** performance (i.e., either via shorter execution time or via higher throughput)
-  * `speedup < 1` suggests **decreased** performance (i.e., either via longer execution time or via lower throughput)
+  * $\text{speedup} > 1$ suggests ***improved*** performance (i.e., either via shorter execution time or via higher throughput)
+  * $\text{speedup} < 1$ suggests **decreased** performance (i.e., either via longer execution time or via lower throughput)
 
 As a final note, beware of the following relationships:
-  * `performance ~ throughput`
-  * `performance ~ 1/latency`
+  * $\text{performance} \propto \operatorname{throughput}$
+  * $\text{performance} \propto \frac{1}{\operatorname{latency}}$
 
-(where `~` indicates "proportional to")
+(where $\propto$ indicates "proportional to")
 
 ## 8. Measuring Performance
 
@@ -117,9 +123,10 @@ As a final note, beware of the following relationships:
 </center>
 
 Recall the following relationship:
-```
-performance ~ 1/(execution time)
-```
+
+$$
+\text{performance} \propto \frac{1}{\text{execution time}}
+$$
 
 In this relationship, `execution time` is an important consideration: On what **workload** does this measured time apply? (i.e., What exactly should be run on the two systems to compare them?)
 
@@ -215,31 +222,34 @@ If there are, say, 26 applications in a benchmark suite, how do we summarize the
 
 | Application | Computer X Execution Time | Computer Y Execution Time | Speedup |
 |:---:|:---:|:---:|:---:|
-| A | `9 s` | `18 s` | `18/9 = 2` |
-| B | `19 s` | `7 s` | `7/19 = 0.7` |
-| C | `5 s` | `11 s` | `11/5 = 2.2` |
+| A | `9 s` | `18 s` | $\frac{18}{9} = 2$ |
+| B | `19 s` | `7 s` | $\frac{7}{19} = 0.7$ |
+| C | `5 s` | `11 s` | $\frac{11}{5} = 2.2$ |
 
 Typically, we use a metric such as the **average execution time** (i.e., via **arithmetic mean**) to characterize the individual systems:
-  * Computer X: `(9 + 10 + 5 s)/3 = 8 s`
-  * Computer Y: `(18 + 7 + 11 s)/3 = 12 s`
+  * Computer X: $\frac{9 + 10 + 5\,\mathrm{s}}{3} = 8\,\mathrm{s}$
+  * Computer Y: $\frac{18 + 7 + 11\,\mathrm{s}}{3} = 12\,\mathrm{s}$
 
 When examining the average speedup *between* the two systems, there are two possibilities:
-  * average of speedups: `(2 + 0.7 + 2.2)/3 = 1.63`
-  * speedup via average execution times: `12/8 = 1.5`
+  * average of speedups: $\frac{2 + 0.7 + 2.2}{3} = 1.63$
+  * speedup via average execution times: $\frac{12}{8} = 1.5$
 
-However, taking the average of the individual applications' speedups is not appropriate for reporting the average execution time (the speedup using the average execution times is not equivalent to the average of the individual applications' speedups). Instead, a more suitable approach is to use the **geometric mean** for *both* the applications' execution times *and* the speedups. The geometric mean is defined as follows (given `n` measurements):
-```
-geometric mean = (i_1 × i_2 × ⋯ × i_n)^(1/n)
-```
+However, taking the average of the individual applications' speedups is not appropriate for reporting the average execution time (the speedup using the average execution times is not equivalent to the average of the individual applications' speedups). Instead, a more suitable approach is to use the **geometric mean** for *both* the applications' execution times *and* the speedups. The geometric mean is defined as follows (given $n$ measurements):
+
+$$
+\text{geometric mean} = (i_1 \times i_2 \times \cdots \times i_n)^{1/n}
+$$
 
 Therefore, via the geometric mean:
-```
-geometric mean of Y/geometric mean of X = [(9*10*5)^(1/3)]/[(18*7*11)^(1/3)]
-                                        = 11.15/7.66
-                                        = 1.456
-             geometric mean of speedups = [(9/18)*(10/7)*(5/11)]^(1/3)
-                                        = 1.456
-```
+
+$$
+\begin{aligned}
+\frac{\text{geometric mean of }Y}{\text{geometric mean of }X} &= \frac{(9 \times 10 \times 5)^{1/3}}{(18 \times 7 \times 11)^{1/3}} \\
+&= \frac{11.15}{7.66} = 1.456 \\
+\text{geometric mean of speedups} &= \left(\frac{9}{18}\times\frac{10}{7}\times\frac{5}{11}\right)^{1/3} \\
+&= 1.456
+\end{aligned}
+$$
 
 ***N.B.*** Observe that when using the geometric mean, the computations are ***equivalent*** using either the geometric means of the execution times *or* of the individual speedups.
 
@@ -255,9 +265,9 @@ Consider the following benchmark comparing an old laptop to a new laptop:
 | Virus Scanner | `8` |
 
 What is the ***overall*** speedup going from the old laptop to the new laptop?
-  * `(2*8)^(1/2) = 4`
+  * $(2 \times 8)^{1/2} = 4$
 
-***N.B.*** As indicated previously (cf. Section 13), arithmetic means (e.g., `(2 + 8)/2 = 5`) are ***not*** appropriate for comparison when dealing with ratios (e.g., speedups), therefore, the geometric mean is used instead.
+***N.B.*** As indicated previously (cf. Section 13), arithmetic means (e.g., $\frac{2 + 8}{2} = 5$) are ***not*** appropriate for comparison when dealing with ratios (e.g., speedups), therefore, the geometric mean is used instead.
 
 ## 15. Iron Law of Performance
 
@@ -266,14 +276,20 @@ What is the ***overall*** speedup going from the old laptop to the new laptop?
 </center>
 
 A large part of this course will focus on the processor itself. Therefore, the **processor (CPU) time** can be expressed as follows (called the **Iron Law of Performance**):
-```
-CPU Time = # instructions in the program × cycles per instruction × clock cycle time
-```
+
+$$
+\begin{aligned}
+\text{CPU Time} &= \text{\# instructions in the program} \\
+&\quad {}\times \text{cycles per instruction} \\
+&\quad {}\times \text{clock cycle time}
+\end{aligned}
+$$
 
 ***N.B.*** Per dimensional analysis:
-```
-CPU Time [=] (instructions/program) × (cycles/instruction) × (s/cycle) [=] s/program
-```
+
+$$
+\text{CPU Time}\ [=]\ \frac{\text{instructions}}{\text{program}} \times \frac{\text{cycles}}{\text{instruction}} \times \frac{\mathrm{s}}{\text{cycle}}\ [=]\ \frac{\mathrm{s}}{\text{program}}
+$$
 
 To understand why this constitutes the CPU time, consider the constituent components, which reflect various aspects of the computer architecture and related areas.
   1. number of instructions in the program
@@ -301,7 +317,7 @@ Consider the following system:
   * The processor clock cycle speed/frequency is `3 GHz`
 
 What is the total execution time of the program on this processor?
-  * `(3 * 10^9 instructions) × (2 cycles/instruction) × [1/(3 * 10^9 cycles/s)] = 2 s`
+  * $(3 \times 10^{9}\,\text{instructions}) \times \left(2\,\text{cycles}/\text{instruction}\right) \times \left[\frac{1}{3 \times 10^{9}\,\text{cycles}/\mathrm{s}}\right] = 2\,\mathrm{s}$
 
 ## 17. Iron Law for Unequal Instruction Times
 
@@ -310,13 +326,14 @@ What is the total execution time of the program on this processor?
 </center>
 
 The Iron Law of Performance can be applied when spending a constant number of cycles for each instruction (cf. Section 15). Additionally, if there are ***unequal*** instructions execution times (i.e., spending variable numbers of cycles for different instructions), the Iron Law of Performance can be generalized as follows:
-```
-CPU Time = sum(IC_i × CPI_i) × (time/cycle)
-```
+
+$$
+\text{CPU Time} = \left(\sum_i \mathrm{IC}_i \times \mathrm{CPI}_i\right) \times \frac{\text{time}}{\text{cycle}}
+$$
 
 where:
-  * `IC_i` denotes the instructions count for instruction `i`
-  * `CPI_i` denotes the cycles per instruction for instruction `i`
+  * $\mathrm{IC}_{i}$ denotes the instructions count for instruction $i$
+  * $\mathrm{CPI}_{i}$ denotes the cycles per instruction for instruction $i$
 
 Here, as before, the `sum()` equivalently computes the total number of cycles required to execute the program over all of the constituent instructions.
 
@@ -331,7 +348,14 @@ Consider the following system:
   * The processor clock cycle speed/frequency is `4 GHz`
 
 What is the total execution time of the program on this processor?
-  * `[(10 * 10^9 ins * 4 cycles/ins) + (15 * 10^9 ins * 2 cycles/ins) + (5 * 10^9 ins * 3 cycles/ins) + (20 * 10^9 ins * 1 cycle/ins)] × [1/(4 * 10^9 cycles/s)] = 105/4 s = 26.25 s`
+  * $$
+    \begin{aligned}
+    &\bigl[(10 \times 10^9\,\text{ins} \times 4\,\text{cycles/ins}) + (15 \times 10^9\,\text{ins} \times 2\,\text{cycles/ins}) \\
+    &\quad {}+ (5 \times 10^9\,\text{ins} \times 3\,\text{cycles/ins}) + (20 \times 10^9\,\text{ins} \times 1\,\text{cycle/ins})\bigr] \\
+    &\quad {}\times \frac{1}{4 \times 10^9\,\text{cycles/s}} \\
+    &= \frac{105}{4}\,\mathrm{s} = 26.25\,\mathrm{s}
+    \end{aligned}
+    $$
 
 ## 19. Amdahl's Law
 
@@ -340,11 +364,12 @@ What is the total execution time of the program on this processor?
 </center>
 
 **Amdahl's Law** considers the resulting system speedup when only *part* of the program (i.e., only *some* of the constituent instructions) is changed. In this situation, the **overall speedup** is as follows:
-```
-speedup = 1/[(1 - Frac_ENH) + (FRAC_ENH/speedup_ENH)]
-```
 
-where `Frac`<sub>`ENH`</sub> is the fraction (or percentage) of the original execution ***time*** (i.e., ***not*** of the number of instructions, etc.) that is affected by the change/enhancement.
+$$
+\text{speedup} = \frac{1}{(1 - \mathrm{Frac}_{\mathrm{ENH}}) + \frac{\mathrm{Frac}_{\mathrm{ENH}}}{\mathrm{speedup}_{\mathrm{ENH}}}}
+$$
+
+where $\mathrm{Frac}_{\mathrm{ENH}}$ is the fraction (or percentage) of the original execution ***time*** (i.e., ***not*** of the number of instructions, etc.) that is affected by the change/enhancement.
 
 ## 20. Amdahl's Law Quiz and Answers
 
@@ -364,17 +389,22 @@ Furthermore, the following are given:
 
 What is the overall speedup of the system?
   * via Iron Law:
-  ```
-  speedup = {[(0.4 * 1) + (0.2 * 4) + (0.3 * 2) + (0.1 * 3) cycles/ins] × (50 * 10^9 ins) × [1/(2 * 10^9 cycles/s)]} /
-            {[(0.4 * 1) + (0.2 * 2) + (0.3 * 2) + (0.1 * 3) cycles/ins] × (50 * 10^9 ins) × [1/(2 * 10^9 cycles/s)]}
-          = 1.24
-  ```
 
-***N.B.*** While it may seem appropriate to apply Amdahl's Law as follows (via `Frac`<sub>`ENH`</sub>` = 20%` per instruction `BRANCH`):
-```
-speedup = 1/[(1 - 0.2) + (0.2/(4/2))] = 1/0.9 = 1.111
-```
-this does ***not*** apply here. This is because `Frac`<sub>`ENH`</sub> is only with respect to the instruction `BRANCH` (i.e., its quantity), ***not*** with respect to the overall execution time of the system/program. Recall (cf. Section 19) that Amdahl's Law only applies to execution time, but ***not*** to instructions count or to other such factors.
+$$
+\text{speedup} = \frac{
+\begin{gathered}[(0.4 \times 1) + (0.2 \times 4) + (0.3 \times 2) + (0.1 \times 3)\,\text{cycles}/\text{ins}]\\ {}\times (50 \times 10^9\,\text{ins}) \times \frac{1}{2 \times 10^9\,\text{cycles/s}}\end{gathered}
+}{
+\begin{gathered}[(0.4 \times 1) + (0.2 \times 2) + (0.3 \times 2) + (0.1 \times 3)\,\text{cycles}/\text{ins}]\\ {}\times (50 \times 10^9\,\text{ins}) \times \frac{1}{2 \times 10^9\,\text{cycles/s}}\end{gathered}
+} = 1.24
+$$
+
+***N.B.*** While it may seem appropriate to apply Amdahl's Law as follows (via $\mathrm{Frac}_{\mathrm{ENH}} = 20\%$ per instruction `BRANCH`):
+
+$$
+\text{speedup} = \frac{1}{(1 - 0.2) + \frac{0.2}{4/2}} = \frac{1}{0.9} = 1.111
+$$
+
+this does ***not*** apply here. This is because $\mathrm{Frac}_{\mathrm{ENH}}$ is only with respect to the instruction `BRANCH` (i.e., its quantity), ***not*** with respect to the overall execution time of the system/program. Recall (cf. Section 19) that Amdahl's Law only applies to execution time, but ***not*** to instructions count or to other such factors.
 
 ## 21. Amdahl's Law: Implications
 
@@ -385,20 +415,21 @@ this does ***not*** apply here. This is because `Frac`<sub>`ENH`</sub> is only w
 Let us now examine the implications of Amdahl's Law with respect to system improvements.
 
 Recall Amdahl's law (cf. Section 19), as follows:
-```
-speedup = 1/[(1 - Frac_ENH) + (FRAC_ENH/speedup_ENH)]
-```
+
+$$
+\text{speedup} = \frac{1}{(1 - \mathrm{Frac}_{\mathrm{ENH}}) + \frac{\mathrm{Frac}_{\mathrm{ENH}}}{\mathrm{speedup}_{\mathrm{ENH}}}}
+$$
 
 Consider the following two enhancements:
 
 | Enhancement | Description | Overall Speedup (via Amdahl's Law) |
 |:---:|:---:|:---:|
-| 1 | speedup of 20 on 10% of execution time | `1/[(1-0.1) + 0.1/20] = 1.105` |
-| 2 | speedup of 1.6 on 80% of execution time | `1/[(1-0.8) + 0.8/1.6] = 1.43` |
+| 1 | speedup of 20 on 10% of execution time | $\frac{1}{(1-0.1) + 0.1/20} = 1.105$ |
+| 2 | speedup of 1.6 on 80% of execution time | $\frac{1}{(1-0.8) + 0.8/1.6} = 1.43$ |
 
 Comparing the above, it is therefore generally ***better*** to have a smaller speedup on a larger fraction of the system execution time (Enhancement 2) than to have a larger speedup on a smaller fraction of the system execution time (Enhancement 1).
 
-Examining Enhancement 1, consider the limiting extreme of an infinite speedup: `1/[(1-0.1) + 0.1/∞] = 1.111`. Even in this best-case scenario, Enhancement 2 still provides a better overall speedup.
+Examining Enhancement 1, consider the limiting extreme of an infinite speedup: $\frac{1}{(1-0.1) + 0.1/ \infty} = 1.111$. Even in this best-case scenario, Enhancement 2 still provides a better overall speedup.
   * ***N.B.*** A speedup of `20` is already considerably high (and difficult to achieve in practice), so the extreme case of `∞` provides a useful demonstration, but is not otherwise practically feasible.
 
 The overall conclusion from this analysis therefore suggests to ***make the common case fast*** (i.e., focus on speedup on that component(s) of the system which occupies the largest fraction of the overall execution time).
@@ -418,11 +449,11 @@ Furthermore, the clock frequency is `2 GHz`.
 
 Which of the following possible improvements is the best? (Select the correct option.)
   * Decrease CPI from `4` to `3` for instruction `BRANCH`
-    * `INCORRECT` - `1/[(1-0.2) + 0.2/(4/3)] = 1.05`
+    * `INCORRECT` - $\frac{1}{(1-0.2) + \frac{0.2}{4/3}} = 1.05$
   * Increase clock frequency from `2 GHz` to `2.3 GHz`
-    * `CORRECT` - `1/[(1-1) + 1/(2.3/2)] = 1.15`
+    * `CORRECT` - $\frac{1}{(1-1) + \frac{1}{2.3/2}} = 1.15$
   * Decrease CPI from `3` to `2` for instruction `STORE`
-    * `INCORRECT` - `1/[(1-0.1) + 0.1/(3/2)] = 1.034`
+    * `INCORRECT` - $\frac{1}{(1-0.1) + \frac{0.1}{3/2}} = 1.034$
 
 ***N.B.*** Observe that increasing the clock frequency impacts `100%` of the system execution time, compared to the relatively smaller system-wide impacts of the instructions `BRANCH` (`20%`) AND `STORE` (`10%`).
 
@@ -435,10 +466,10 @@ Which of the following possible improvements is the best? (Select the correct op
 Now consider so-called **Lhadma's Law**, a corollary to Amdahl's Law (which suggests to make the common case fast): Do not adversely impact the uncommon case too excessively (i.e., in the process of making the common case fast).
 
 Consider the following demonstrative example:
-  * An improvement/speedup of `2×` on `90%` of the execution time
-  * But a corresponding slowdown of the rest of the system by `10×`
+  * An improvement/speedup of $2 \times$ on `90%` of the execution time
+  * But a corresponding slowdown of the rest of the system by $10 \times$
 
-The overall speedup is therefore: `1/{[0.1/(1/10)] + [0.9/(2/1)]} = 1/[1 + 0.45] = 0.7`
+The overall speedup is therefore: $\frac{1}{\frac{0.1}{1/10} + \frac{0.9}{2/1}} = \frac{1}{1 + 0.45} = 0.7$
 
 This suggests an overall *slowdown* of the system. In fact, even if the `90%` were improved by a factor of `∞`, the limit on the overall speedup would be only `1` (i.e., no net speedup). Therefore, with a worsening of even a relatively small part of the overall system (e.g., `10%`), the resulting impact on the overall system speedup can be net negative!
 
@@ -452,9 +483,9 @@ A final consequence of Amdahl's Law to consider is that of the **law of diminish
 
 Consider a processor Gen 1 whose execution can be divided into two phases (as denoted by purple and blue in the figure shown above), each of which constitute approximately half of the overall execution time.
 
-In the subsequent Gen 2 processor, the blue phase is sped up by `2×`. The overall speedup with respect to Gen 1 is then: `1/[(1-0.5) + 0.5/2] = 1.33`
+In the subsequent Gen 2 processor, the blue phase is sped up by $2 \times$. The overall speedup with respect to Gen 1 is then: $\frac{1}{(1-0.5) + 0.5/2} = 1.33$
 
-Similarly, in the subsequent Gen 3 processor, the blue phase is again sped up by `2×`. The overall speedup with respect to Gen 2 is then: `1/[(1-1/3) + (1/3)/2] = 1.2`
+Similarly, in the subsequent Gen 3 processor, the blue phase is again sped up by $2 \times$. The overall speedup with respect to Gen 2 is then: $\frac{1}{(1-1/3) + (1/3)/2} = 1.2$
 
 Therefore, inasmuch as the blue phase constitutes a decreasing fraction of the overall execution time in subsequent generations of the processor, speeding up this phase generation-over-generation yields a marginally diminishing improvement in the speedup. Consequently, eventually there will be practically no speedup observed generation-over-generation.
 

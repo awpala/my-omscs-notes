@@ -27,9 +27,9 @@ In the most ***ideal*** situation, all instructions pending execution simply go 
 
 Consider the five-stage-pipeline example shown above. Eventually, in the last stage of the pipeline, the results are written. Furthermore, even with additional instructions beyond those shown above, all would be completed within five cycles. Therefore, with increasing number of instructions, the following holds:
 
-```
-CPI = 5/∞ = 0
-```
+$$
+\mathrm{CPI} = \frac{5}{\infty} = 0
+$$
 
 <center>
 <img src="./assets/06-002.png" width="650">
@@ -62,11 +62,11 @@ In reality, to resolve this matter, it is necessary to **stall** in `I2` during 
 
 If there are *no* dependencies among subsequent instructions `I3`, `I4`, and/or `I5` with respect to `I1`, then the former can all still proceed with execution uninterruptedly in the same cycle. This yields the following (ignoring transient effects such as initial filling of the pipeline, etc. for simplicity):
 
-```
-CPI = 2 cycles / 5 instructions = 0.4
-```
+$$
+\mathrm{CPI} = \frac{2\,\text{cycles}}{5\,\text{instructions}} = 0.4
+$$
 
-This is a slight deviation from the ideal of `1 cycle / 5 instructions = 0.2`, however, as this analysis suggests, many such dependencies (which *do* occur in practice) will further exacerbate this problem (i.e., deviating/increasing away from `0` cycles per instruction).
+This is a slight deviation from the ideal of $\frac{1\,\text{cycle}}{5\,\text{instructions}} = 0.2$, however, as this analysis suggests, many such dependencies (which *do* occur in practice) will further exacerbate this problem (i.e., deviating/increasing away from `0` cycles per instruction).
 
 ## 4. RAW Dependencies
 
@@ -78,15 +78,15 @@ As we have just seen (cf. Section 3), even the ideal processor (i.e., that which
 
 Consider the instructions in the figure shown above. RAW dependencies are denoted by green curved arrows. Here, there are three downstream RAW dependencies (`I2`, `I4`, and `I5`), while `I1` and `I3` can execute normally. Therefore, in the ideal situation:
 
-```
-CPI = 3 cycles / 5 instructions = 0.6
-```
+$$
+\mathrm{CPI} = \frac{3\,\text{cycles}}{5\,\text{instructions}} = 0.6
+$$
 
 Additionally, with an added dependency between `I2` and `I3` (denoted by red in the figure shown above), there is now full RAW dependency across all five instructions (i.e., all five cycles are required to perform all five instructions), resulting in the following:
 
-```
-CPI = 5 cycles / 5 instructions = 1
-```
+$$
+\mathrm{CPI} = \frac{5\,\text{cycles}}{5\,\text{instructions}} = 1
+$$
 
 Therefore, in general, the RAW dependencies will dictate the lower limit of the possible CPI (i.e., somewhere between `0` and `1`), even with an ideal processor (i.e., one which can otherwise efficiently fetch all instructions, decode/read arbitrarily many registers simultaneously, etc.--but still *cannot* provide time travel!).
 
@@ -133,7 +133,7 @@ To resolve this problem, one solution would be to delay the writing in the fifth
 <img src="./assets/06-009A.png" width="450">
 </center>
 
-Now that we have seen two types of dependencies (i.e., read-after-write/RAW and write-after-write/WAW) and how they can affect the scheduling of instructions in a processor attempting to perform at `CPI > 1`, consider the following scenario.
+Now that we have seen two types of dependencies (i.e., read-after-write/RAW and write-after-write/WAW) and how they can affect the scheduling of instructions in a processor attempting to perform at $\mathrm{CPI} > 1$, consider the following scenario.
 
 A processor is given with a classical five-stage pipeline (`F`, `D`, `E`, `M`, `W`) and which can also perform ***forwarding*** (i.e., if the result has been produced, it is fed into the instruction correctly, even though it has not been written to a register yet). Furthermore, each stage can execute `10` instructions (i.e., ideally, it can perform all `10` instructions within `5` cycles--assuming no dependencies, etc.).
 
@@ -437,16 +437,22 @@ Additionally, in the original program (pre-rename), there are anti-dependencies 
   * `R2` between the fourth and fifth instructions
 
 Therefore, examining the dependencies in aggregate in the pre-renamed/fetched state, there is effectively a full sequential program, yielding the following:
-```
-CPI = 6 cycles / 6 instructions = 1
-IPC = 1 / CPI = 1
-```
+
+$$
+\begin{aligned}
+\mathrm{CPI} &= \frac{6\,\text{cycles}}{6\,\text{instructions}} = 1 \\
+\mathrm{IPC} &= \frac{1}{\mathrm{CPI}} = 1
+\end{aligned}
+$$
 
 Conversely, in the renamed program:
-```
-CPI = 2 cycles / 6 instructions = 0.33
-IPC = 1 / CPI = 3
-```
+
+$$
+\begin{aligned}
+\mathrm{CPI} &= \frac{2\,\text{cycles}}{6\,\text{instructions}} = 0.33 \\
+\mathrm{IPC} &= \frac{1}{\mathrm{CPI}} = 3
+\end{aligned}
+$$
 
 Therefore, a substantial improvement is yielded in the renamed program. This is due to elimination of the output and anti dependencies, allowing for execution of the first, third, and fifth instructions in the first cycle (i.e., the upstream instructions in the post-rename true-dependencies pairs), followed immediately by the second, fourth, and sixth instructions in the subsequent second/next cycle (i.e., rather than sequentially executing in six successive cycles/steps, as in the pre-rename program).
 
@@ -498,9 +504,11 @@ Furthermore, consider which instructions can execute in which cycle. This can be
   * Due to the aforementioned true dependencies, instruction `I5` cannot occur until the upstream dependencies have executed (i.e., `I3` and `I5`), and therefore instruction `I5` cannot occur until the second/subsequent cycle
 
 Consequently, from the aforementioned analysis, the resulting ILP is as follows:
-```
-ILP = 5 instructions / 2 cycles = 2.5
-```
+
+$$
+\mathrm{ILP} = \frac{5\,\text{instructions}}{2\,\text{cycles}} = 2.5
+$$
+
 (***N.B.*** Recall that this ILP is intrinsic to the *program* itself, irrespectively of the processor on which it runs)
 
 Note the following convenient **heuristics**/**tricks** for determining the ILP.
@@ -545,9 +553,10 @@ Ignoring output and anti dependencies, the following true dependencies occur in 
   * `I1` and `I6` via register `R1`
 
 Therefore, the true dependencies give rise to four sequential cycles (as denoted above, i.e., `C1` through `C4`), giving rise to the following:
-```
-ILP = 7 instructions / 4 cycles = 1.75
-```
+
+$$
+\mathrm{ILP} = \frac{7\,\text{instructions}}{4\,\text{cycles}} = 1.75
+$$
 
 ## 16. ILP with Structural and Control Dependencies
 
@@ -608,9 +617,9 @@ ADD R4, R8, R9 # I5 - C1
 
 With respect to ILP, these "real processor" characteristics can be ignored, only focusing on data dependencies. There is one data dependency between instructions `I1` and `I2` via register `R1`. Consequently, this yields *two* cycles under ILP (denoted above as cycles `C1` and `C2`) and the following:
 
-```
-ILP = 5 instructions / 2 cycles = 2.5
-```
+$$
+\mathrm{ILP} = \frac{5\,\text{instructions}}{2\,\text{cycles}} = 2.5
+$$
 
 <center>
 <img src="./assets/06-026.png" width="650">
@@ -626,9 +635,9 @@ ADD R4, R8, R9 # I5 -     C2
 
 Consider now the *real* processor scenario. In addition to the previously identified data dependency (i.e., between instructions `I1` and `I2` via register `R1`), we must consider the other aforementioned limitations of the processor. Due to the limitations of the processor, instruction `I5` cannot be performed in cycle `C1`, because the hardware is limited to one `MUL` and (cumulatively) two `ADD`, `SUB`, and/or `XOR` operations per cycle, and therefore the processor must *wait* to execute instruction `I5` (which consequently occurs in the subsequent cycle, `C2`, as shown above). With respect to IPC, this therefore yields:
 
-```
-IPC = 5 instructions / 2 cycles = 2.5
-```
+$$
+\mathrm{IPC} = \frac{5\,\text{instructions}}{2\,\text{cycles}} = 2.5
+$$
 
 In this case, the resulting IPC is identical to the ILP of the ideal processor.
 
@@ -646,11 +655,11 @@ ADD R4, R8, R9 # I5 -             C4
 
 Conversely, consider a modification of the real processor whereby there is only *one* `ADD`, `SUB`, and/or `XOR` operations per cycle available (as in the figure shown above). In this case, there is additional "bottlenecking" of the hardware, resulting in four cycles (denoted as cycles `C1` through `C4` above), and correspondingly:
 
-```
-IPC = 5 instructions / 4 cycles = 1.25
-```
+$$
+\mathrm{IPC} = \frac{5\,\text{instructions}}{4\,\text{cycles}} = 1.25
+$$
 
-In this case, the IPC is only half that of the ILP. Therefore, in general, `ILP ≥ IPC`, with the ILP constituting the ***upper bound*** of theoretical performance (i.e., relatively to an ideal processor).
+In this case, the IPC is only half that of the ILP. Therefore, in general, $\mathrm{ILP} \ge \mathrm{IPC}$, with the ILP constituting the ***upper bound*** of theoretical performance (i.e., relatively to an ideal processor).
 
 ## 18. IPC & ILP Quiz and Answers
 
@@ -691,9 +700,9 @@ ADD R1, R4, R5 # I6 - C1
 
 With respect to ILP (as annotated in the code above), two cycles result from the data dependencies, giving the following:
 
-```
-ILP = 6 instructions / 2 cycles = 3
-```
+$$
+\mathrm{ILP} = \frac{6\,\text{instructions}}{2\,\text{cycles}} = 3
+$$
 
 ```mips
 ADD R1, R2, R3 # I1 - C1
@@ -708,9 +717,9 @@ With respect to IPC on the real processor (as annotated in the code above), in a
 
 This yields the following:
 
-```
-IPC = 6 instructions / 3 cycles = 2
-```
+$$
+\mathrm{IPC} = \frac{6\,\text{instructions}}{3\,\text{cycles}} = 2
+$$
 
 ***N.B.*** In this particular case, even if this were a 2-issue processor, the in-order property is even more rate-limiting here, inasmuch as it causes delays by virtue of the inherent data dependencies in the program, thereby yielding the same IPC of `2`. Therefore, in general, many of these factors act in aggregate to impact the IPC of a real processor.
 
@@ -722,14 +731,14 @@ IPC = 6 instructions / 3 cycles = 2
 
 Having seen what ILP is and how it relates to IPC, we can now further discuss them comparatively.
 
-Recall that ILP is defined as the IPC of an ***ideal, out-of-order processor*** having perfect branch prediction, and sufficient computational resources to perform arbitrarily large and complex programs (subject to data dependency limitations). Furthermore, in general, `ILP ≥ IPC` (i.e., with respect to the IPC achievable by any *real* processor).
+Recall that ILP is defined as the IPC of an ***ideal, out-of-order processor*** having perfect branch prediction, and sufficient computational resources to perform arbitrarily large and complex programs (subject to data dependency limitations). Furthermore, in general, $\mathrm{ILP} \ge \mathrm{IPC}$ (i.e., with respect to the IPC achievable by any *real* processor).
 
 Consider a **narrow-issue, in-order** processor (whereby "narrow-issue" designates a processor only capable of performing 1-3 or so instructions per cycle). In this case, the IPC is mostly limited by the ***narrow-issue*** constraint (i.e., in-order is relatively less constraining).
 
 Conversely, for a **wide-issue, in-order** processor (whereby "wide-issue" designates a processor capable of performing relatively many instructions per cycle), the IPC is mostly limited by the ***in-order*** constraint (i.e., wide-issue is relatively less constraining, inasmuch as it is already approaching the ideal/ILP capabilities with respect to instructions-per-cycle execution).
 
 Lastly, consider a **wide-issue, out-of-order** processor. In order to improve IPC (i.e., approaching towards ILP/ideal), such a processor must:
-  * (*via wide-issue*) perform fetch, execute, etc. operations on `>> 1` instructions per cycle (i.e., more than `4` or so)
+  * (*via wide-issue*) perform fetch, execute, etc. operations on $\gg 1$ instructions per cycle (i.e., more than `4` or so)
   * eliminate false dependencies
   * (*via out-of-order*) be capable of executing instructions out-of-order 
 

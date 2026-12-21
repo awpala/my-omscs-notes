@@ -78,9 +78,16 @@ Therefore, when the head assembly reaches a particular cylinder, the correspondi
 
 Given this, the **disk capacity** can therefore be defined as:
 
-```
-disk capacity = (# platters) × (2 surfaces per platter) × (# tracks per surface) × (# sectors per track) × (# bytes per sector)
-```
+$$
+\begin{aligned}
+\text{disk capacity} &= (\text{\# platters}) \\
+&\quad {}\times (2\,\text{surfaces per platter}) \\
+&\quad {}\times (\text{\# tracks per surface}) \\
+&\quad {}\times (\text{\# sectors per track}) \\
+&\quad {}\times (\text{\# bytes per sector})
+\end{aligned}
+$$
+
   * ***N.B.*** `# tracks per surface` is equivalent to the `# cylinders`
 
 Typical quantity sizes for these factors are as follows:
@@ -136,17 +143,17 @@ What is the average time to read a randomly selected byte from the disk (where e
 
 The read time will be constituted by the seek time, rotational latency, and data read operations.
 
-With respect to the seek time, since the head assembly is initialized to a position of cylinder `0`, and the distribution of the data locations is random, then on average seeking will occur at a distance of `0.5 × 1000 = 500` cylinders, requiring a corresponding seek time of `(10 µs/cylinder) × 500 cylinders = 5 ms`.
+With respect to the seek time, since the head assembly is initialized to a position of cylinder `0`, and the distribution of the data locations is random, then on average seeking will occur at a distance of $0.5 \times 1000 = 500$ cylinders, requiring a corresponding seek time of $\left(10\,\mu\mathrm{s}/\text{cylinder}\right) \times 500\,\text{cylinders} = 5\,\mathrm{ms}$.
 
-With the magnetic head placed on the correct track, by similar rationale, the average rotational latency for a randomly distributed data set will be half of a rotation (it may land either directly on the correct track, a full rotation away from the correct track, or some intermediate variation of these on any given disk read), i.e., `(1 s / 100 rotations) × 0.5 rotations = 5 ms`.
+With the magnetic head placed on the correct track, by similar rationale, the average rotational latency for a randomly distributed data set will be half of a rotation (it may land either directly on the correct track, a full rotation away from the correct track, or some intermediate variation of these on any given disk read), i.e., $\left(\frac{1\,\mathrm{s}}{100\,\text{rotations}}\right) \times 0.5\,\text{rotations} = 5\,\mathrm{ms}$.
 
-Finally, to read the data, since there are `10` sectors per track, then a data read operation will require one tenth of a rotation, or `(1 s / 100 rotations) × 0.1 rotations = 1 ms`.
+Finally, to read the data, since there are `10` sectors per track, then a data read operation will require one tenth of a rotation, or $\left(\frac{1\,\mathrm{s}}{100\,\text{rotations}}\right) \times 0.1\,\text{rotations} = 1\,\mathrm{ms}$.
 
 Therefore, the average disk-access read time is:
 
-```
-5 + 5 + 1 ms = 11 ms
-```
+$$
+5 + 5 + 1\,\mathrm{ms} = 11\,\mathrm{ms}
+$$
 
 ### 6. Trends for Magnetic Disks
 
@@ -226,8 +233,8 @@ With respect to the distinction between disk and tape, consider the following ap
 Having seen that magnetic-disk hard drives do not benefit from Moore's law trends (cf. Section 6), this begs the question: Would random access memory (RAM), and particularly dynamic RAM (DRAM), be useful for storage (i.e., given that they *do* demonstrate Moore's law trends with respect to capacity [cf. Lesson 15])?
   * Recall (cf. Lesson 15) that dynamic random access memory (DRAM) have increasing capacity at a comparable rate to magnetic-disk hard drives, but conversely have much faster access times (cf. approximately `10 ms` for hard drives vs. well under `1 µs` for DRAM).
 
-There are a several ***reasons*** why this has *not* the case in practice (i.e., using memory for storage), notably the fact that magnetic-disk hard drives are on the order of `100×` cheaper to manufacture on a per-gigabyte basis.
-  * Conversely, dynamic random access memory (DRAM) has on the order of `100,000×` better (i.e., lower) latency.
+There are a several ***reasons*** why this has *not* the case in practice (i.e., using memory for storage), notably the fact that magnetic-disk hard drives are on the order of $100 \times$ cheaper to manufacture on a per-gigabyte basis.
+  * Conversely, dynamic random access memory (DRAM) has on the order of $100{,}000 \times$ better (i.e., lower) latency.
 
 More recently, an emerging trend of **solid-state disks (SSDs)** has become more common.
   * ***N.B.*** "Disk" in this context is a misnomer, as such devices are not disks at all, but rather comprised of static eletronic-storage components (i.e., "solid state"). However, since the connotation of "disks" with respect to storage is a de facto "conventional" designation, this nomenclature has persisted in this context as well.
@@ -295,24 +302,24 @@ What is the total access time using the following hardware configurations?
 
 ***Explanation***:
 
-For "disk only" configuration, each (sequential) read requires `2 GB / (100 MB/s) = 20 s` and each (random) write requires `10 MB / (1 MB/s) = 10 s`, for a total of `20 + 10 = 30 s` per game play. Similarly, each movie will require a (sequential) read of `1 GB / (100 MB/s) = 10 s`. Cumulatively, this requires:
+For "disk only" configuration, each (sequential) read requires $\frac{2\,\mathrm{GB}}{100\,\mathrm{MB}/\mathrm{s}} = 20\,\mathrm{s}$ and each (random) write requires $\frac{10\,\mathrm{MB}}{1\,\mathrm{MB}/\mathrm{s}} = 10\,\mathrm{s}$, for a total of $20 + 10 = 30\,\mathrm{s}$ per game play. Similarly, each movie will require a (sequential) read of $\frac{1\,\mathrm{GB}}{100\,\mathrm{MB}/\mathrm{s}} = 10\,\mathrm{s}$. Cumulatively, this requires:
 
-```
-4 × (20 + 10 + 10) s = 160 s
-```
+$$
+4 \times (20 + 10 + 10)\,\mathrm{s} = 160\,\mathrm{s}
+$$
 
-For "flash only" configuration, each (sequential) read requires `2 GB / (1 GB/s) = 2 s` and each (random) write requires `10 MB / (1 GB/s) = 0.1 s`, for a total of `2 + 0.1 = 2.1 s` per game play. Similarly, each movie will require a (sequential) read of `1 GB / (1 GB/s) = 1 s`. Cumulatively, this requires:
+For "flash only" configuration, each (sequential) read requires $\frac{2\,\mathrm{GB}}{1\,\mathrm{GB}/\mathrm{s}} = 2\,\mathrm{s}$ and each (random) write requires $\frac{10\,\mathrm{MB}}{1\,\mathrm{GB}/\mathrm{s}} = 0.1\,\mathrm{s}$, for a total of $2 + 0.1 = 2.1\,\mathrm{s}$ per game play. Similarly, each movie will require a (sequential) read of $\frac{1\,\mathrm{GB}}{1\,\mathrm{GB}/\mathrm{s}} = 1\,\mathrm{s}$. Cumulatively, this requires:
 
-```
-4 × (2 + 0.1 + 1) s = 12.04 s
-```
+$$
+4 \times (2 + 0.1 + 1)\,\mathrm{s} = 12.04\,\mathrm{s}
+$$
 
 
-For "disk with `4 GB` flash" configuration, the first (sequential) read requires `2 GB / (100 MB/s) = 20 s` and the first (random) write requires `10 MB / (1 MB/s) = 10 s`, for a total of `20 + 10 = 30 s` for first game play. Similarly, the first movie will require a (sequential) read of `1 GB / (100 MB/s) = 10 s`. However, the subsequent three re-plays and re-watches will be characterized by the flash drive (i.e., `2.1 s` and `1 s`, respectively), after an additional initial `2 + 0.1 + 1 = 3.01 s` to copy the data over to the flash drive. Cumulatively, this requires:
+For "disk with `4 GB` flash" configuration, the first (sequential) read requires $\frac{2\,\mathrm{GB}}{100\,\mathrm{MB}/\mathrm{s}} = 20\,\mathrm{s}$ and the first (random) write requires $\frac{10\,\mathrm{MB}}{1\,\mathrm{MB}/\mathrm{s}} = 10\,\mathrm{s}$, for a total of $20 + 10 = 30\,\mathrm{s}$ for first game play. Similarly, the first movie will require a (sequential) read of $\frac{1\,\mathrm{GB}}{100\,\mathrm{MB}/\mathrm{s}} = 10\,\mathrm{s}$. However, the subsequent three re-plays and re-watches will be characterized by the flash drive (i.e., `2.1 s` and `1 s`, respectively), after an additional initial $2 + 0.1 + 1 = 3.01\,\mathrm{s}$ to copy the data over to the flash drive. Cumulatively, this requires:
 
-```
-[20 + 10 + 10] + [2 + 0.1 + 1] + [3 × (2 + 0.1 + 1)] s = 52.04 s
-```
+$$
+[20 + 10 + 10] + [2 + 0.1 + 1] + [3 \times (2 + 0.1 + 1)]\,\mathrm{s} = 52.04\,\mathrm{s}
+$$
 
 ***N.B.*** While not as fast as the "pure flash drive," this "hybrid" approach has a much faster access time compared to "pure magnetic disk" but at a comparable price to manufacture the former (cf. `4 GB` of flash memory is relatively cheap to manufacture with modern technology).
 
