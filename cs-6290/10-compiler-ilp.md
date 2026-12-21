@@ -76,7 +76,7 @@ SUB R10, R10, R7 # I6
 Observe that a dependency chain forms in this program via `R10`. Correspondingly, the instruction-level parallelism (ILP) of this program is as follows:
 
 $$
-\frac{6\,\text{instructions}}{6\,\text{cycles}} = 1\,\text{instruction}/\text{cycle}
+{\frac{6\,\text{instructions}}{6\,\text{cycles}}} = 1\,\text{instruction}/\text{cycle}
 $$
 
 Perform a tree height reduction on this program, in order to improve instruction-level parallelism (ILP), and compute the correspondingly improved ILP.
@@ -116,7 +116,7 @@ Correspondingly, these instructions can be executed as follows:
 Therefore, the resulting ILP from this tree height reduction is:
 
 $$
-\frac{6\,\text{instructions}}{3\,\text{cycles}} = 2\,\text{instructions}/\text{cycle}
+{\frac{6\,\text{instructions}}{3\,\text{cycles}}} = 2\,\text{instructions}/\text{cycle}
 $$
 
 Which is a $2\times$ improvement over the original single-instruction-per-cycle (i.e., dependency-chain-limited) version of the program.
@@ -648,7 +648,7 @@ Because of perfect branch prediction, the operation `LW` in instruction `I1` can
 
 For the subsequent per-loop instructions (i.e., `I2` through `I4`) the corresponding analysis from the previous loop holds as well, yielding a corresponding additional two cycles (i.e., cycles `C5` and `C6`).
 
-Therefore, generalizing across cycles, after the initial load (i.e., instruction `I1`), which occurs in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `3` cycle requirement ***per loop*** to perform all `5` of the loop instructions. Correspondingly, on a per-loop basis, there is a CPI of $\frac{3}{5}$.
+Therefore, generalizing across cycles, after the initial load (i.e., instruction `I1`), which occurs in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `3` cycle requirement ***per loop*** to perform all `5` of the loop instructions. Correspondingly, on a per-loop basis, there is a CPI of ${\frac{3}{5}}$.
 
 <center>
 <img src="./assets/10-024.png" width="450">
@@ -691,7 +691,7 @@ Similarly, instruction `I4′` cannot commence execution until cycle `C3` due to
 
 In the subsequent loop iteration, as previously (i.e., in the not-unrolled baseline case), due to perfect branch prediction, the branching *can* proceed to the next iteration as the first/previous iteration is in progress, and therefore instruction `I1` commences execution in cycle `C3`. Furthermore, since there is no modification of common/mutual operand `R1`, instruction `I2′` can also commence execution in cycle `C3` as well.
 
-Therefore, generalizing across cycles, after the initial load (i.e., instruction `I1`), which occurs in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `2` cycle requirement ***per loop*** to perform all `5` of the loop instructions. Correspondingly, on a per-loop basis, there is a(n improved) CPI of $\frac{2}{5} = 0.4$ via compiler-facilitated instruction scheduling (cf. CPI of $\frac{3}{5} = 0.6$ in the baseline case).
+Therefore, generalizing across cycles, after the initial load (i.e., instruction `I1`), which occurs in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `2` cycle requirement ***per loop*** to perform all `5` of the loop instructions. Correspondingly, on a per-loop basis, there is a(n improved) CPI of ${\frac{2}{5}} = 0.4$ via compiler-facilitated instruction scheduling (cf. CPI of ${\frac{3}{5}} = 0.6$ in the baseline case).
 
 Now, let's additionally consider the **compound** effects of compiler-facilitated instruction scheduling ***and*** loop unrolling on cycles per instruction.
 
@@ -730,7 +730,7 @@ Instruction `I7` can also commence in cycle `C5`, as it has no upstream dependen
 
 In the subsequent loop iteration, as before, due to perfect branch prediction, instruction `I1` can also commence execution in cycle `C6` (i.e., proceed onto the next cycle as the first/current cycle finishes execution).
 
-Therefore, generalizing across cycles, after the initial load (i.e., instruction `I1`), which occurs in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `5` cycle requirement ***per loop*** to perform all `8` of the loop instructions. Correspondingly, on a per-loop basis, there is a (comparable) CPI of $\frac{5}{8} = 0.625$ via once-unrolled loop unrolling (cf. CPI of $\frac{3}{5} = 0.6$ in the baseline case). Here, there is no particular benefit with respect to CPI, however, there is still a net improvement via the aforementioned reduction in overall program instructions (cf. Section 11).
+Therefore, generalizing across cycles, after the initial load (i.e., instruction `I1`), which occurs in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `5` cycle requirement ***per loop*** to perform all `8` of the loop instructions. Correspondingly, on a per-loop basis, there is a (comparable) CPI of ${\frac{5}{8}} = 0.625$ via once-unrolled loop unrolling (cf. CPI of ${\frac{3}{5}} = 0.6$ in the baseline case). Here, there is no particular benefit with respect to CPI, however, there is still a net improvement via the aforementioned reduction in overall program instructions (cf. Section 11).
 
 <center>
 <img src="./assets/10-031.png" width="650">
@@ -784,7 +784,7 @@ From this point, the subsequent instructions/analysis generalize from the previo
 <img src="./assets/10-034.png" width="650">
 </center>
 
-Therefore, generalizing across cycles, after the initial loads (i.e., instructions `I1` and `I2′`), which occur in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `3` cycle requirement ***per loop*** to perform all `8` of the loop instructions. Correspondingly, on a per-loop basis, there is a (substantially improved) CPI of $\frac{3}{8} = 0.375$ via once-unrolled loop unrolling with compiler-facilitated instruction scheduling (cf. CPI of $\frac{3}{5} = 0.6$ in the baseline case).
+Therefore, generalizing across cycles, after the initial loads (i.e., instructions `I1` and `I2′`), which occur in a distinct cycle (i.e., `C1`) on commencing the first loop iteration, there is a `3` cycle requirement ***per loop*** to perform all `8` of the loop instructions. Correspondingly, on a per-loop basis, there is a (substantially improved) CPI of ${\frac{3}{8}} = 0.375$ via once-unrolled loop unrolling with compiler-facilitated instruction scheduling (cf. CPI of ${\frac{3}{5}} = 0.6$ in the baseline case).
 
 The effect on CPI for this loop is thus summarized as follows:
 

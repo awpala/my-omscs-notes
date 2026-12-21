@@ -68,7 +68,7 @@ The time to perform these successive steps may total around `20 ns` (i.e., per i
 | C4 | I4 | I3 | I2 | I1 | |
 | C5 | I5 | I4 | I3 | I2 | I1 |
 
-Therefore, immediately following cycle C5, instruction I1 is completed, and then each successive cycle yields an additionally complete instruction (i.e., I2, I3, etc.). Assuming that each stage takes the same time to complete, this gives $\frac{20\,\mathrm{ns}}{5\,\text{stages}} = 4\,\mathrm{ns}/\text{stage}$, and therefore after the initial **latency** of `20 ns` to "fill" the pipeline with one complete instruction, subsequent instructions will be completed at this rate of `4 ns` per cycle, i.e., a **throughput** of $\frac{1\,\text{instruction}}{4\,\mathrm{ns}} = 0.25\,\text{instructions}/\mathrm{ns}$.
+Therefore, immediately following cycle C5, instruction I1 is completed, and then each successive cycle yields an additionally complete instruction (i.e., I2, I3, etc.). Assuming that each stage takes the same time to complete, this gives ${\frac{20\,\mathrm{ns}}{5\,\text{stages}}} = 4\,\mathrm{ns}/\text{stage}$, and therefore after the initial **latency** of `20 ns` to "fill" the pipeline with one complete instruction, subsequent instructions will be completed at this rate of `4 ns` per cycle, i.e., a **throughput** of ${\frac{1\,\text{instruction}}{4\,\mathrm{ns}}} = 0.25\,\text{instructions}/\mathrm{ns}$.
 
 ## 4. Laundry Pipelining Quiz and Answers
 
@@ -128,7 +128,7 @@ Now, consider the sequential assembly of a black car, purple car, green car, and
   * Because the purple car was unable to proceed in this stage cycle, the worker who installs the rear wheels is ***idle*** for the next cycle, awaiting arrival of the purple car. Furthermore, the subsequent green car is unable to proceed onto the next stage (install front wheels) pending correction of the issue with the purple car.
   * Once the issue is corrected for the purple car, the pipeline can proceed as before (including commencing assembly on the most recently begun blue car), however, there is now an "idle gap" that propagates through the pipeline.
 
-Therefore, a pipeline stall introduces inefficiency into pipelining. If such stalls occur regularly over the course of program execution, this can result in a steady-state $\mathrm{CPI} > 1$ (e.g., $\frac{6\,\text{cycles}}{5\,\text{cars}} = 1.2\,\text{cycles}/\text{car}$), which is inefficient.
+Therefore, a pipeline stall introduces inefficiency into pipelining. If such stalls occur regularly over the course of program execution, this can result in a steady-state $\mathrm{CPI} > 1$ (e.g., ${\frac{6\,\text{cycles}}{5\,\text{cars}}} = 1.2\,\text{cycles}/\text{car}$), which is inefficient.
 
 How, then, can stalling occur in a *processor pipeline* (i.e., as opposed to the car assembly analogy)? This is discussed in the next section.
 
@@ -170,7 +170,7 @@ Assuming `R1` can be read (`D`) and written (`W`) in the same cycle, the pipelin
 | C3 | `ADD R3, R2, 1` | `ADD R2, R1, 1` | (*gap*) | (*gap*) | `LW R1, ...` |
 | C4 | `MUL ...` | `ADD R3, R2, 1` | `ADD R2, R1, 1` | (*gap*) | (*gap*) |
 
-Therefore, this pipeline results in a CPI of $\frac{5\,\text{cycles}}{3\,\text{instructions}} = 1.67 > 1$.
+Therefore, this pipeline results in a CPI of ${\frac{5\,\text{cycles}}{3\,\text{instructions}}} = 1.67 > 1$.
 
 ***N.B.*** Generally, processor stalls are detected by the hardware itself.
 
@@ -235,7 +235,7 @@ Consequently, in the subsequent cycle C7, the appropriate corresponding instruct
 | C6 | (*flushed*) | (*flushed*) | `JUMP` | `ADD R3, R2, 1` | `ADD R2, R1, 1` |
 | C7 | `SHIFT ...` | (*flushed*) | (*flushed*) | `JUMP` | `ADD R3, R2, 1` |
 
-This results in a CPI of $\frac{4\,\text{cycles}}{2\,\text{instructions}} = 2 > 1$.
+This results in a CPI of ${\frac{4\,\text{cycles}}{2\,\text{instructions}}} = 2 > 1$.
 
 ## 9. Control Dependencies
 

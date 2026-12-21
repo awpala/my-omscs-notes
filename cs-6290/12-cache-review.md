@@ -371,7 +371,7 @@ When `x1` is brought into the cache, it will be brought in along with an entire 
 Therefore, every time any given variable is accessed, this will require retrieving the full `64 bytes` worth of data into the cache (i.e., the full line). Furthermore, in order to achieve a high cache-hit rate, because each variable (i.e., individually) has a lot of temporal locality, ideally they should *all* remain in the cache. To achieve this, this implies filling the entire cache, i.e.,:
 
 $$
-\frac{32\,\mathrm{KB}}{64\,\text{bytes}} = 512
+{\frac{32\,\mathrm{KB}}{64\,\text{bytes}}} = 512
 $$
 
 So, this cache can accommodate up to `512` such variables (i.e., with each occupying its own cache block, despite each variable itself only occupying perhaps `4` to `8` or so of those bytes, depending on the particular data type of the variables in question).
@@ -689,7 +689,7 @@ The key to solving these types of problems is to determine the breakdown of the 
 
 With a `256-byte` block size, this means that there are `8 bits` (i.e., $\log_2(256) = \log_2(2^{8}) = 8$) constituting the block offset, as depicted in the figure shown above. In hexadecimal notation, this corresponds to the two least-significant digits. These can be conveniently ignored, with additional focus then placed on the directly index bits.
 
-Conflicts occur where different blocks have the ***same*** index bits. To determine the number of bits in the index region, this can be determined via the number of blocks in the cache as per $\frac{16\,\mathrm{KB}}{256\,\text{bytes}} = 64\,\text{blocks}$, and correspondingly $64 = 2^{6}$ or equivalently $\log_2(64) = 6$ bits required to specify the index bits (as in the figure shown above).
+Conflicts occur where different blocks have the ***same*** index bits. To determine the number of bits in the index region, this can be determined via the number of blocks in the cache as per ${\frac{16\,\mathrm{KB}}{256\,\text{bytes}}} = 64\,\text{blocks}$, and correspondingly $64 = 2^{6}$ or equivalently $\log_2(64) = 6$ bits required to specify the index bits (as in the figure shown above).
 
 Therefore, for the target address `0x12345678`, the corresponding index bits are as follows (via `0x...56...`, with `|...|` denoting the six particular index bits in question):
 
@@ -1475,8 +1475,8 @@ When accessing this cache, the `64 bit` address will be divided into the followi
   * **offset** (bits `0` through `5`, `6 bits` total)
     * For a `64 byte` line, this requires $\log_2(64) = 6$ bits to specify uniquely the location within the cache block
   * **index** (bits `6` through `9`, `4 bits` total)
-    *  For a `4 KB` cache ($2^{12}$ bytes total), the total number of blocks (given `64 byte` line size, or $2^{6}$) is therefore $\frac{2^{12}}{2^{6}} = 2^{6}$ blocks in the cache, correspondingly uniquely specified by `6` bits.
-    * Furthermore, for a four-way set-associative cache (with each line specified uniquely via $4 = 2^{2}$ bits within a given set, thereby constituting the **index** bits region of the address), this gives $\frac{2^{6}}{2^{2}} = 2^{4} = 16$ total sets.
+    *  For a `4 KB` cache ($2^{12}$ bytes total), the total number of blocks (given `64 byte` line size, or $2^{6}$) is therefore ${\frac{2^{12}}{2^{6}}} = 2^{6}$ blocks in the cache, correspondingly uniquely specified by `6` bits.
+    * Furthermore, for a four-way set-associative cache (with each line specified uniquely via $4 = 2^{2}$ bits within a given set, thereby constituting the **index** bits region of the address), this gives ${\frac{2^{6}}{2^{2}}} = 2^{4} = 16$ total sets.
   * **tag** (bits `10` through `63`, `54` bits total)
     * These are the remaining most significant bits after the offset and index bits are specified.
 
@@ -1559,7 +1559,7 @@ What are the corresponding bits regions of the address for this cache (in order 
 
 Considering the bits regions in least to most significant bits, starting with the **offset**, this can be determined as $32 = 2^{5}$ or equivalently $\log_2(32) = 5$, thereby requiring `5 bits` to specify the offset (via corresponding bits `0` through `4`).
 
-Next, the **index** bits can be determined via $\frac{256\,\text{bytes total}}{32\,\text{bytes per line}} = 8\,\text{lines}$. Furthermore, for a two-way set-associative cache, there are $\frac{8\,\text{lines}}{2\,\text{lines per set}} = 4\,\text{sets}$, which can be correspondingly uniquely specified by $4 = 2^{2}$ or equivalently $\log_2(4) = 2$, thereby requiring `2` bits to specify the index (via corresponding bits `5` through `6`).
+Next, the **index** bits can be determined via ${\frac{256\,\text{bytes total}}{32\,\text{bytes per line}}} = 8\,\text{lines}$. Furthermore, for a two-way set-associative cache, there are ${\frac{8\,\text{lines}}{2\,\text{lines per set}}} = 4\,\text{sets}$, which can be correspondingly uniquely specified by $4 = 2^{2}$ or equivalently $\log_2(4) = 2$, thereby requiring `2` bits to specify the index (via corresponding bits `5` through `6`).
 
 The remaining bits are therefore used for the **tag** bits (i.e., bits `7` through `31`).
 

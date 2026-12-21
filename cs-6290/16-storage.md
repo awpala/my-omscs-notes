@@ -145,9 +145,9 @@ The read time will be constituted by the seek time, rotational latency, and data
 
 With respect to the seek time, since the head assembly is initialized to a position of cylinder `0`, and the distribution of the data locations is random, then on average seeking will occur at a distance of $0.5 \times 1000 = 500$ cylinders, requiring a corresponding seek time of $\left(10\,\mu\mathrm{s}/\text{cylinder}\right) \times 500\,\text{cylinders} = 5\,\mathrm{ms}$.
 
-With the magnetic head placed on the correct track, by similar rationale, the average rotational latency for a randomly distributed data set will be half of a rotation (it may land either directly on the correct track, a full rotation away from the correct track, or some intermediate variation of these on any given disk read), i.e., $\left(\frac{1\,\mathrm{s}}{100\,\text{rotations}}\right) \times 0.5\,\text{rotations} = 5\,\mathrm{ms}$.
+With the magnetic head placed on the correct track, by similar rationale, the average rotational latency for a randomly distributed data set will be half of a rotation (it may land either directly on the correct track, a full rotation away from the correct track, or some intermediate variation of these on any given disk read), i.e., $\left({\frac{1\,\mathrm{s}}{100\,\text{rotations}}}\right) \times 0.5\,\text{rotations} = 5\,\mathrm{ms}$.
 
-Finally, to read the data, since there are `10` sectors per track, then a data read operation will require one tenth of a rotation, or $\left(\frac{1\,\mathrm{s}}{100\,\text{rotations}}\right) \times 0.1\,\text{rotations} = 1\,\mathrm{ms}$.
+Finally, to read the data, since there are `10` sectors per track, then a data read operation will require one tenth of a rotation, or $\left({\frac{1\,\mathrm{s}}{100\,\text{rotations}}}\right) \times 0.1\,\text{rotations} = 1\,\mathrm{ms}$.
 
 Therefore, the average disk-access read time is:
 
@@ -302,20 +302,20 @@ What is the total access time using the following hardware configurations?
 
 ***Explanation***:
 
-For "disk only" configuration, each (sequential) read requires $\frac{2\,\mathrm{GB}}{100\,\mathrm{MB}/\mathrm{s}} = 20\,\mathrm{s}$ and each (random) write requires $\frac{10\,\mathrm{MB}}{1\,\mathrm{MB}/\mathrm{s}} = 10\,\mathrm{s}$, for a total of $20 + 10 = 30\,\mathrm{s}$ per game play. Similarly, each movie will require a (sequential) read of $\frac{1\,\mathrm{GB}}{100\,\mathrm{MB}/\mathrm{s}} = 10\,\mathrm{s}$. Cumulatively, this requires:
+For "disk only" configuration, each (sequential) read requires ${\frac{2\,\mathrm{GB}}{100\,\mathrm{MB}/\mathrm{s}}} = 20\,\mathrm{s}$ and each (random) write requires ${\frac{10\,\mathrm{MB}}{1\,\mathrm{MB}/\mathrm{s}}} = 10\,\mathrm{s}$, for a total of $20 + 10 = 30\,\mathrm{s}$ per game play. Similarly, each movie will require a (sequential) read of ${\frac{1\,\mathrm{GB}}{100\,\mathrm{MB}/\mathrm{s}}} = 10\,\mathrm{s}$. Cumulatively, this requires:
 
 $$
 4 \times (20 + 10 + 10)\,\mathrm{s} = 160\,\mathrm{s}
 $$
 
-For "flash only" configuration, each (sequential) read requires $\frac{2\,\mathrm{GB}}{1\,\mathrm{GB}/\mathrm{s}} = 2\,\mathrm{s}$ and each (random) write requires $\frac{10\,\mathrm{MB}}{1\,\mathrm{GB}/\mathrm{s}} = 0.1\,\mathrm{s}$, for a total of $2 + 0.1 = 2.1\,\mathrm{s}$ per game play. Similarly, each movie will require a (sequential) read of $\frac{1\,\mathrm{GB}}{1\,\mathrm{GB}/\mathrm{s}} = 1\,\mathrm{s}$. Cumulatively, this requires:
+For "flash only" configuration, each (sequential) read requires ${\frac{2\,\mathrm{GB}}{1\,\mathrm{GB}/\mathrm{s}}} = 2\,\mathrm{s}$ and each (random) write requires ${\frac{10\,\mathrm{MB}}{1\,\mathrm{GB}/\mathrm{s}}} = 0.1\,\mathrm{s}$, for a total of $2 + 0.1 = 2.1\,\mathrm{s}$ per game play. Similarly, each movie will require a (sequential) read of ${\frac{1\,\mathrm{GB}}{1\,\mathrm{GB}/\mathrm{s}}} = 1\,\mathrm{s}$. Cumulatively, this requires:
 
 $$
 4 \times (2 + 0.1 + 1)\,\mathrm{s} = 12.04\,\mathrm{s}
 $$
 
 
-For "disk with `4 GB` flash" configuration, the first (sequential) read requires $\frac{2\,\mathrm{GB}}{100\,\mathrm{MB}/\mathrm{s}} = 20\,\mathrm{s}$ and the first (random) write requires $\frac{10\,\mathrm{MB}}{1\,\mathrm{MB}/\mathrm{s}} = 10\,\mathrm{s}$, for a total of $20 + 10 = 30\,\mathrm{s}$ for first game play. Similarly, the first movie will require a (sequential) read of $\frac{1\,\mathrm{GB}}{100\,\mathrm{MB}/\mathrm{s}} = 10\,\mathrm{s}$. However, the subsequent three re-plays and re-watches will be characterized by the flash drive (i.e., `2.1 s` and `1 s`, respectively), after an additional initial $2 + 0.1 + 1 = 3.01\,\mathrm{s}$ to copy the data over to the flash drive. Cumulatively, this requires:
+For "disk with `4 GB` flash" configuration, the first (sequential) read requires ${\frac{2\,\mathrm{GB}}{100\,\mathrm{MB}/\mathrm{s}}} = 20\,\mathrm{s}$ and the first (random) write requires ${\frac{10\,\mathrm{MB}}{1\,\mathrm{MB}/\mathrm{s}}} = 10\,\mathrm{s}$, for a total of $20 + 10 = 30\,\mathrm{s}$ for first game play. Similarly, the first movie will require a (sequential) read of ${\frac{1\,\mathrm{GB}}{100\,\mathrm{MB}/\mathrm{s}}} = 10\,\mathrm{s}$. However, the subsequent three re-plays and re-watches will be characterized by the flash drive (i.e., `2.1 s` and `1 s`, respectively), after an additional initial $2 + 0.1 + 1 = 3.01\,\mathrm{s}$ to copy the data over to the flash drive. Cumulatively, this requires:
 
 $$
 [20 + 10 + 10] + [2 + 0.1 + 1] + [3 \times (2 + 0.1 + 1)]\,\mathrm{s} = 52.04\,\mathrm{s}

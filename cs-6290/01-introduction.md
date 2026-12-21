@@ -223,11 +223,11 @@ However, to understand the relationship between static and dynamic power, it is 
 Consider a processor with the parameters as shown in the figure above, having the given relationships/requirements between frequency $f$ and voltage $V$ per the table (where $V$ is the minimum possible value for given $f$). Furthermore, assume that a power measurement of `30 W` is observed at `1.0 V` and `2 GHz`.
 
 What is the power for the most power-efficient setting?
-  * $30\,\mathrm{W} \times \left(\frac{0.9\,\mathrm{V}}{1.0\,\mathrm{V}}\right)^2 \times \left(\frac{1.8\,\mathrm{GHz}}{2\,\mathrm{GHz}}\right) = 21.9\,\mathrm{W}$
+  * $30\,\mathrm{W} \times \left({\frac{0.9\,\mathrm{V}}{1.0\,\mathrm{V}}}\right)^2 \times \left({\frac{1.8\,\mathrm{GHz}}{2\,\mathrm{GHz}}}\right) = 21.9\,\mathrm{W}$
     * This is the setting with the lowest frequency and lowest voltage, due to the relationships $P \propto f$ and $P \propto V^{2}$ (respectively)
 
 What is the power for the highest-performance (i.e., speed) setting?
-  * $30\,\mathrm{W} \times \left(\frac{1.5\,\mathrm{V}}{1.0\,\mathrm{V}}\right)^2 \times \left(\frac{3\,\mathrm{GHz}}{2\,\mathrm{GHz}}\right) = 101.3\,\mathrm{W}$
+  * $30\,\mathrm{W} \times \left({\frac{1.5\,\mathrm{V}}{1.0\,\mathrm{V}}}\right)^2 \times \left({\frac{3\,\mathrm{GHz}}{2\,\mathrm{GHz}}}\right) = 101.3\,\mathrm{W}$
     * This is the setting with the highest frequency
 
 Therefore, there is a large difference in power consumption between the most power-efficient vs. highest-performance settings, however, the corresponding difference between these two settings is not even a $2 \times$ improvement in performance (i.e., $f$), due to the relatively larger effect of the voltage on performance.
@@ -265,7 +265,7 @@ Therefore, it appears that the cost of a single chip is linearly proportional to
 The **fabrication yield** is the percentage of acceptable chips resulting from the fabrication process (i.e., those which *pass* testing). More formally:
 
 $$
-\text{yield} = \frac{\text{working chips}}{\text{chips on wafer}}
+\text{yield} = {\frac{\text{working chips}}{\text{chips on wafer}}}
 $$
 
 The size of the chip affects the yield. When larger chips are produced, not only is the per-unit cost higher (as discussed previously), but the resulting yield is also lower.
@@ -286,8 +286,8 @@ The cost to manufacture each chip is:
 
 $$
 \begin{aligned}
-\text{cost} &= \frac{\text{cost per wafer}}{\text{yield per wafer}} \\
-&= \frac{\text{cost per wafer}}{\text{\# good chips per wafer}}
+\text{cost} &= {\frac{\text{cost per wafer}}{\text{yield per wafer}}} \\
+&= {\frac{\text{cost per wafer}}{\text{\# good chips per wafer}}}
 \end{aligned}
 $$
 
@@ -295,11 +295,11 @@ The resulting impact on cost for various chip sizes is therefore as follows:
 
 | Chip Size | Working Chips Quantity* | Cost | Relative Cost |
 |:---:|:---:|:---:|:---:|
-| Small | $\frac{400}{\text{wafer}}$ | $\frac{\$5000}{400 - 10\,\text{chips}} = \frac{\$12.80}{\text{chip}}$ | $\frac{\$12.80}{\$12.80} = 1$ |
-| Large ($4\times$ Small) | $\frac{96}{\text{wafer}}$ | $\frac{\$5000}{96 - 10\,\text{chips}} = \frac{\$58.20}{\text{chip}}$ | $\frac{\$58.20}{\$12.80} = 4.55$ |
-| Huge ($4\times$ Large) | $\frac{20}{\text{wafer}}$ | $\frac{\$5000}{20 - 9\,\text{chips}} = \frac{\$454.55}{\text{chip}}$** | $\frac{\$454.55}{\$12.80} = 35.51$ |
+| Small | ${\frac{400}{\text{wafer}}}$ | ${\frac{\$5000}{400 - 10\,\text{chips}}} = {\frac{\$12.80}{\text{chip}}}$ | ${\frac{\$12.80}{\$12.80}} = 1$ |
+| Large ($4\times$ Small) | ${\frac{96}{\text{wafer}}}$ | ${\frac{\$5000}{96 - 10\,\text{chips}}} = {\frac{\$58.20}{\text{chip}}}$ | ${\frac{\$58.20}{\$12.80}} = 4.55$ |
+| Huge ($4\times$ Large) | ${\frac{20}{\text{wafer}}}$ | ${\frac{\$5000}{20 - 9\,\text{chips}}} = {\frac{\$454.55}{\text{chip}}}$** | ${\frac{\$454.55}{\$12.80}} = 35.51$ |
 
-* ****N.B.*** The working chips quantity does not scale proportionally with chip size (e.g., $4 \times$ increase in chip size results in less than $4 \times$ chips per wafer; cf. actual $\frac{96}{\text{wafer}}$ vs. proportionally $\frac{400}{4} = \frac{100}{\text{wafer}}$, and actual $\frac{20}{\text{wafer}}$ vs. proportionally $\frac{96}{4} = \frac{24}{\text{wafer}}$) due to the effect of non-working chips (e.g., around the wafer edges) as the chip size increases.
+* ****N.B.*** The working chips quantity does not scale proportionally with chip size (e.g., $4 \times$ increase in chip size results in less than $4 \times$ chips per wafer; cf. actual ${\frac{96}{\text{wafer}}}$ vs. proportionally ${\frac{400}{4}} = {\frac{100}{\text{wafer}}}$, and actual ${\frac{20}{\text{wafer}}}$ vs. proportionally ${\frac{96}{4}} = {\frac{24}{\text{wafer}}}$) due to the effect of non-working chips (e.g., around the wafer edges) as the chip size increases.
 * *****N.B.*** With only `20` chips per wafer, the likelihood of defects occurring on the *same* chip increases; therefore, here, it is assumed two defects occur on the same chip among the `10` defects, resulting in `9` total defects.
 
 Per above table, observe that there is a non-linear relationship between chip size and per-chip fabrication cost. Furthermore, combining this with Moore's Law (as discussed previously in this lecture, i.e., fitting more transistors on the same chip), there are effectively two **choices** with which we can design:

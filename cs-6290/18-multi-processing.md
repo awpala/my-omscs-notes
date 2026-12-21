@@ -71,8 +71,8 @@ With respect to the first alternative, since the dynamic power is proportional t
 
 $$
 \begin{aligned}
-f_{\text{new}} &= \left(\frac{P_{\text{new}}}{P_{\text{old}}}\right)^{1/3} \times f_{\text{old}} \\
-&= \left(\frac{100\,\mathrm{W}}{75\,\mathrm{W}}\right)^{1/3} \times (2\,\mathrm{GHz}) \\
+f_{\text{new}} &= \left({\frac{P_{\text{new}}}{P_{\text{old}}}}\right)^{1/3} \times f_{\text{old}} \\
+&= \left({\frac{100\,\mathrm{W}}{75\,\mathrm{W}}}\right)^{1/3} \times (2\,\mathrm{GHz}) \\
 &= (1.1) \times (2\,\mathrm{GHz}) = 2.2\,\mathrm{GHz}
 \end{aligned}
 $$
@@ -81,7 +81,7 @@ Furthermore, the speedup of the first alternative relative to the older-generati
 
 $$
 \begin{aligned}
-&\left(\frac{2.2\,\mathrm{GHz}}{2.0\,\mathrm{GHz}}\right) \times \left(\frac{3.5\,\mathrm{IPC}}{2.5\,\mathrm{IPC}}\right) \times \left(\frac{1\,\text{\# new instructions}}{1\,\text{\# old instructions}}\right) \\
+&\left({\frac{2.2\,\mathrm{GHz}}{2.0\,\mathrm{GHz}}}\right) \times \left({\frac{3.5\,\mathrm{IPC}}{2.5\,\mathrm{IPC}}}\right) \times \left({\frac{1\,\text{\# new instructions}}{1\,\text{\# old instructions}}}\right) \\
 &= (1.1) \times (1.4) \times (1) = 1.54
 \end{aligned}
 $$
@@ -90,7 +90,7 @@ Conversely, with respect to the second alternative, the speedup relative to the 
 
 $$
 \begin{aligned}
-&\left(\frac{2.0\,\mathrm{GHz}}{2.0\,\mathrm{GHz}}\right) \times \left[\frac{2.5 + 2.5\,\mathrm{IPC}}{2.5\,\mathrm{IPC}}\right] \times \left(\frac{1\,\text{\# new instructions}}{1\,\text{\# old instructions}}\right) \\
+&\left({\frac{2.0\,\mathrm{GHz}}{2.0\,\mathrm{GHz}}}\right) \times \left[{\frac{2.5 + 2.5\,\mathrm{IPC}}{2.5\,\mathrm{IPC}}}\right] \times \left({\frac{1\,\text{\# new instructions}}{1\,\text{\# old instructions}}}\right) \\
 &= (1.0) \times (2.0) \times (1) = 2.0
 \end{aligned}
 $$

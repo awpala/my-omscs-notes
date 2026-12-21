@@ -78,33 +78,33 @@ As for the ***mesh***, to determine the overall throughput, it must first be det
 <img src="./assets/22-006A.png" width="250">
 </center>
 
-For a given core (e.g., the top-left, in the figure shown above), the throughput is split such that $\frac{1}{3}$ (i.e., `3.33M` messages per second of the per-link total `10M` messages per second) goes to each adjacent core, and among those adjacent cores the remaining $\frac{1}{3}$ of the bandwidth is split across the "downstream" links (i.e., $2 \times \left(\frac{1}{6}\right)$).
+For a given core (e.g., the top-left, in the figure shown above), the throughput is split such that ${\frac{1}{3}}$ (i.e., `3.33M` messages per second of the per-link total `10M` messages per second) goes to each adjacent core, and among those adjacent cores the remaining ${\frac{1}{3}}$ of the bandwidth is split across the "downstream" links (i.e., $2 \times \left({\frac{1}{6}}\right)$).
 
 <center>
 <img src="./assets/22-007A.png" width="250">
 </center>
 
-Therefore, the overall throughput of the top-left core (as in the figure shown above) is $\frac{1}{3} + \frac{1}{6} = \frac{1}{2}$ to each adjacent core, and $\frac{1}{6}$ apiece in the "downstream" links from those cores (i.e., the total "fractional throughput" balances out to `1` across the four links accordingly).
+Therefore, the overall throughput of the top-left core (as in the figure shown above) is ${\frac{1}{3}} + {\frac{1}{6}} = {\frac{1}{2}}$ to each adjacent core, and ${\frac{1}{6}}$ apiece in the "downstream" links from those cores (i.e., the total "fractional throughput" balances out to `1` across the four links accordingly).
 
 <center>
 <img src="./assets/22-008A.png" width="250">
 </center>
 
-Examining the top-right core, by similar rationale, this adds $\frac{1}{2}$ apiece to adjacent links, and $\frac{1}{6}$ apiece to the "downstream" links.
+Examining the top-right core, by similar rationale, this adds ${\frac{1}{2}}$ apiece to adjacent links, and ${\frac{1}{6}}$ apiece to the "downstream" links.
 
 <center>
 <img src="./assets/22-009A.png" width="350">
 </center>
 
-Examining the bottom-right core, by similar rationale, this adds $\frac{1}{2}$ apiece to adjacent links, and $\frac{1}{6}$ apiece to the "downstream" links.
+Examining the bottom-right core, by similar rationale, this adds ${\frac{1}{2}}$ apiece to adjacent links, and ${\frac{1}{6}}$ apiece to the "downstream" links.
 
 <center>
 <img src="./assets/22-010A.png" width="350">
 </center>
 
-Finally, examining the bottom-left core, by similar rationale, this adds $\frac{1}{2}$ apiece to adjacent links, and $\frac{1}{6}$ apiece to the "downstream" links.
+Finally, examining the bottom-left core, by similar rationale, this adds ${\frac{1}{2}}$ apiece to adjacent links, and ${\frac{1}{6}}$ apiece to the "downstream" links.
 
-In this manner, each link distributes the overall bandwidth evenly, resulting in a total of $\frac{4}{3}$ on a per-link basis, or equivalently $\left(\frac{4}{3}\right) \times 10\,\mathrm{M} = 13.3\,\mathrm{M}$ messages per second per link. Observe that this is still below the saturation limit per link (cf. `20M` messages per second per link).
+In this manner, each link distributes the overall bandwidth evenly, resulting in a total of ${\frac{4}{3}}$ on a per-link basis, or equivalently $\left({\frac{4}{3}}\right) \times 10\,\mathrm{M} = 13.3\,\mathrm{M}$ messages per second per link. Observe that this is still below the saturation limit per link (cf. `20M` messages per second per link).
 
 Therefore, the overall speed up is `2`.
   * The bus-based system effectively throttles the overall throughput by half due reaching to the saturation limit (i.e., requires achieving at least `40M` messages per second to exhibit a "parity" speedup of `1`, but saturates at `20M` messages per second), an effective "speedup" of `0.5`.
@@ -342,11 +342,11 @@ With respect to frequency, in the case of `4` cores, each core consumes a quarte
 With respect to total execution time, in the case of `2` cores:
   * Parallelism is $[0.20 \times 1] + [0.80 \times (1/2)] = 0.6$ if ignoring frequencies, or equivalently $0.60 \times 100\,\mathrm{s} = 60\,\mathrm{s}$.
     * ***N.B.*** Increased parallelism yields a corresponding ***fractional*** execution time.
-  * However, taking frequencies into account, this "unscaled" execution time must account for the corresponding slowdown of the frequency in the case of `2` cores, i.e., $60\,\mathrm{s} \times \left(\frac{5.0\,\mathrm{GHz}}{4.0\,\mathrm{GHz}}\right) = 75\,\mathrm{s}$.
+  * However, taking frequencies into account, this "unscaled" execution time must account for the corresponding slowdown of the frequency in the case of `2` cores, i.e., $60\,\mathrm{s} \times \left({\frac{5.0\,\mathrm{GHz}}{4.0\,\mathrm{GHz}}}\right) = 75\,\mathrm{s}$.
 
 Similarly, with respect to total execution, in the case of `4` cores:
   * Parallelism is $[0.20 \times 1] + [0.30 \times (1/2)] + [0.40 \times (1/3)] + [0.10 \times (1/4)] = 0.6$ if ignoring frequencies, or equivalently $0.508 \times 100\,\mathrm{s} = 50.8\,\mathrm{s}$.
-  * Additionally, taking frequencies into account, the corresponding total execution time is $50.8\,\mathrm{s} \times \left(\frac{5.0\,\mathrm{GHz}}{3.2\,\mathrm{GHz}}\right) = 79.4\,\mathrm{s}$.
+  * Additionally, taking frequencies into account, the corresponding total execution time is $50.8\,\mathrm{s} \times \left({\frac{5.0\,\mathrm{GHz}}{3.2\,\mathrm{GHz}}}\right) = 79.4\,\mathrm{s}$.
 
 To summarize:
 

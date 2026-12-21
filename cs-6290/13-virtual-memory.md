@@ -154,9 +154,9 @@ How many entries are present in each page table? (Recall that a page-table entry
 
 ***Explanation***:
 
-To determine the number of page frames, this follows directly from $\frac{2\,\text{GB physical memory}}{4\,\text{KB per page}} = \frac{2 \times (2^{30})}{4 \times (2^{10})} = 2^{19}$.
+To determine the number of page frames, this follows directly from ${\frac{2\,\text{GB physical memory}}{4\,\text{KB per page}}} = {\frac{2 \times (2^{30})}{4 \times (2^{10})}} = 2^{19}$.
 
-To determine the number of entries present in each table, this follows directly from $\frac{4\,\text{GB virtual memory}}{4\,\text{KB per entry}} = \frac{4 \times (2^{30})}{4 \times (2^{10})} = 2^{20}$ (i.e., one "mega/M entry").
+To determine the number of entries present in each table, this follows directly from ${\frac{4\,\text{GB virtual memory}}{4\,\text{KB per entry}}} = {\frac{4 \times (2^{30})}{4 \times (2^{10})}} = 2^{20}$ (i.e., one "mega/M entry").
   * ***N.B.*** Recall (cf. Section 6) that a ***separate*** page table is necessary for ***each*** `4 GB` process. Therefore, ***each*** process running on the system will require a corresponding $2^{20}$ entry page table (i.e., of approximately `1 MB` in size).
 
 ## 8. Where Is the "Missing" Memory?
@@ -281,12 +281,12 @@ Up to this point, discussion has revolved around so-called **flat page tables**,
 Thus, the **overall size** of a page table is defined as:
 
 $$
-\left(\frac{\text{virtual memory of the process}}{\text{page size}}\right) \times \text{size of a single entry}
+\left({\frac{\text{virtual memory of the process}}{\text{page size}}}\right) \times \text{size of a single entry}
 $$
 
-Where the factor $\left(\frac{\text{virtual memory of the process}}{\text{page size}}\right)$ constitutes the number of entries in the page table.
+Where the factor $\left({\frac{\text{virtual memory of the process}}{\text{page size}}}\right)$ constitutes the number of entries in the page table.
 
-For example, given a virtual memory of `4 GB`, a page size of `4 KB`, and a single-entry size of `4 bytes`, the corresponding overall size of the page table is $\left(\frac{4\,\mathrm{GB}}{4\,\mathrm{KB}}\right) \times 4\,\text{bytes} = 4\,\mathrm{MB}$ per process.
+For example, given a virtual memory of `4 GB`, a page size of `4 KB`, and a single-entry size of `4 bytes`, the corresponding overall size of the page table is $\left({\frac{4\,\mathrm{GB}}{4\,\mathrm{KB}}}\right) \times 4\,\text{bytes} = 4\,\mathrm{MB}$ per process.
   * ***N.B.*** A given process might actually use ***less*** than `4 MB` of virtual memory (because most of the pages are unused in such a process), however, the page table must still nevertheless have size `4 MB` in such a flat-page-table configuration.
 
 Therefore, an apparent ***problem*** with flat page tables is that the corresponding page table is considerably large relative to a given process's actual usage of its available virtual memory.
@@ -316,7 +316,7 @@ What is the total size of the page tables for the two processes in the system?
 
 ***Explanation***:
 
-The overall size of the page table per process is $\left[\frac{2^{32}\,\text{virtual addresses}}{4 \times (2^{10})\,\text{page size}}\right] \times 8\,\text{bytes per entry} = 8 \times 2^{20}$. Furthermore, there are two processes, and thus the total size of the page tables is $2 \times 8 \times 2^{20} = 16\,\mathrm{MB}$.
+The overall size of the page table per process is $\left[{\frac{2^{32}\,\text{virtual addresses}}{4 \times (2^{10})\,\text{page size}}}\right] \times 8\,\text{bytes per entry} = 8 \times 2^{20}$. Furthermore, there are two processes, and thus the total size of the page tables is $2 \times 8 \times 2^{20} = 16\,\mathrm{MB}$.
 
 ***N.B.*** The respective virtual-memory address space usages of the processes (i.e., `1 MB` and `1 GB`) is inconsequential here, because a flat page table will have an entry for ***every*** possible page irrespectively of a given process's ***actual*** memory usage. Furthermore, the available **physical memory** is similarly inconsequential here (since anything in excess of this will simply be stored on hard disk). Instead, the ***critical factor*** here is the **per-entry size** (i.e., `8 bytes` in this case), as this dictates the size of the physical address which can be accommodated by the system (i.e., up to a `64 bit` physical addresses in this case). Such an arrangement in turn allows to expand its memory as necessary (e.g., by adding additional physical memory modules).
 
@@ -436,7 +436,7 @@ Given these characteristics, let us now compare/contrast the flat page table siz
 In the flat page table, there is one entry for each possible page. Accordingly, this gives:
 
 $$
-\frac{2^{32}\,\text{pages}}{4 \times 2^{10}\,\text{bytes per page table entry}} = 2^{20}\,\text{entries}
+{\frac{2^{32}\,\text{pages}}{4 \times 2^{10}\,\text{bytes per page table entry}}} = 2^{20}\,\text{entries}
 $$
 
 Therefore, the ***total size*** of the flat page table is:
@@ -527,7 +527,7 @@ Per the table characteristics, there are:
 Therefore, in the virtual address space, there are:
 
 $$
-\frac{2^{64}\,\text{entries}}{2^{16}\,\text{bytes per page}} = 2^{48}\,\text{pages}
+{\frac{2^{64}\,\text{entries}}{2^{16}\,\text{bytes per page}}} = 2^{48}\,\text{pages}
 $$
 
 Correspondingly, for the ***flat*** page table, the size is (via $8 = 2^{3}\,\text{bytes}$ per page table entry):
@@ -538,18 +538,18 @@ $$
 
 * ***N.B.*** This is an enormously sized page table (i.e., $2048\,\mathrm{TB} = 2\,\mathrm{PB}$).
 
-As for the ***four-level*** page table, the `64 bit` is split into four equally sized constituent regions of $\frac{48\,\text{pages}}{4} = 12\,\text{bits}$ apiece, to correspondingly index into the four levels of page tables.
+As for the ***four-level*** page table, the `64 bit` is split into four equally sized constituent regions of ${\frac{48\,\text{pages}}{4}} = 12\,\text{bits}$ apiece, to correspondingly index into the four levels of page tables.
 
 To determine the overall page table size, the easiest way to accomplish this is to first determine the number of innermost page tables required for the program in question. Accordingly, $4\,\mathrm{GB} = 2^{32}\,\text{bytes}$ worth of memory is required for the program itself, corresponding to:
 
 $$
-\frac{2^{32}\,\text{entries}}{2^{16}\,\text{bytes per page}} = 2^{16}\,\text{pages}
+{\frac{2^{32}\,\text{entries}}{2^{16}\,\text{bytes per page}}} = 2^{16}\,\text{pages}
 $$
 
 One innermost page table comprises $2^{12}$ entries. Consequently, the total number of these innermost page tables is therefore:
 
 $$
-\frac{2^{16}\,\text{pages}}{2^{12}\,\text{entries per page}} = 2^{4} = 16\,\text{innermost page tables}
+{\frac{2^{16}\,\text{pages}}{2^{12}\,\text{entries per page}}} = 2^{4} = 16\,\text{innermost page tables}
 $$
 
 At the next page table level, the corresponding number of page table entries pointing to these `16` innermost page tables is simply `1` by inspection, since the available sizing is up to $2^{12}$ entries (per aforementioned "equally sized" `12 bit` regions of the virtual address), which is plentifully sufficient to address only $16 = 2^{4}$ of these innermost page tables.
@@ -780,9 +780,9 @@ How many translation look-aside buffer (TLB) entries should be used to achieve s
 
 ***Explanation***:
 
-If the processor is only accessing up to `32 KB` of memory via the cache, then the translation look-aside buffer (TLB) must cover this same amount of memory as the cache, i.e., correspondingly `8` pages (via $\frac{32\,\text{KB cache}}{4\,\text{KB per page}} = 8\,\text{pages}$).
+If the processor is only accessing up to `32 KB` of memory via the cache, then the translation look-aside buffer (TLB) must cover this same amount of memory as the cache, i.e., correspondingly `8` pages (via ${\frac{32\,\text{KB cache}}{4\,\text{KB per page}}} = 8\,\text{pages}$).
 
-Correspondingly, $< 64$ entries seems like the most appropriate choice, however, if the processor is not accessing *all* of the data in *each* of the pages, then this will require *more* pages to otherwise cover the *same* amount of `32 KB` cache memory, because in the cache (with a block size of `64 bytes`) this will fit `512` different blocks (i.e., $\frac{32\,\text{KB cache}}{64\,\text{bytes per block}} = 512\,\text{blocks}$, via $32\,\mathrm{KB} = 2^{15}\,\text{bytes} = 32768\,\text{bytes}$), which in turn can be spread across the entire cache memory. Conversely, with `8` entries in the translation look-aside buffer (TLB), only *eight* different pages can be accessed at any given time, while these `512` blocks in question could in principle be located in `512` different/distinct pages.
+Correspondingly, $< 64$ entries seems like the most appropriate choice, however, if the processor is not accessing *all* of the data in *each* of the pages, then this will require *more* pages to otherwise cover the *same* amount of `32 KB` cache memory, because in the cache (with a block size of `64 bytes`) this will fit `512` different blocks (i.e., ${\frac{32\,\text{KB cache}}{64\,\text{bytes per block}}} = 512\,\text{blocks}$, via $32\,\mathrm{KB} = 2^{15}\,\text{bytes} = 32768\,\text{bytes}$), which in turn can be spread across the entire cache memory. Conversely, with `8` entries in the translation look-aside buffer (TLB), only *eight* different pages can be accessed at any given time, while these `512` blocks in question could in principle be located in `512` different/distinct pages.
 
 Therefore, in this case, the translation look-aside buffer (TLB) must have up to `512` different entries in order to ensure a hit rate on par with the cache.
   * In reality, the number of entries required for a parity hit rate with the cache will be somewhere in this range, i.e., between `8` and `512` entries.
@@ -836,7 +836,7 @@ And in the L2 TLB, how many TLB hits and misses occur?
 Firstly, the amount of pages can be determined as follows (via $1\,\mathrm{MB} = 2^{20}\,\text{bytes}$ for the array in question):
 
 $$
-\frac{2^{20}\,\text{bytes}}{4 \times 2^{10}\,\text{bytes per page}} = 2^{8}\,\text{pages} = 256\,\text{pages}
+{\frac{2^{20}\,\text{bytes}}{4 \times 2^{10}\,\text{bytes per page}}} = 2^{8}\,\text{pages} = 256\,\text{pages}
 $$
 
 Once the first-byte array access occurs, there is both an L1 TLB miss and an L2 TLB miss, since the TLBs are initially empty. Consequently, a translation will be generated and subsequently placed in both TLBs.

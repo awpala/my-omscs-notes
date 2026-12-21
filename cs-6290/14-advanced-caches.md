@@ -237,7 +237,7 @@ A: 0x1234|500|0
 B: 0xABCD|E00|0
 ```
 
-***N.B.*** $\frac{64\,\mathrm{KB}}{16\,\text{bytes}} = 4\,\mathrm{KB}$ entries in the cache, requiring $\log_2(4\,\mathrm{KB}) = \log_2(2^{12}) = 12\,\text{bits}$ index bits to identify the index uniquely. Also note that with respect to the offset bits, `0x0` (hex) is equivalent to `0000` (binary).
+***N.B.*** ${\frac{64\,\mathrm{KB}}{16\,\text{bytes}}} = 4\,\mathrm{KB}$ entries in the cache, requiring $\log_2(4\,\mathrm{KB}) = \log_2(2^{12}) = 12\,\text{bits}$ index bits to identify the index uniquely. Also note that with respect to the offset bits, `0x0` (hex) is equivalent to `0000` (binary).
 
 <center>
 <img src="./assets/14-016.png" width="350">
@@ -409,7 +409,7 @@ Correspondingly, the `Hit Rate`, `Hit Latency`, etc. can be examined in the cont
 | `Hit Latency` | `2 cycles`| `1 cycle` (faster than set-associative) | `1 cycle` (direct-mapped for correctly guessed) or `2 cycles` (set-associative for incorrectly guessed)  |
 | `Miss Penalty` | `20 cycles` | `20 cycles` (same as set-associative) | `20 cycles` |
 | `AMAT` (average memory access time) | `4` ($= 2 + (1 - 0.90) \times 20$) | `7` ($= 2 + (1 - 0.70) \times 20$) | `3.3` ($= [(0.70 \times 1) + (0.30 \times 2)] + (1 - 0.90) \times 20$) |
-  * ****N.B.*** With respect to the `4 KB` direct-mapped cache, this is the equivalent of a way-prediction-like cache (i.e., accessing one of the cache lines, which is effectively a $\frac{32\,\mathrm{KB}}{8} = 4\,\mathrm{KB}$ subset for a corresponding 8-way set-associative cache). Furthermore, with correspondingly added way prediction, there is an attempt to guess *which* particular cache line will contain the block in question.
+  * ****N.B.*** With respect to the `4 KB` direct-mapped cache, this is the equivalent of a way-prediction-like cache (i.e., accessing one of the cache lines, which is effectively a ${\frac{32\,\mathrm{KB}}{8}} = 4\,\mathrm{KB}$ subset for a corresponding 8-way set-associative cache). Furthermore, with correspondingly added way prediction, there is an attempt to guess *which* particular cache line will contain the block in question.
   * *****N.B.*** With respect to the `Hit Rate` of the `32 KB`, 8-way set-associative with way prediction cache, `70%` of the time the data will be found in the (effectively) direct-mapped cache (i.e., `4 KB` subset) with corresponding `1 cycle` of `Hit Latency`; however, in the remaining `30%` of the time, the rest of the cache will be checked in a set-associative manner, thereby giving an overall (i.e., effective) `Hit Rate` of `90%` (i.e., any incorrect guesses will ultimately be resolved via the full `32 KB` set-associative cache).
 
 Comparing the `32 KB`, 8-way set-associative cache ***without*** way prediction to the `4 KB` direct-mapped cache, overall the `AMAT` is better with respect to the former (i.e., set-associative), however, there is an additional-cycle penalty (i.e., higher `Hit Latency`) in order to achieve the correspondingly lower `Miss Penalty`.
@@ -929,7 +929,7 @@ And similarly, with respect to the ***inner*** loop, should a prefetch instructi
 
 ***Explanation***:
 
-Examining the ***inner*** loop first, note that each iteration requires `10` cycles if there are ***no*** cache misses, and furthermore there is a `200` cycles `Miss Penalty` in the event of a cache miss. Therefore, in order to prefetch optimally, the corresponding "upstream offset" should be $\frac{200\,\text{cycles per penalty}}{10\,\text{cycles per iteration}} = 20\,\text{cycles}$. At this critical point, the prefetch will arrive "just in time" for `b` to receive its value (i.e., immediately prior to its use).
+Examining the ***inner*** loop first, note that each iteration requires `10` cycles if there are ***no*** cache misses, and furthermore there is a `200` cycles `Miss Penalty` in the event of a cache miss. Therefore, in order to prefetch optimally, the corresponding "upstream offset" should be ${\frac{200\,\text{cycles per penalty}}{10\,\text{cycles per iteration}}} = 20\,\text{cycles}$. At this critical point, the prefetch will arrive "just in time" for `b` to receive its value (i.e., immediately prior to its use).
 
 To determine prefetching with respect to the ***outer*** loop (if applicable at all), it should first be noted that prefetching should ***not*** be done if by the time access of `a` is reached, it is already ejected from the cache (i.e., due to prefetching of `b`). Therefore, the pertinent question is: How much data is brought in per outer-loop iteration?
   * The answer to this is `1000` eight-byte elements of `b` and `1` eight-byte element of `a` per outer-loop iteration. Correspondingly, if prefetching with a distance of `1`, then this yields a prefetch which concludes after `200` cycles (cf. $10\,\text{cycles per instruction} \times 1000\,\text{instructions} = 10000$ cycles performed with respect to cache-hit `b` accesses), which is "in time" for the next iteration of the outer loop.
@@ -1276,13 +1276,13 @@ $$
 $$
 
 $$
-\text{Global Miss Rate} = \frac{\text{\# misses in this cache}}{\text{\# all memory references}}
+\text{Global Miss Rate} = {\frac{\text{\# misses in this cache}}{\text{\# all memory references}}}
 $$
 
 * ***N.B.*** Here, "all" memory references includes all memory references performed by the processor in its entirety, ***not*** just those which reach its cache.
 
 $$
-\text{Local Hit Rate} = \frac{\text{\# hits}}{\text{\# accesses to this particular cache}}
+\text{Local Hit Rate} = {\frac{\text{\# hits}}{\text{\# accesses to this particular cache}}}
 $$
 
 * ***N.B.*** Here, ***only*** those memory accesses pertaining to this particular cache are counted, rather than all memory accesses.

@@ -233,7 +233,7 @@ In this manner, refresh ensures that each row is read periodically. Given a time
 To resolve this matter, there is a corresponding **refresh row counter**, which is initialized to `0` and subsequently periodically refreshes the respective rows in turn. Correspondingly, if a given row must be refreshed within some **refresh period** $T$, and given $N$ such rows, then this refresh operation will occur at a ***frequency*** of:
 
 $$
-\frac{T}{N}
+{\frac{T}{N}}
 $$
 
 Modern dynamic random access memory (DRAM) memory cells are composed of many such rows, but nevertheless have a refresh period of well under `1 second` (i.e., many such refreshes occur on a per-second basis). In fact, this significantly interferes with what can actually be read-and-written, as during a given refresh, an effective read operation cannot be performed during this time.
@@ -261,9 +261,9 @@ How many data (non-refresh) reads per second can this memory-array system suppor
 
 ***Explanation***:
 
-One read operation effectively requires $(4 + 10 + 11)\,\mathrm{ns} = 25\,\mathrm{ns}$ (where the `11 ns` interval overlaps with the corresponding $(2 + 4)\,\mathrm{ns} = 6\,\mathrm{ns}$). In principle, this would allow for up to $\left(\frac{1\,\text{read}}{25\,\mathrm{ns}}\right) \times \left(\frac{10^{9}\,\mathrm{ns}}{1\,\mathrm{s}}\right) = 4 \times 10^{10}\,\text{reads}/\mathrm{s}$, if ***only*** reads were the necessary operation.
+One read operation effectively requires $(4 + 10 + 11)\,\mathrm{ns} = 25\,\mathrm{ns}$ (where the `11 ns` interval overlaps with the corresponding $(2 + 4)\,\mathrm{ns} = 6\,\mathrm{ns}$). In principle, this would allow for up to $\left({\frac{1\,\text{read}}{25\,\mathrm{ns}}}\right) \times \left({\frac{10^{9}\,\mathrm{ns}}{1\,\mathrm{s}}}\right) = 4 \times 10^{10}\,\text{reads}/\mathrm{s}$, if ***only*** reads were the necessary operation.
 
-However, there is an additional ***complication*** here: Recall (cf. Section 8) that **refreshes** are also a relevant factor here. Correspondingly, this requires $\left(\frac{1\,\text{refresh}}{500\,\mu\mathrm{s}}\right) \times \left(\frac{10^{6}\,\mu\mathrm{s}}{1\,\mathrm{s}}\right) = 2000\,\text{refreshes}/\mathrm{s}$, and each such refresh must be performed on a per-row basis, which in turn requires a corresponding `25 ns` interval (i.e., the same amount for the refresh as for the read operation, since these cannot occur simultaneously). This correspondingly amounts to:
+However, there is an additional ***complication*** here: Recall (cf. Section 8) that **refreshes** are also a relevant factor here. Correspondingly, this requires $\left({\frac{1\,\text{refresh}}{500\,\mu\mathrm{s}}}\right) \times \left({\frac{10^{6}\,\mu\mathrm{s}}{1\,\mathrm{s}}}\right) = 2000\,\text{refreshes}/\mathrm{s}$, and each such refresh must be performed on a per-row basis, which in turn requires a corresponding `25 ns` interval (i.e., the same amount for the refresh as for the read operation, since these cannot occur simultaneously). This correspondingly amounts to:
 
 $$
 \left(2000\,\text{refreshes}/\mathrm{s}/\text{row}\right) \times (4096\,\text{rows}) = 8.192 \times 10^{9}\,\text{refreshes}/\mathrm{s}

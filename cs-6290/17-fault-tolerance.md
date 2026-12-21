@@ -102,7 +102,7 @@ Given these two states, reliability can now be ***defined*** by measuring the **
 Another popular metric related to this is called **availability**, which measures the service accomplishment state as a fraction of the overall time. In order express this measurement, the **mean time to repair (MTTR)** (i.e., the time required to restore the system from service interruption state back to service accomplishment state) must also be determined accordingly. Given these constituents, availability can therefore be expressed as follows:
 
 $$
-\text{availability} = \frac{\mathrm{MTTF}}{\mathrm{MTTF} + \mathrm{MTTR}}
+\text{availability} = {\frac{\mathrm{MTTF}}{\mathrm{MTTF} + \mathrm{MTTR}}}
 $$
 
 ## 7. Reliability and Availability Quiz and Answers
@@ -133,13 +133,13 @@ For this system, determine the following:
 The mean time to failure (MTTF) can be determined as follows:
 
 $$
-\frac{12 + 4 + 14\,\text{months}}{3\,\text{failures}} = 10\,\text{months per failure}
+{\frac{12 + 4 + 14\,\text{months}}{3\,\text{failures}}} = 10\,\text{months per failure}
 $$
 
 The mean time to repair (MTTR) can be determined as follows:
 
 $$
-\frac{1 + 2 + 3\,\text{months}}{3\,\text{repairs}} = 2\,\text{months per repair}
+{\frac{1 + 2 + 3\,\text{months}}{3\,\text{repairs}}} = 2\,\text{months per repair}
 $$
 
 The availability can be determined as follows:
@@ -147,13 +147,13 @@ The availability can be determined as follows:
 (*via MTTF and MTTR*)
 
 $$
-\frac{10}{10 + 2} = 0.8333
+{\frac{10}{10 + 2}} = 0.8333
 $$
 
 (*equivalently via time of service and time of repair*)
 
 $$
-\frac{3 \times 10\,\text{months}}{3 \times 10 + 3 \times 2\,\text{months}} = 0.8333
+{\frac{3 \times 10\,\text{months}}{3 \times 10 + 3 \times 2\,\text{months}}} = 0.8333
 $$
 
 ## 8. Kinds of Faults
@@ -347,7 +347,7 @@ To further examine the reliability of RAID 0, let $f$ represent the failure rate
 For a single disk, the **mean time to failure (MTTF)** is correspondingly defined as follows:
 
 $$
-\mathrm{MTTF} = \frac{1}{f}
+\mathrm{MTTF} = {\frac{1}{f}}
 $$
 
   * ***N.B.*** In the context of disks, mean time to failure (MTTF) is also sometimes called the **mean time to data loss (MTTDL)** (i.e., how long until some data is lost on the disk). In this characterization, for a *single* disk, $\mathrm{MTTDL}_{1}$ (where subscript ${}_{1}$ denotes one disk) is simply defined as $\mathrm{MTTDL}_{1} = \mathrm{MTTF}_{1}$.
@@ -355,13 +355,13 @@ $$
 Conversely, considering the case where there are $N$ disks in RAID 0 configuration, the failure rate in this case (i.e., $f_{N}$) is defined as $f_{N} = N \times f_{1}$. Correspondingly, the **mean time to failure (MTTF)** for this case is as follows:
 
 $$
-\mathrm{MTTF}_{N} = \mathrm{MTTDL}_{N} = \frac{\mathrm{MTTF}_{1}}{N}
+\mathrm{MTTF}_{N} = \mathrm{MTTDL}_{N} = {\frac{\mathrm{MTTF}_{1}}{N}}
 $$
 
 Therefore, for example, in the case of two disks (i.e., $\mathrm{MTTF}_{2}$), this yields the following:
 
 $$
-\mathrm{MTTF}_{2} = \frac{\mathrm{MTTF}_{1}}{2}
+\mathrm{MTTF}_{2} = {\frac{\mathrm{MTTF}_{1}}{2}}
 $$
 
 Typically, a single disk will have $\mathrm{MTTF}_{1}$ on the order of 10 to 100 years, therefore in a two-disk configuration, this will still yield a $\mathrm{MTTF}_{2}$ on the order of 5 to 10 years or so, however, as the RAID 0 configuration size is increased, this may eventually reach a point where a failure can occur on a relatively small timescale, thereby necessitating a hard drive replacement.
@@ -383,7 +383,7 @@ For this RAID 0 array:
   * What is the total data throughput?
     * `40 MB/s` - the data throughput is effectively parallelized across the four disks
   * What is the $\mathrm{MTTF}_{4}$?
-    * `25,000 hours` - $\mathrm{MTTF}_{4} = \frac{\mathrm{MTTF}_{1}}{4} = \frac{100{,}000\,\text{hours}}{4}$, thereby reducing the `MTTF` from approximately 12 years for a single disk down to approximately 3 years for the RAID 0 array
+    * `25,000 hours` - $\mathrm{MTTF}_{4} = {\frac{\mathrm{MTTF}_{1}}{4}} = {\frac{100{,}000\,\text{hours}}{4}}$, thereby reducing the `MTTF` from approximately 12 years for a single disk down to approximately 3 years for the RAID 0 array
 
 ## 19-22. RAID 1
 
@@ -410,9 +410,9 @@ With this RAID 1 configuration, any faults affecting only *one* of the disks can
 <img src="./assets/17-024.png" width="650">
 </center>
 
-Consider now the reliability of the RAID 1 configuration. As before (cf. Section 17), let $f$ represent the failure rate for a *single* disk (i.e., the amount of failures per disk per unit time), which is assumed to be constant over time. Furthermore, for a single disk, the **mean time to failure (MTTF)** is $\mathrm{MTTF} = \frac{1}{f}$, and correspondingly the **mean time to data loss (MTTDL)** for a *single* disk is defined as $\mathrm{MTTDL}_{1} = \mathrm{MTTF}_{1}$.
+Consider now the reliability of the RAID 1 configuration. As before (cf. Section 17), let $f$ represent the failure rate for a *single* disk (i.e., the amount of failures per disk per unit time), which is assumed to be constant over time. Furthermore, for a single disk, the **mean time to failure (MTTF)** is $\mathrm{MTTF} = {\frac{1}{f}}$, and correspondingly the **mean time to data loss (MTTDL)** for a *single* disk is defined as $\mathrm{MTTDL}_{1} = \mathrm{MTTF}_{1}$.
 
-For two disks in RAID 1 configuration, given that $f_{N} = N \times f_{1}$ as before (cf. Section 17), then both disks operate normally until an expected failure occurs at time $\frac{\mathrm{MTTF}_{1}}{2}$.
+For two disks in RAID 1 configuration, given that $f_{N} = N \times f_{1}$ as before (cf. Section 17), then both disks operate normally until an expected failure occurs at time ${\frac{\mathrm{MTTF}_{1}}{2}}$.
 
 However, unlike in RAID 0 (at which point data loss would occur here), *both* disks must fail in order to constitute a "full" data loss in the system; therefore, in this case, it is possible that only one disk has failed at this point, while the other is still operational.
 
@@ -421,7 +421,7 @@ The other disks will continue to operate for another $\mathrm{MTTF}_{1}$. Theref
 Collectively for the system, then, the $\mathrm{MTTDL}_{\mathrm{RAID1},2}$ (RAID 1 configuration with `2` disks) is defined as follows:
 
 $$
-\mathrm{MTTDL}_{\mathrm{RAID1},2} = \left(\frac{\mathrm{MTTF}_{1}}{2}\right) + \mathrm{MTTF}_{1}
+\mathrm{MTTDL}_{\mathrm{RAID1},2} = \left({\frac{\mathrm{MTTF}_{1}}{2}}\right) + \mathrm{MTTF}_{1}
 $$
 
   * ***N.B.*** This formulation assumes ***no*** disk is replaced at the point of failure (i.e., worst case scenario).
@@ -439,19 +439,19 @@ Furthermore, note that if the failed disk *is* replaced (i.e., immediately upon 
 Consider now the impact on reliability if the failed disk in a RAID 1 configuration is replaced immediately on failure.
 
 In this scenario, the following sequence of events occurs:
-  * Initially, both disks are operational for time $\frac{\mathrm{MTTF}_{1}}{2}$.
+  * Initially, both disks are operational for time ${\frac{\mathrm{MTTF}_{1}}{2}}$.
   * One disk subsequently fails, and the other disk is still operational for time $\mathrm{MTTR}_{1}$ (the time required to repair the failed disk).
-  * Both disks are once again operational for an additional time $\frac{\mathrm{MTTF}_{1}}{2}$ (i.e., until the other disk fails).
+  * Both disks are once again operational for an additional time ${\frac{\mathrm{MTTF}_{1}}{2}}$ (i.e., until the other disk fails).
 
 Per this sequence, the corresponding $\mathrm{MTTDL}_{\mathrm{RAID1},2}$ (RAID 1 configuration with `2` disks) is defined as follows:
 
 $$
-\mathrm{MTTDL}_{\mathrm{RAID1},2} = \left(\frac{\mathrm{MTTF}_{1}}{2}\right) \times \left(\frac{\mathrm{MTTF}_{1}}{\mathrm{MTTR}_{1}}\right)
+\mathrm{MTTDL}_{\mathrm{RAID1},2} = \left({\frac{\mathrm{MTTF}_{1}}{2}}\right) \times \left({\frac{\mathrm{MTTF}_{1}}{\mathrm{MTTR}_{1}}}\right)
 $$
 
-  * ***N.B.*** In order determine the factor for when the second disks' failure can occur during repair period of the first disk (i.e., during $\mathrm{MTTR}_{1}$), this requires a more elaborate analysis of the probability distribution for $f$, $\mathrm{MTTR}_{1}$, etc. However, under the simplifying assumption/condition of $\mathrm{MTTR}_{1} \ll \mathrm{MTTF}_{1}$ (i.e., "fast repair" [hours to days] relative to failure time [years]), then the probability of the second disk failing during $\mathrm{MTTR}_{1}$ can be approximated as $\frac{\mathrm{MTTR}_{1}}{\mathrm{MTTF}_{1}}$, as in the equation shown above (which uses its reciprocal as the multiplying factor, representing the number of times a repair is performed until the second disk fails).
+  * ***N.B.*** In order determine the factor for when the second disks' failure can occur during repair period of the first disk (i.e., during $\mathrm{MTTR}_{1}$), this requires a more elaborate analysis of the probability distribution for $f$, $\mathrm{MTTR}_{1}$, etc. However, under the simplifying assumption/condition of $\mathrm{MTTR}_{1} \ll \mathrm{MTTF}_{1}$ (i.e., "fast repair" [hours to days] relative to failure time [years]), then the probability of the second disk failing during $\mathrm{MTTR}_{1}$ can be approximated as ${\frac{\mathrm{MTTR}_{1}}{\mathrm{MTTF}_{1}}}$, as in the equation shown above (which uses its reciprocal as the multiplying factor, representing the number of times a repair is performed until the second disk fails).
 
-Since the factor $\left(\frac{\mathrm{MTTF}_{1}}{\mathrm{MTTR}_{1}}\right)$ is relatively large (i.e., much larger than `2`), correspondingly $\mathrm{MTTDL}_{\mathrm{RAID1},2}$ (RAID 1 configuration) is much larger than $\mathrm{MTTDL}_{1}$ (single-disk configuration), and therefore provides a considerable improvement in reliability accordingly.
+Since the factor $\left({\frac{\mathrm{MTTF}_{1}}{\mathrm{MTTR}_{1}}}\right)$ is relatively large (i.e., much larger than `2`), correspondingly $\mathrm{MTTDL}_{\mathrm{RAID1},2}$ (RAID 1 configuration) is much larger than $\mathrm{MTTDL}_{1}$ (single-disk configuration), and therefore provides a considerable improvement in reliability accordingly.
 
 ### 22. RAID 1 Quiz and Answers
 
@@ -485,8 +485,8 @@ Lastly, with respect to $\mathrm{MTTF}_{\mathrm{RAID1},2}$, this can be determin
 
 $$
 \begin{aligned}
-\mathrm{MTTF}_{\mathrm{RAID1},2} &= \left(\frac{\mathrm{MTTF}_{1}}{2}\right) \times \left(\frac{\mathrm{MTTF}_{1}}{\mathrm{MTTR}_{1}}\right) \\
-&= \left(\frac{100{,}000\,\text{hours}}{2}\right) \times \left(\frac{100{,}000\,\text{hours}}{24\,\text{hours}}\right) \\
+\mathrm{MTTF}_{\mathrm{RAID1},2} &= \left({\frac{\mathrm{MTTF}_{1}}{2}}\right) \times \left({\frac{\mathrm{MTTF}_{1}}{\mathrm{MTTR}_{1}}}\right) \\
+&= \left({\frac{100{,}000\,\text{hours}}{2}}\right) \times \left({\frac{100{,}000\,\text{hours}}{24\,\text{hours}}}\right) \\
 &= (50{,}000\,\text{hours}) \times (4166.667) \\
 &= 208{,}333{,}333\,\text{hours}
 \end{aligned}
@@ -532,11 +532,11 @@ With respect to RAID 4 configuration, consider the overall system performance an
 
 For ***read*** operations, there is an average (equivalent) throughput of $N - 1$ disks (i.e., reading from the data disks), which is a significant improvement over a single-disk equivalent.
 
-For ***write*** operations, the data accesses are distributed among the data disks. Furthermore, recall (cf. Section 23) that every write operation requires the parity disk to update the corresponding parity stripe. Consequently, the throughput is only $\frac{1}{2}$ of a single-disk equivalent (i.e., the parity disk requires two accesses for every write, one to read the old value and another to write the new/updated value).
+For ***write*** operations, the data accesses are distributed among the data disks. Furthermore, recall (cf. Section 23) that every write operation requires the parity disk to update the corresponding parity stripe. Consequently, the throughput is only ${\frac{1}{2}}$ of a single-disk equivalent (i.e., the parity disk requires two accesses for every write, one to read the old value and another to write the new/updated value).
   * ***N.B.*** While this is a significant disadvantage, this lesson will later discuss how RAID 5 configuration is used to overcome this.
 
 With respect to **mean time to failure (MTTF)**, as before in RAID 1 (cf. Sections 20-21), there are essentially two possible sequences:
-  * 1 - All disks are operational for time $\frac{\mathrm{MTTF}_{1}}{N}$
+  * 1 - All disks are operational for time ${\frac{\mathrm{MTTF}_{1}}{N}}$
   * 2 - Subsequently, there are two possible resolution measures on failure of one of the disks:
     * 2A - No repair of the failed disk
     * 2B - Repair the failed disk immediately
@@ -544,7 +544,7 @@ With respect to **mean time to failure (MTTF)**, as before in RAID 1 (cf. Sectio
 In sequence 1→2A (no repair), the `MTTF` is as follows:
 
 $$
-\mathrm{MTTF} = \left(\frac{\mathrm{MTTF}_{1}}{N}\right) + \left[\frac{\mathrm{MTTF}_{1}}{N - 1}\right]
+\mathrm{MTTF} = \left({\frac{\mathrm{MTTF}_{1}}{N}}\right) + \left[{\frac{\mathrm{MTTF}_{1}}{N - 1}}\right]
 $$
 
   * ***N.B.*** In this case, `MTTF` is generally ***worse*** than the single-disk equivalent (i.e., $\mathrm{MTTF}_{1}$). Therefore, RAID 4 is not an advisable configuration/strategy if there is no intention to perform repairs (i.e., the reliability is *decreased* in this case!).
@@ -553,12 +553,12 @@ Conversely, in sequence 1→2B (with repair), the `MTTF` is as follows:
 
 $$
 \begin{aligned}
-\mathrm{MTTF} &= \frac{\mathrm{MTTF}_1}{N} \times \frac{\frac{\mathrm{MTTF}_1}{N-1}}{\mathrm{MTTR}_1} \\
-&= \frac{\mathrm{MTTF}_{1} \times \mathrm{MTTF}_{1}}{N \times (N - 1) \times \mathrm{MTTR}_{1}}
+\mathrm{MTTF} &= {\frac{\mathrm{MTTF}_1}{N}} \times {\frac{{\frac{\mathrm{MTTF}_1}{N-1}}}{\mathrm{MTTR}_1}} \\
+&= {\frac{\mathrm{MTTF}_{1} \times \mathrm{MTTF}_{1}}{N \times (N - 1) \times \mathrm{MTTR}_{1}}}
 \end{aligned}
 $$
 
- * ***N.B.*** Recall (cf. Section 21) that in general $\mathrm{MTTR}_{1} \ll \mathrm{MTTF}_{1}$, thus the corresponding factor $\frac{\mathrm{MTTF}_{1}}{\mathrm{MTTR}_{1}}$ gives rise to a very large overall `MTTF` (i.e., much improved reliability) for the system.
+ * ***N.B.*** Recall (cf. Section 21) that in general $\mathrm{MTTR}_{1} \ll \mathrm{MTTF}_{1}$, thus the corresponding factor ${\frac{\mathrm{MTTF}_{1}}{\mathrm{MTTR}_{1}}}$ gives rise to a very large overall `MTTF` (i.e., much improved reliability) for the system.
 
 ### 25. Write Operation
 
@@ -608,8 +608,8 @@ Lastly, with respect to $\mathrm{MTTF}_{\mathrm{RAID4},5}$, this can be determin
 
 $$
 \begin{aligned}
-\mathrm{MTTF}_{\mathrm{RAID4},5} &= \frac{\mathrm{MTTF}_{1} \times \mathrm{MTTF}_{1}}{N \times (N - 1) \times \mathrm{MTTR}_{1}} \\
-&= \frac{(100{,}000\,\text{hours}) \times (100{,}000\,\text{hours})}{(5) \times (4) \times (24\,\text{hours})} \\
+\mathrm{MTTF}_{\mathrm{RAID4},5} &= {\frac{\mathrm{MTTF}_{1} \times \mathrm{MTTF}_{1}}{N \times (N - 1) \times \mathrm{MTTR}_{1}}} \\
+&= {\frac{(100{,}000\,\text{hours}) \times (100{,}000\,\text{hours})}{(5) \times (4) \times (24\,\text{hours})}} \\
 &= (20{,}000\,\text{hours}) \times (416.667) \\
 &= 20{,}833{,}333\,\text{hours}
 \end{aligned}
@@ -662,7 +662,7 @@ Consider an example of a four-disk RAID 5 configuration (as in the figure shown 
 
 With respect to ***read*** operations, the corresponding read throughput is $N$ times that of a single-disk equivalent, since each disk contains data stripes (cf. $N - 1$ throughput for RAID 4, since one of the disks is *dedicated* as the parity disk).
 
-With respect to ***write*** operations, this requires four accesses per write (i.e., a pair of read/write operations apiece with respect to the "composite"/"distributed" data disk and the "composite"/"distributed" parity disk), however, this is distributed among the disks, and therefore the net write throughput is $\frac{N}{4}$ times that of a single-disk equivalent (cf. in a four-disk RAID 4 configuration, the write throughput is *always* limited to one-half of a single-disk equivalent).
+With respect to ***write*** operations, this requires four accesses per write (i.e., a pair of read/write operations apiece with respect to the "composite"/"distributed" data disk and the "composite"/"distributed" parity disk), however, this is distributed among the disks, and therefore the net write throughput is ${\frac{N}{4}}$ times that of a single-disk equivalent (cf. in a four-disk RAID 4 configuration, the write throughput is *always* limited to one-half of a single-disk equivalent).
 
 Furthermore, the ***reliability*** of the RAID 5 configuration is equivalent to that of the RAID 4 configuration (i.e., system failure will occur if more than one constituent disk fails). Since each disk serves (compositely) as both a data disk and a parity disk, the net effect is equivalent to a "dedicated" parity disk (which is otherwise "distributed" across the data disks in the case of RAID 5).
 
@@ -701,8 +701,8 @@ Lastly, with respect to $\mathrm{MTTF}_{\mathrm{RAID5},5}$, this can be determin
 $$
 \begin{aligned}
 \mathrm{MTTF}_{\mathrm{RAID5},5} &= \mathrm{MTTF}_{\mathrm{RAID4},5} \\
-&= \frac{\mathrm{MTTF}_{1} \times \mathrm{MTTF}_{1}}{N \times (N - 1) \times \mathrm{MTTR}_{1}} \\
-&= \frac{(100{,}000\,\text{hours}) \times (100{,}000\,\text{hours})}{(5) \times (4) \times (24\,\text{hours})} \\
+&= {\frac{\mathrm{MTTF}_{1} \times \mathrm{MTTF}_{1}}{N \times (N - 1) \times \mathrm{MTTR}_{1}}} \\
+&= {\frac{(100{,}000\,\text{hours}) \times (100{,}000\,\text{hours})}{(5) \times (4) \times (24\,\text{hours})}} \\
 &= (20{,}000\,\text{hours}) \times (416.667) \\
 &= 20{,}833{,}333\,\text{hours}
 \end{aligned}

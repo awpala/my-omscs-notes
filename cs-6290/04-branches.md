@@ -83,14 +83,14 @@ Consider now the effect of branch prediction accuracy on performance.
 The **cycles per instruction** (**CPI**) can be expressed as follows:
 
 $$
-\mathrm{CPI} = 1 + \frac{\text{mispredictions}}{\text{instruction}} \times \frac{\text{penalty}}{\text{misprediction}}
+\mathrm{CPI} = 1 + {\frac{\text{mispredictions}}{\text{instruction}}} \times {\frac{\text{penalty}}{\text{misprediction}}}
 $$
 
 where:
   * `1` represents an ideal pipeline (i.e., no hazards)
   * The second term represents additional cycles added to the pipeline on average due to **branch mispredictions**
-    * The factor $\frac{\text{mispredictions}}{\text{instruction}}$ characterizes the predictor's accuracy (i.e., how often mispredictions occur)
-    * The factor $\frac{\text{penalty}}{\text{misprediction}}$ characterizes the pipeline (i.e., the incurred penalty per missed prediction); in particular, where in the pipeline occurs (i.e., at which stage) determines the severity of this penalty in a given pipeline
+    * The factor ${\frac{\text{mispredictions}}{\text{instruction}}}$ characterizes the predictor's accuracy (i.e., how often mispredictions occur)
+    * The factor ${\frac{\text{penalty}}{\text{misprediction}}}$ characterizes the pipeline (i.e., the incurred penalty per missed prediction); in particular, where in the pipeline occurs (i.e., at which stage) determines the severity of this penalty in a given pipeline
 
 Consider a comparison of the following two pipelines (assume that `20%` of all instructions are branches in typical programs running on these pipelines, which is reasonable for common programs):
 
@@ -102,8 +102,8 @@ Consider a comparison of the following two pipelines (assume that `20%` of all i
 ***N.B.*** Pipeline B is more representative of a modern processor.
 
 Therefore, as these CPI comparisons suggest, a better branch prediction (e.g., `90%` vs. `50%`) will improve CPI in either a shallow or deep pipeline, but the impact of this improvement depends on the depth of the pipeline (in particular, the improvement is more pronounced for a deeper pipeline):
-  * $\text{speedup for Pipeline A} = \frac{1.2}{1.04} = 1.15$
-  * $\text{speedup for Pipeline B} = \frac{1.9}{1.18} = 1.61$
+  * $\text{speedup for Pipeline A} = {\frac{1.2}{1.04}} = 1.15$
+  * $\text{speedup for Pipeline B} = {\frac{1.9}{1.18}} = 1.61$
 
 As a corollary: The deeper a pipeline, the more dependent it is on branch-prediction accuracy for good performance.
   * ***N.B.*** Indeed, this is why research into branch predictors continues to this day. Modern branch predictors are in fact quite good: For branching instructions, they are significantly better than even 90%!
@@ -127,7 +127,7 @@ Consider the following pipelined processor system:
     ```
 
 What is the speedup achieved if we have a ***perfect*** predictor (i.e., the next instruction to be fetched is always known correctly)?
-  * $\frac{7}{3} = 2.33$ (i.e., over twice the performance compared to fetching nothing until the correct instruction to fetch can be determined)
+  * ${\frac{7}{3}} = 2.33$ (i.e., over twice the performance compared to fetching nothing until the correct instruction to fetch can be determined)
 
 ***Explanation***:
 
@@ -253,13 +253,13 @@ To explore this question, consider the following comparisons:
 
 | Pipeline | Branch Instruction Resolution | Misprediction Penalty | CPI for "Not-Taken" Predictor (88% Accuracy) | CPI for Better Predictor (99% Accuracy) | Speedup |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| 5-Stage | Stage `3` | `2` instructions | $1 + 0.12 \times 2 = 1.24$ | $1 + 0.01 \times 2 = 1.02$ | $\frac{1.24}{1.02} = 1.22$ |
-| 14-Stage | Stage `11` | `10` instructions | $1 + 0.12 \times 10 = 2.2$ | $1 + 0.01 \times 10 = 1.1$ | $\frac{2.2}{1.1} = 2.0$ |
-| 14-Stage, executing `4` instructions/cycle* | Stage `11` | $4 \times 10 = 40$ instructions | $0.25 + 0.12 \times 10 = 1.45$** | $0.25 + 0.01 \times 10 = 0.35$** | $\frac{1.45}{0.35} = 4.14$ |
+| 5-Stage | Stage `3` | `2` instructions | $1 + 0.12 \times 2 = 1.24$ | $1 + 0.01 \times 2 = 1.02$ | ${\frac{1.24}{1.02}} = 1.22$ |
+| 14-Stage | Stage `11` | `10` instructions | $1 + 0.12 \times 10 = 2.2$ | $1 + 0.01 \times 10 = 1.1$ | ${\frac{2.2}{1.1}} = 2.0$ |
+| 14-Stage, executing `4` instructions/cycle* | Stage `11` | $4 \times 10 = 40$ instructions | $0.25 + 0.12 \times 10 = 1.45$** | $0.25 + 0.01 \times 10 = 0.35$** | ${\frac{1.45}{0.35}} = 4.14$ |
   * ****N.B.*** This pipeline is most representative of a modern processor.
-  * *****N.B.*** The ideal CPI for this pipeline is $\frac{1}{4} = 0.25$, since it executes `4` (i.e., $> 1$) instructions/cycle.
+  * *****N.B.*** The ideal CPI for this pipeline is ${\frac{1}{4}} = 0.25$, since it executes `4` (i.e., $> 1$) instructions/cycle.
 
-As these comparisons suggest, the better predictor gives a much better speedup/performance compared to the "not-taken" predictor. Furthermore, this improvement is even more pronounced when using a pipeline that is capable of performing $\frac{\text{instructions}}{\text{cycle}} > 1$.
+As these comparisons suggest, the better predictor gives a much better speedup/performance compared to the "not-taken" predictor. Furthermore, this improvement is even more pronounced when using a pipeline that is capable of performing ${\frac{\text{instructions}}{\text{cycle}}} > 1$.
 
 ## 10. Predictor Impact Quiz and Answers
 
@@ -306,7 +306,7 @@ Additionally, another consideration for why better prediction is useful is to ex
 | 14-Stage | Stage `11` | `10` instructions |
 | 14-Stage, executing `4` instructions/cycle | Stage `11` | $4 \times 10 = 40$ instructions |
 
-In particular, for a parallel processor (executing $\frac{\text{instructions}}{\text{cycle}} > 1$), this can lead to ***many*** wasted cycles. Therefore, correct branch prediction is even more consequential in such systems.
+In particular, for a parallel processor (executing ${\frac{\text{instructions}}{\text{cycle}}} > 1$), this can lead to ***many*** wasted cycles. Therefore, correct branch prediction is even more consequential in such systems.
 
 ## 12. Better Prediction: How?
 
@@ -886,10 +886,10 @@ For $n$ values of `1`, `4`, `8`, and `16`:
 
 | $n$ | Cost (bits) | Predicts Pattern `(NNNT)*` Accurately? | Number of 2-Bit Counters Required for Pattern `(NT)*` | Usage of Available 2-Bit Counters |
 |:---:|:---:|:---:|:---:|:---:|
-| `1` | $[(1 + 2 \times 2^{1})] \times 1024 = 5 \times 1024 = 5120$ | no | `2` | $\frac{2}{2^{1}} = 1$ (`100%`) |
-| `4` | $[(4 + 2 \times 2^{4})] \times 1024 = 36 \times 1024 = 36864$ | yes |`2` | $\frac{2}{2^{4}} = 0.125$ (`12.5%`) |
-| `8` | $[(8 + 2 \times 2^{8})] \times 1024 = 520 \times 1024 = 532480$ | yes | `2` | $\frac{2}{2^{8}} = 7.8125 \times 10^{-3}$ ($\approx 0.78\%$) |
-| `16` | $[(16 + 2 \times 16^{16})] \times 1024 = 131088 \times 1024 = 134234112$ | yes | `2` | $\frac{2}{2^{16}} \approx 3.05176 \times 10^{-5}$ ($\approx 0.003\%$) |
+| `1` | $[(1 + 2 \times 2^{1})] \times 1024 = 5 \times 1024 = 5120$ | no | `2` | ${\frac{2}{2^{1}}} = 1$ (`100%`) |
+| `4` | $[(4 + 2 \times 2^{4})] \times 1024 = 36 \times 1024 = 36864$ | yes |`2` | ${\frac{2}{2^{4}}} = 0.125$ (`12.5%`) |
+| `8` | $[(8 + 2 \times 2^{8})] \times 1024 = 520 \times 1024 = 532480$ | yes | `2` | ${\frac{2}{2^{8}}} = 7.8125 \times 10^{-3}$ ($\approx 0.78\%$) |
+| `16` | $[(16 + 2 \times 16^{16})] \times 1024 = 131088 \times 1024 = 134234112$ | yes | `2` | ${\frac{2}{2^{16}}} \approx 3.05176 \times 10^{-5}$ ($\approx 0.003\%$) |
 
 By inspection, in general, recall (cf. Section 31) that an $n$-bit history predictor will be accurate for a pattern of length $\le n + 1$.
 
