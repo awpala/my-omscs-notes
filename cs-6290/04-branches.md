@@ -259,7 +259,7 @@ To explore this question, consider the following comparisons:
   * ****N.B.*** This pipeline is most representative of a modern processor.
   * *****N.B.*** The ideal CPI for this pipeline is $\frac{1}{4} = 0.25$, since it executes `4` (i.e., $> 1$) instructions/cycle.
 
-As these comparisons suggest, the better predictor gives a much better speedup/performance compared to the "not-taken" predictor. Furthermore, this improvement is even more pronounced when using a pipeline that is capable of performing $\frac{\text{instructions}}{\text{cycle} > 1}$.
+As these comparisons suggest, the better predictor gives a much better speedup/performance compared to the "not-taken" predictor. Furthermore, this improvement is even more pronounced when using a pipeline that is capable of performing $\frac{\text{instructions}}{\text{cycle}} > 1$.
 
 ## 10. Predictor Impact Quiz and Answers
 
@@ -306,7 +306,7 @@ Additionally, another consideration for why better prediction is useful is to ex
 | 14-Stage | Stage `11` | `10` instructions |
 | 14-Stage, executing `4` instructions/cycle | Stage `11` | $4 \times 10 = 40$ instructions |
 
-In particular, for a parallel processor (executing $\frac{\text{instructions}}{\text{cycle} > 1}$), this can lead to ***many*** wasted cycles. Therefore, correct branch prediction is even more consequential in such systems.
+In particular, for a parallel processor (executing $\frac{\text{instructions}}{\text{cycle}} > 1$), this can lead to ***many*** wasted cycles. Therefore, correct branch prediction is even more consequential in such systems.
 
 ## 12. Better Prediction: How?
 
