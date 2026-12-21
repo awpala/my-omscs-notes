@@ -36,7 +36,7 @@ An operating system is like a *toy shop manager*:
 </center>
 
 A **computing system** is comprised of several hardware **components**:
-  * One or more **processors** (or **CPUS**)
+  * One or more **processors** (or **CPUs**)
     * Modern processors additionally consist of multiple **cores** in a single CPU chip
   * **Main memory**
   * **Network devices** (e.g., Ethernet/WiFi card)

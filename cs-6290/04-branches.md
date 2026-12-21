@@ -83,7 +83,7 @@ Consider now the effect of branch prediction accuracy on performance.
 The **cycles per instruction** (**CPI**) can be expressed as follows:
 
 $$
-\mathrm{CPI} = 1 + {\frac{\text{mispredictions}}{\text{instruction}}} \times {\frac{\text{penalty}}{\text{misprediction}}}
+\mathrm{CPI} = 1 + {\frac{\cancel{\text{mispredictions}}}{\text{instruction}}} \times {\frac{\text{penalty}}{\cancel{\text{misprediction}}}}
 $$
 
 where:

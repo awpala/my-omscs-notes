@@ -87,7 +87,7 @@ $$
 Assume that an old laptop takes `4 hours` to compress a video, while a new laptop can perform this same task in `10 minutes`.
 
 What is the speedup of the new laptop relative to the old laptop?
-  * $\text{speedup} = {\frac{\operatorname{latency}(\text{old})}{\operatorname{latency}(\text{new})}} = {\frac{4\,\mathrm{hr} \times 60\,\text{mins}/\mathrm{hr}}{10\,\text{min}}} = 24$
+  * $\text{speedup} = {\frac{\operatorname{latency}(\text{old})}{\operatorname{latency}(\text{new})}} = {\frac{4\,\cancel{\mathrm{hr}} \times 60\,\cancel{\text{mins}}/\cancel{\mathrm{hr}}}{10\,\cancel{\text{min}}}} = 24$
 
 ***N.B.*** Intuitively, $\text{speedup} > 1$ indicates that the new system is *faster* than the old system; conversely, $\text{speedup} < 1$ indicates that the new system is *slower* than the old system. With this intuition, incorrectly calculating speedup in this example via throughputs (i.e., $\text{speedup} = {\frac{10}{240}} = 0.04$) yields an unintuitive result.
 
@@ -96,7 +96,7 @@ What is the speedup of the new laptop relative to the old laptop?
 Consider again the laptop which can compress a video in `10 minutes`. Now, assume that it falls down the storm drain, and we are forced to use the old laptop instead, which can compress the same video in `4 hours`.
 
 What is the speedup of the old laptop relative to the new laptop?
-  * $\text{speedup} = {\frac{\operatorname{latency}(\text{new})}{\operatorname{latency}(\text{old})}} = {\frac{10\,\text{min}}{4\,\mathrm{hr} \times 60\,\text{mins}/\mathrm{hr}}} = 0.04$
+  * $\text{speedup} = {\frac{\operatorname{latency}(\text{new})}{\operatorname{latency}(\text{old})}} = {\frac{10\,\cancel{\text{min}}}{4\,\cancel{\mathrm{hr}} \times 60\,\cancel{\text{mins}}/\cancel{\mathrm{hr}}}} = 0.04$
 
 ***N.B.*** As before, intuition can help with interpreting the result. In this case, it is sensible that indeed the older system has a "slow speedup" (i.e., $\text{speedup} < 1$).
 
@@ -288,7 +288,7 @@ $$
 ***N.B.*** Per dimensional analysis:
 
 $$
-\text{CPU Time}\ [=]\ {\frac{\text{instructions}}{\text{program}}} \times {\frac{\text{cycles}}{\text{instruction}}} \times {\frac{\mathrm{s}}{\text{cycle}}}\ [=]\ {\frac{\mathrm{s}}{\text{program}}}
+\text{CPU Time}\ [=]\ {\frac{\cancel{\text{instructions}}}{\text{program}}} \times {\frac{\cancel{\text{cycles}}}{\cancel{\text{instruction}}}} \times {\frac{\mathrm{s}}{\cancel{\text{cycle}}}}\ [=]\ {\frac{\mathrm{s}}{\text{program}}}
 $$
 
 To understand why this constitutes the CPU time, consider the constituent components, which reflect various aspects of the computer architecture and related areas.
@@ -317,7 +317,7 @@ Consider the following system:
   * The processor clock cycle speed/frequency is `3 GHz`
 
 What is the total execution time of the program on this processor?
-  * $(3 \times 10^{9}\,\text{instructions}) \times \left(2\,\text{cycles}/\text{instruction}\right) \times \left[{\frac{1}{3 \times 10^{9}\,\text{cycles}/\mathrm{s}}}\right] = 2\,\mathrm{s}$
+  * $(3 \times 10^{9}\,\cancel{\text{instructions}}) \times \left(2\,\cancel{\text{cycles}}/\cancel{\text{instruction}}\right) \times \left[{\frac{1}{3 \times 10^{9}\,\cancel{\text{cycles}}/\mathrm{s}}}\right] = 2\,\mathrm{s}$
 
 ## 17. Iron Law for Unequal Instruction Times
 

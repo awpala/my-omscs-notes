@@ -261,12 +261,12 @@ How many data (non-refresh) reads per second can this memory-array system suppor
 
 ***Explanation***:
 
-One read operation effectively requires $(4 + 10 + 11)\,\mathrm{ns} = 25\,\mathrm{ns}$ (where the `11 ns` interval overlaps with the corresponding $(2 + 4)\,\mathrm{ns} = 6\,\mathrm{ns}$). In principle, this would allow for up to $\left({\frac{1\,\text{read}}{25\,\mathrm{ns}}}\right) \times \left({\frac{10^{9}\,\mathrm{ns}}{1\,\mathrm{s}}}\right) = 4 \times 10^{10}\,\text{reads}/\mathrm{s}$, if ***only*** reads were the necessary operation.
+One read operation effectively requires $(4 + 10 + 11)\,\mathrm{ns} = 25\,\mathrm{ns}$ (where the `11 ns` interval overlaps with the corresponding $(2 + 4)\,\mathrm{ns} = 6\,\mathrm{ns}$). In principle, this would allow for up to $\left({\frac{1\,\text{read}}{25\,\cancel{\mathrm{ns}}}}\right) \times \left({\frac{10^{9}\,\cancel{\mathrm{ns}}}{1\,\mathrm{s}}}\right) = 4 \times 10^{10}\,\text{reads}/\mathrm{s}$, if ***only*** reads were the necessary operation.
 
-However, there is an additional ***complication*** here: Recall (cf. Section 8) that **refreshes** are also a relevant factor here. Correspondingly, this requires $\left({\frac{1\,\text{refresh}}{500\,\mu\mathrm{s}}}\right) \times \left({\frac{10^{6}\,\mu\mathrm{s}}{1\,\mathrm{s}}}\right) = 2000\,\text{refreshes}/\mathrm{s}$, and each such refresh must be performed on a per-row basis, which in turn requires a corresponding `25 ns` interval (i.e., the same amount for the refresh as for the read operation, since these cannot occur simultaneously). This correspondingly amounts to:
+However, there is an additional ***complication*** here: Recall (cf. Section 8) that **refreshes** are also a relevant factor here. Correspondingly, this requires $\left({\frac{1\,\text{refresh}}{500\,\cancel{\mu\mathrm{s}}}}\right) \times \left({\frac{10^{6}\,\cancel{\mu\mathrm{s}}}{1\,\mathrm{s}}}\right) = 2000\,\text{refreshes}/\mathrm{s}$, and each such refresh must be performed on a per-row basis, which in turn requires a corresponding `25 ns` interval (i.e., the same amount for the refresh as for the read operation, since these cannot occur simultaneously). This correspondingly amounts to:
 
 $$
-\left(2000\,\text{refreshes}/\mathrm{s}/\text{row}\right) \times (4096\,\text{rows}) = 8.192 \times 10^{9}\,\text{refreshes}/\mathrm{s}
+\left(2000\,\text{refreshes}/\mathrm{s}/\cancel{\text{row}}\right) \times (4096\,\cancel{\text{rows}}) = 8.192 \times 10^{9}\,\text{refreshes}/\mathrm{s}
 $$
 
 Therefore, this leaves effectively:
@@ -337,7 +337,7 @@ While a *single* (destructive) read and/or write operation entails all of these 
 <img src="./assets/15-031A.png" width="650">
 </center>
 
-Consider a dynamic random access memory (DRAM) characterized by `32` 1-bit arrays, with each array having a size of `16M` bits (i.e., $2^{12}\,\text{rows} \times 2^{12}\,\text{bits}/\text{row}$).
+Consider a dynamic random access memory (DRAM) characterized by `32` 1-bit arrays, with each array having a size of `16M` bits (i.e., $2^{12}\,\cancel{\text{rows}} \times 2^{12}\,\text{bits}/\cancel{\text{row}}$).
 
 Furthermore, the `24-bit` address is evenly divided into `12` bits apiece for the row address and the column address (as in the figure shown above).
   * ***N.B.*** When processor issues a `24-bit` physical address to access the corresponding `32-bit` memory location, each dynamic random access memory (DRAM) chip is fed the corresponding `24-bit` physical address, with the `32` memory chips collectively constituting a `32-bit` memory. For example, one chip might hold bit number `7` from *all* of the words in the `16M` "megaword" memory.

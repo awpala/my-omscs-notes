@@ -98,7 +98,7 @@ Consider a `5`-stage processor pipeline (with `1` clock cycle per stage) executi
 
 What is the total program execution time (in cycles):
   * Without pipelining?
-    * $(5\,\text{stages}/\text{instruction}) \times (1\,\text{cycle}/\text{stage}) \times (10\,\text{instructions}/\text{program}) = 50\,\text{cycles}/\text{program}$
+    * $(5\,\cancel{\text{stages}}/\cancel{\text{instruction}}) \times (1\,\text{cycle}/\cancel{\text{stage}}) \times (10\,\cancel{\text{instructions}}/\text{program}) = 50\,\text{cycles}/\text{program}$
   * With pipelining?
     * $5 \times 1 \times 1 + 1 \times 1 \times (10-1) = 14\,\text{cycles}/\text{program}$
 
